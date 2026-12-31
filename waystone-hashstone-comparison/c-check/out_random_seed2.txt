@@ -1,0 +1,11 @@
+seed 2  R parity flipped, re-signed with -k      reference=True      93
+seed 2  R parity flipped, re-signed with k       reference=False     93
+seed 2  R reserved bit, re-signed                reference=False    558
+seed 2  hashstone-mutation                       reference=False   2325
+seed 2  pk parity flipped, re-signed with -d     reference=True      93
+seed 2  pk parity flipped, re-signed with d      reference=False     93
+seed 2  pk reserved bit, re-signed               reference=False    558
+seed 2  s + j*2^521                              reference=False    651
+seed 2  s boundary                               reference=False    465
+seed 2  valid                                    reference=True      93
+seed 2 cases 5022 mismatches 0

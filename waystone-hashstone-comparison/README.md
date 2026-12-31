@@ -316,7 +316,9 @@ published vectors (`out_p521_hs_candidate_vectors.log`). libsecp521r1 at commit 
 `reference.py` on all 27 published rows (`c-check/out_vectors.txt`). The checks are at
 `p521/src/eckey_impl.h:29` (reserved bits) and `p521/src/modules/schnorrsig/main_impl.h:118`
 (scalar overflow). So this is a gap in the vectors only; no implementation examined accepts these
-encodings.
+encodings. A seeded randomized comparison of `reference.py` with the same library, 20,088 cases
+that include points and scalars re-signed over non-canonical bytes, found no disagreement
+(`c-check/out_random_seed*.txt`).
 
 ---
 

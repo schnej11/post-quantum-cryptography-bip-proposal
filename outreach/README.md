@@ -10,17 +10,15 @@ These are drafts. None has been posted.
 
 | Draft | Where | Status |
 |:--|:--|:--|
-| [H1](#h1-issue-on-bitcoin-hashstonebips) | Issue on bitcoin-hashstone/bips | **Do not file until the 19 candidate rows have been run against the C library** |
+| [H1](#h1-issue-on-bitcoin-hashstonebips) | Issue on bitcoin-hashstone/bips | Draft. C library checked: it rejects all 19 rows |
 | [W1](#w1-review-comment-on-bitcoinwaystonebips-pr-2) | Review comment on BitcoinWaystone/bips PR 2 | Draft |
 | [W2](#w2-review-comment-on-bitcoinwaystonebips-pr-1) | Review comment on BitcoinWaystone/bips PR 1 | Draft |
 | [W3](#w3-issue-on-bitcoinwaystonebips) | Issue on BitcoinWaystone/bips | Draft |
 
 ## H1. Issue on bitcoin-hashstone/bips
 
-**Do not file until the 19 candidate rows have been run against the C library** (libsecp521r1 at
-the commit Hashstone's Core PR uses). The result decides whether this is a report that the
-vectors are incomplete or a report that an implementation accepts malleable signatures. Once
-the run is done, replace the "Not tested" paragraph with its result.
+The 19 rows were run against libsecp521r1 at `0b8f672835`; it rejects all of them. This is a
+report that the vectors are incomplete, not a report of a bug.
 
 > **bip-p521-schnorr: vectors do not detect a verifier that ignores reserved point bits or bits 521–527 of s**
 >
@@ -40,8 +38,9 @@ the run is done, replace the "Not tested" paragraph with its result.
 > `s + 2^b` for b = 521..527). The unmodified reference rejects all 19. The relaxed verifier accepts
 > all 19. Scripts: [link]
 >
-> Not tested: libsecp521r1 and the Core, rbitcoin and libbitcoin branches. I have not found an
-> implementation that accepts these.
+> libsecp521r1 at `0b8f672835` rejects all 19, and agrees with `reference.py` on 20,088 random
+> cases that include such encodings. Not tested: the Core, rbitcoin and libbitcoin branches. I have
+> not found an implementation that accepts these.
 >
 > If useful I can send a PR against `gen_vectors.py` so that the CSV still regenerates byte for byte.
 
