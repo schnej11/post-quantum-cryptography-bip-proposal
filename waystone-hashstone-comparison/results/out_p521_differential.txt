@@ -1,0 +1,79 @@
+==============================================================================
+B1. Each reference implementation on its own vectors
+==============================================================================
+Waystone test-vectors.csv: 103 rows
+  keygen  66/66 pass
+  sign    66/66 pass
+  verify  91/91 pass
+  badsk   12/12 pass
+Waystone point-test-vectors.csv: 13/13 pass
+Hashstone test-vectors.csv: 27 rows
+  keygen  6/6 pass
+  sign    6/6 pass
+  verify  27/27 pass
+
+==============================================================================
+B2. Cross-feeding
+==============================================================================
+Waystone vectors -> Hashstone verifier: 91 vectors with a public key and signature (67 expected valid, 24 expected invalid)
+  raw bytes fed unchanged          : 0 accepted
+  re-encodable                     : 67 valid + 13 invalid; not re-encodable: 11
+  re-encoded, other verifier       : 0 of 67 valid accepted; 0 of 13 invalid accepted
+  re-encoded, other decoder+curve, own challenge hash: 67 of 67 valid satisfy s*G == R + e*P
+    not re-encodable: #74 (pk) bit 3 of pk[0] (contains a point) is not set
+    not re-encodable: #75 (pk) bit 2 of pk[0] (bit 520 of a scalar) is set
+    not re-encodable: #76 (pk) bit 4 of pk[0] (contains a scalar) is set
+    not re-encodable: #77 (pk) bit 5 of pk[0] is set
+    not re-encodable: #78 (pk) bit 6 of pk[0] is set
+    not re-encodable: #79 (pk) bit 7 of pk[0] is set
+    not re-encodable: #84 (sig) bit 3 of sig[0] (contains a point) is not set
+    not re-encodable: #85 (sig) bit 4 of sig[0] (contains a scalar) is not set
+    not re-encodable: #86 (sig) bit 5 of sig[0] is set
+    not re-encodable: #87 (sig) bit 6 of sig[0] is set
+    not re-encodable: #88 (sig) bit 7 of sig[0] is set
+Hashstone vectors -> Waystone verifier: 27 vectors with a public key and signature (6 expected valid, 21 expected invalid)
+  raw bytes fed unchanged          : 0 accepted
+  re-encodable                     : 6 valid + 15 invalid; not re-encodable: 6
+  re-encoded, other verifier       : 0 of 6 valid accepted; 0 of 15 invalid accepted
+  re-encoded, other decoder+curve, own challenge hash: 6 of 6 valid satisfy s*G == R + e*P
+    not re-encodable: #6 (pk) public key reserved bit set
+    not re-encodable: #11 (sig) R reserved bit set
+    not re-encodable: #14 (sig) s + n (same s mod n)
+    not re-encodable: #16 (sig) signature one byte short
+    not re-encodable: #19 (pk) public key in 67-byte compressed SEC1 encoding
+    not re-encodable: #20 (sig) signature one byte too long
+
+==============================================================================
+B3. First point of divergence: sk = 3, msg = 32 zero bytes, aux = 32 zero bytes
+==============================================================================
+d            = 3
+P.x          = 01A73D352443DE29195DD91D6A64B5959479B52A6E5B123D9AB9E5AD7A112D7A8DD1AD3F164A3A4832051DA6BD16B59FE21BAEB490862C32EA05A5919D2EDE37AD7D
+P.y          = 013E9B03B97DFA62DDD9979F86C6CAB814F2F1557FA82A9D0317D2F8AB1FA355CEEC2E2DD4CF8DC575B02D5ACED1DEC3C70CF105C9BC93A590425F588CA1EE86C0E5 (odd=1)
+secret key   way: 10000000..  (header 0x10)
+             hs : 00000000..
+public key   way: 0BA73D352443DE29195DD91D6A64B5959479B52A6E5B123D9AB9E5AD7A112D7A8DD1AD3F164A3A4832051DA6BD16B59FE21BAEB490862C32EA05A5919D2EDE37AD7D
+             hs : 81A73D352443DE29195DD91D6A64B5959479B52A6E5B123D9AB9E5AD7A112D7A8DD1AD3F164A3A4832051DA6BD16B59FE21BAEB490862C32EA05A5919D2EDE37AD7D
+  tails equal: True; first byte way=0x0B hs=0x81; converted equal: True
+aux mask     way: xSHA256_{secp521r1-schnorr/aux}(aux || pk, 66)            = AB6C0F018666B0E00450EAF265E6751E8D484CBD529E9C10C9A9E63248E675DCCAE7184B0F790387D9767270E2F575FC631F7BB4B3F82DD0206875F80014C726E8EB
+             hs : SHAKE256(frame(libp521/v4)||frame(SHAKE256)||frame(schnorr/aux)||u64(66)||frame(aux))[:66] = 2F4E9822374E0E4A892E039EC8D262673E75AD3823A1D166A3921CBE2487A3DB5D4F284F1863A1D9B3089F9D57835CFF7568C826F9F0D53C07C549F1D2FD44CCBF1B
+nonce k      way: 09964F2618053A83B79446EA84C7C5726F0C33B8D0E7F34801042DA5F2A928ACDC0C425AFC0673925D149EA9364530FF507AB36926FAD3ACE4FAF6792EDB8618E76
+             hs : 0A08980BAD30C340F183B713BF6DE876CAE1C4B18D0A43239168CD617FD5D10B470795845E4151E04151BAD9618BFF7465990828145E2A7550B7DDE58959827752F
+R.x          way: 0D3D16923E7CF845A36F7C708DAE0A108A2C7FE64DF149A36F220DCF52C17081A91A58C90558EE79470E23705C1F3625D34C6BAC01787FE697D68DE0EE44C4A1111
+             hs : 1A1E4DB6967154C560429B2985F98BBBC2A3EA3BAE8820EF2A55B3C6502667E3F698C6B48F5A889347302B860E9F6AA7DD068100AC518DEDADFC3D020096E5C2913
+challenge e  way: E8A842222146313B46175D4A81B429728335F7016EA62E87C642AA603CE02F4F  (256 bits; SHA256 tagged hash, not reduced)
+             hs : BCC9E67C37AD6DBBA65B555B8C142EE9FA15D83CAE071F38E96CA43298A0DDE4645FF79E182BE6E611E324493EFC168A23C4F3BC2DABF3FAC7E33BAE59AEC024AB  (520 bits; 66-byte SHAKE256 output mod n)
+signature    way (131 bytes): 1AD3D16923E7CF845A36F7C708DAE0A108A2C7FE64DF149A36F220DCF52C17081A91A58C90558EE79470E23705C1F3625D34C6BAC01787FE697D68DE0EE44C4A11119964F2618053A83B79446EA84C7C5726F0C33B8D0E7F34801042DA5F2A928ACDC37E1E7626CB0BB9831C30AB43D82C715F34D87773F92D59E7022F920E6F021C63
+             hs  (132 bytes): 01A1E4DB6967154C560429B2985F98BBBC2A3EA3BAE8820EF2A55B3C6502667E3F698C6B48F5A889347302B860E9F6AA7DD068100AC518DEDADFC3D020096E5C291300D6E7342F7A147D420B4D714E9B1B142A9C5DD3CEDAB98FE3D2D2C2AFC73FAA61A347B898A8D9A31FDF454E708CBD313EF4A3A7EC165CE6FDB46C21AC84132F7F27
+same P, same R (Waystone's), same m:
+  e_way = E8A842222146313B46175D4A81B429728335F7016EA62E87C642AA603CE02F4F
+  e_hs  = 188BA33D564176609FFEBB5570F72D1C37720A9C4EECE6DB6C7DB10ADD6F94E70F3C23C3C50B411CB201E8350A122809A68A6837C0425433F05DE230DF29CF5AF8D
+  s for e_way = 9964F2618053A83B79446EA84C7C57.. ; s for e_hs = 133938DE1AC99DA5979078EAD7AD4CC..
+  Waystone signature re-encoded to 132 bytes -> Hashstone verify: False
+  Hashstone signature re-encoded to 131 bytes -> Waystone verify: False
+  matches Waystone vector #1: True; Hashstone vector #0: True
+
+==============================================================================
+B4. Encoding bijection on random points (both decoders agree after conversion)
+==============================================================================
+40/40 random points: encodings convert both ways and both decoders return the same (x, y)
+Waystone SEC1 conversion rule: compressed->66: True ; 66->compressed: True

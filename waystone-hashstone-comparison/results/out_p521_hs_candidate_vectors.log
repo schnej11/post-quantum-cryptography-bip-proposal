@@ -1,0 +1,20 @@
+#   reference: False   relaxed verifier: True
+#   reference: False   relaxed verifier: True
+#   reference: False   relaxed verifier: True
+#   reference: False   relaxed verifier: True
+#   reference: False   relaxed verifier: True
+#   reference: False   relaxed verifier: True
+#   reference: False   relaxed verifier: True
+#   reference: False   relaxed verifier: True
+#   reference: False   relaxed verifier: True
+#   reference: False   relaxed verifier: True
+#   reference: False   relaxed verifier: True
+#   reference: False   relaxed verifier: True
+#   reference: False   relaxed verifier: True
+#   reference: False   relaxed verifier: True
+#   reference: False   relaxed verifier: True
+#   reference: False   relaxed verifier: True
+#   reference: False   relaxed verifier: True
+#   reference: False   relaxed verifier: True
+#   reference: False   relaxed verifier: True
+# all 19 candidates rejected by reference.py and accepted by a relaxed verifier that passes the 27 published vectors: True

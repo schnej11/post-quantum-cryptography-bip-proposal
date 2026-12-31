@@ -1,0 +1,418 @@
+
+Schnorr test vector  #0:
+ * Passed signing test using xSHA256.
+ * Passed verification test.
+
+Schnorr test vector  #1:
+ * Passed signing test using xSHA256.
+ * Passed verification test.
+
+Schnorr test vector  #2:
+ * Passed signing test using xSHA256.
+ * Passed verification test.
+
+Schnorr test vector  #3:
+ * Passed signing test using xSHA256.
+ * Passed verification test.
+
+Schnorr test vector  #4:
+ * Passed signing test using xSHA256.
+ * Passed verification test.
+
+Schnorr test vector  #5:
+ * Passed signing test using xSHA256.
+ * Passed verification test.
+
+Schnorr test vector  #6:
+ * Passed signing test using xSHA256.
+ * Passed verification test.
+
+Schnorr test vector  #7:
+ * Passed signing test using xSHA256.
+ * Passed verification test.
+
+Schnorr test vector  #8:
+ * Passed signing test using xSHA256.
+ * Passed verification test.
+
+Schnorr test vector  #9:
+ * Passed signing test using xSHA256.
+ * Passed verification test.
+
+Schnorr test vector #10:
+ * Passed signing test using xSHA256.
+ * Passed verification test.
+
+Schnorr test vector #11:
+ * Passed signing test using xSHA256.
+ * Passed verification test.
+
+Schnorr test vector #12:
+ * Passed signing test using xSHA256.
+ * Passed verification test.
+
+Schnorr test vector #13:
+ * Passed signing test using xSHA256.
+ * Passed verification test.
+
+Schnorr test vector #14:
+ * Passed signing test using xSHA256.
+ * Passed verification test.
+
+Schnorr test vector #15:
+ * Passed signing test using xSHA256.
+ * Passed verification test.
+
+Schnorr test vector #16:
+ * Passed signing test using xSHA256.
+ * Passed verification test.
+
+Schnorr test vector #17:
+ * Passed signing test using xSHA256.
+ * Passed verification test.
+
+Schnorr test vector #18:
+ * Passed signing test using xSHA256.
+ * Passed verification test.
+
+Schnorr test vector #19:
+ * Passed signing test using xSHA256.
+ * Passed verification test.
+
+Schnorr test vector #20:
+ * Passed signing test using xSHA256.
+ * Passed verification test.
+
+Schnorr test vector #21:
+ * Passed signing test using xSHA256.
+ * Passed verification test.
+
+Schnorr test vector #22:
+ * Passed signing test using cSHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #23:
+ * Passed signing test using cSHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #24:
+ * Passed signing test using cSHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #25:
+ * Passed signing test using cSHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #26:
+ * Passed signing test using cSHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #27:
+ * Passed signing test using cSHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #28:
+ * Passed signing test using cSHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #29:
+ * Passed signing test using cSHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #30:
+ * Passed signing test using cSHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #31:
+ * Passed signing test using cSHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #32:
+ * Passed signing test using cSHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #33:
+ * Passed signing test using cSHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #34:
+ * Passed signing test using cSHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #35:
+ * Passed signing test using cSHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #36:
+ * Passed signing test using cSHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #37:
+ * Passed signing test using cSHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #38:
+ * Passed signing test using cSHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #39:
+ * Passed signing test using cSHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #40:
+ * Passed signing test using cSHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #41:
+ * Passed signing test using cSHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #42:
+ * Passed signing test using cSHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #43:
+ * Passed signing test using cSHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #44:
+ * Passed signing test using SHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #45:
+ * Passed signing test using SHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #46:
+ * Passed signing test using SHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #47:
+ * Passed signing test using SHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #48:
+ * Passed signing test using SHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #49:
+ * Passed signing test using SHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #50:
+ * Passed signing test using SHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #51:
+ * Passed signing test using SHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #52:
+ * Passed signing test using SHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #53:
+ * Passed signing test using SHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #54:
+ * Passed signing test using SHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #55:
+ * Passed signing test using SHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #56:
+ * Passed signing test using SHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #57:
+ * Passed signing test using SHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #58:
+ * Passed signing test using SHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #59:
+ * Passed signing test using SHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #60:
+ * Passed signing test using SHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #61:
+ * Passed signing test using SHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #62:
+ * Passed signing test using SHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #63:
+ * Passed signing test using SHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #64:
+ * Passed signing test using SHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #65:
+ * Passed signing test using SHAKE128.
+ * Passed verification test.
+
+Schnorr test vector #66:
+ * Passed verification test.
+
+Schnorr test vector #67:
+ * Passed verification test.
+
+Schnorr test vector #68:
+ * Passed verification test.
+
+Schnorr test vector #69:
+ * Passed verification test.
+
+Schnorr test vector #70:
+ * Passed verification test.
+
+Schnorr test vector #71:
+ * Passed verification test.
+
+Schnorr test vector #72:
+ * Passed verification test.
+
+Schnorr test vector #73:
+ * Passed verification test.
+
+Schnorr test vector #74:
+ * Passed verification test.
+
+Schnorr test vector #75:
+ * Passed verification test.
+
+Schnorr test vector #76:
+ * Passed verification test.
+
+Schnorr test vector #77:
+ * Passed verification test.
+
+Schnorr test vector #78:
+ * Passed verification test.
+
+Schnorr test vector #79:
+ * Passed verification test.
+
+Schnorr test vector #80:
+ * Passed verification test.
+
+Schnorr test vector #81:
+ * Passed verification test.
+
+Schnorr test vector #82:
+ * Passed verification test.
+
+Schnorr test vector #83:
+ * Passed verification test.
+
+Schnorr test vector #84:
+ * Passed verification test.
+
+Schnorr test vector #85:
+ * Passed verification test.
+
+Schnorr test vector #86:
+ * Passed verification test.
+
+Schnorr test vector #87:
+ * Passed verification test.
+
+Schnorr test vector #88:
+ * Passed verification test.
+
+Schnorr test vector #89:
+ * Passed verification test.
+
+Schnorr test vector #90:
+ * Passed verification test.
+
+Schnorr test vector #91:
+ * Passed invalid secret key test.
+
+Schnorr test vector #92:
+ * Passed invalid secret key test.
+
+Schnorr test vector #93:
+ * Passed invalid secret key test.
+
+Schnorr test vector #94:
+ * Passed invalid secret key test.
+
+Schnorr test vector #95:
+ * Passed invalid secret key test.
+
+Schnorr test vector #96:
+ * Passed invalid secret key test.
+
+Schnorr test vector #97:
+ * Passed invalid secret key test.
+
+Schnorr test vector #98:
+ * Passed invalid secret key test.
+
+Schnorr test vector #99:
+ * Passed invalid secret key test.
+
+Schnorr test vector #100:
+ * Passed invalid secret key test.
+
+Schnorr test vector #101:
+ * Passed invalid secret key test.
+
+Schnorr test vector #102:
+ * Passed invalid secret key test.
+
+All Schnorr test vectors passed.
+
+Point test vector  #0:
+ * Passed decoding test.
+
+Point test vector  #1:
+ * Passed decoding test.
+
+Point test vector  #2:
+ * Passed decoding test.
+
+Point test vector  #3:
+ * Passed decoding test.
+
+Point test vector  #4:
+ * Passed decoding test.
+
+Point test vector  #5:
+ * Passed decoding test.
+
+Point test vector  #6:
+ * Passed decoding test.
+
+Point test vector  #7:
+ * Passed decoding test.
+
+Point test vector  #8:
+ * Passed decoding test.
+
+Point test vector  #9:
+ * Passed decoding test.
+
+Point test vector #10:
+ * Passed decoding test.
+
+Point test vector #11:
+ * Passed decoding test.
+
+Point test vector #12:
+ * Passed decoding test.
+
+All point test vectors passed.

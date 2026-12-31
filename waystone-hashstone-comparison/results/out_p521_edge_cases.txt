@@ -1,0 +1,84 @@
+Baseline key d = sha256-derived, message 32 bytes; both signers' outputs verify natively.
+valid signature (baseline)                                 | way: True                         | hs: True              
+empty message, signature for 32-byte message               | way: False                        | hs: False             
+message with one bit flipped                               | way: False                        | hs: False             
+P: x not on curve                                          | way: False                        | hs: False             
+P: x = p, y bit 0                                          | way: False                        | hs: False             
+P: x = p, y bit 1                                          | way: False                        | hs: False             
+P: x = n (Waystone's suggested 'infinity' marker), y even  | way: False                        | hs: False             
+P: x = 0 (valid point), y even                             | way: False                        | hs: False             
+P: x = 0 (valid point), y odd                              | way: False                        | hs: False             
+P: negated (y parity bit flipped)                          | way: False                        | hs: False             
+P: 66 zero bytes                                           | way: False                        | hs: False             
+P: 66 bytes 0xFF                                           | way: False                        | hs: False             
+P: SEC1 compressed (67 bytes)                              | way: ValueError: The public key m | hs: False             
+P: SEC1 uncompressed (133 bytes)                           | way: ValueError: The public key m | hs: False             
+P: truncated to 0 bytes                                    | way: ValueError: The public key m | hs: False             
+P: truncated to 1 bytes                                    | way: ValueError: The public key m | hs: False             
+P: truncated to 32 bytes                                   | way: ValueError: The public key m | hs: False             
+P: truncated to 33 bytes                                   | way: ValueError: The public key m | hs: False             
+P: truncated to 65 bytes                                   | way: ValueError: The public key m | hs: False             
+P: other scheme's encoding of the same point               | way: False                        | hs: False             
+P: the secret key bytes passed as public key               | way: False                        | hs: False             
+R: negated (parity bit flipped)                            | way: False                        | hs: False             
+R negated and s negated                                    | way: False                        | hs: False             
+R: x not on curve                                          | way: False                        | hs: False             
+R: x = p, y bit 0                                          | way: False                        | hs: False             
+R: x = p, y bit 1                                          | way: False                        | hs: False             
+R: x = n                                                   | way: False                        | hs: False             
+R: x = 0 (valid point)                                     | way: False                        | hs: False             
+R: replaced by P                                           | way: False                        | hs: False             
+R: replaced by G                                           | way: False                        | hs: False             
+s = 0                                                      | way: False                        | hs: False             
+s = 1                                                      | way: False                        | hs: False             
+s = n - 1                                                  | way: False                        | hs: False             
+s = n                                                      | way: False                        | hs: False             
+s = n + 1                                                  | way: False                        | hs: False             
+s = 2^521 - 1                                              | way: False                        | hs: False             
+s negated (n - s)                                          | way: False                        | hs: False             
+s + n (same residue)                                       | way: n/a (no encoding)            | hs: False             
+s + 2n                                                     | way: n/a (no encoding)            | hs: False             
+s + 2^521 (bit 521 set)                                    | way: n/a (no encoding)            | hs: False             
+s + 2^527 (top bit of 66 bytes set)                        | way: n/a (no encoding)            | hs: False             
+   note: Waystone s has exactly 521 bits (header bit 2 + 65 bytes); s_way + n < 2^521 is False
+sig: first 0 bytes of (sig || 00 00)                       | way: ValueError: The signature mu | hs: False             
+sig: first 64 bytes of (sig || 00 00)                      | way: ValueError: The signature mu | hs: False             
+sig: first 65 bytes of (sig || 00 00)                      | way: ValueError: The signature mu | hs: False             
+sig: first 130 bytes of (sig || 00 00)                     | way: ValueError: The signature mu | hs: False             
+sig: first 131 bytes of (sig || 00 00)                     | way: True                         | hs: False             
+sig: first 132 bytes of (sig || 00 00)                     | way: ValueError: The signature mu | hs: True              
+sig: first 133 bytes of (sig || 00 00)                     | way: ValueError: The signature mu | hs: False             
+sig: other scheme's signature bytes unchanged              | way: ValueError: The signature mu | hs: False             
+
+Sweep of all 256 values of each byte that carries spare bits (other bytes unchanged):
+  way  pk[0]  (header)                           accepted values: ['0x09'] (original 0x09)
+  way  sig[0] (header: R bits + s bit)           accepted values: ['0x1B'] (original 0x1B)
+  hs   pk[0]  (parity bit + 6 reserved + x520)   accepted values: ['0x01'] (original 0x01)
+  hs   sig[0] (R: parity + 6 reserved + x520)    accepted values: ['0x01'] (original 0x01)
+  hs   sig[66] (s: 7 spare bits + s520)          accepted values: ['0x00'] (original 0x00)
+
+Decoder acceptance by first byte (tail = a valid x coordinate's low 520 bits):
+  way.point_from_bytes: ['0x08', '0x09', '0x0A', '0x0B']
+  hs.decode_point     : ['0x00', '0x01', '0x80', '0x81']
+   (a first byte that flips bit 520 of x gives another x, which is on the curve with probability 1/2)
+  way.scalar_from_bytes_checked accepts headers: ['0x10', '0x14']
+  way.sig_from_bytes accepts headers: ['0x19', '0x1B', '0x1D', '0x1F']
+
+Secret-key edge cases (key generation):
+  d = 0        way: ValueError hs: ValueError
+  d = 1        way: accepted   hs: accepted
+  d = n-1      way: accepted   hs: accepted
+  d = n        way: ValueError hs: ValueError
+  d = n+1      way: ValueError hs: ValueError
+  d = 2^521-1  way: ValueError hs: ValueError
+  65-byte secret key        way: ValueError hs: ValueError
+  hs: d = 3 + 2^521 (66 bytes)  : ValueError
+  aux of 31 bytes (sign)    way: ValueError hs: ValueError
+
+Checks of statements made in the texts:
+  n is not an x coordinate (Waystone footnote 'infinity'): True
+  x = 0 is on the curve (both texts): True
+  x = p rejected, never reduced to 0: way True, hs True
+  2^521 - n has 259 bits (probability of d or k out of range ~ 2^-262)
+
+Cases with an unexpected verdict: 0

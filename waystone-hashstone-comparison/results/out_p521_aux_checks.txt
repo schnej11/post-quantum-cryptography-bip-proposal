@@ -1,0 +1,12 @@
+cSHAKE128 SP 800-185 sample #1: True
+Waystone keccak_f1600 reproduces hashlib.shake_128: True
+xSHA256 == MGF1-SHA256 on the stated seed: True
+Hashstone expand() == text definition: True
+Wayscript largest signature (0x43, stateless): 5973 largest key: 147 largest non-SHRINCS signature: 196
+Wayscript 4,000,000/131 = 30534 ; ratio to 80,000 = 0.382 ; break-even k = 2.62
+Hashstone P-521 per-check witness bytes: 201
+Hashstone worst-case block vs BIP340 at charge 201: 1.157 .. 1.480  (text: '20% to 50% longer')
+Hashstone suggested charge range: 232.5 .. 297.5 (text: 233 to 298)
+  SHRINCS stateful D=  1: S=548;  SHRINCS stateful D= 21: S=870;  SHRINCS stateful D= 24: S=918;  SHRINCS stateful D= 25: S=935;  SHRINCS stateful D= 32: S=1047;  SHRINCS stateful D= 33: S=1063;  SHRINCS stateful D=255: S=4615;
+Hashstone 2-of-2 P2MR: budget 458 vs 2*243=486, 2*201=402 ; 3-of-3 P2TR: budget 691 vs 3*243=729, 3*201=603
+Wayscript n-of-n secp521r1 (n=1,2,3): budget [208, 410, 612] vs cost [131, 262, 393]

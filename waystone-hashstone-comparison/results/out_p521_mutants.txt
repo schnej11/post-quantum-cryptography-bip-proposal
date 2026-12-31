@@ -1,0 +1,24 @@
+Hashstone reference.py mutants against the 27 vectors of test-vectors.csv
+  H1 reserved bits 2..5 of a point's first byte ignored (mask 0x42 instead of 0x7E)  -> SURVIVES all 27 vectors
+       mutant accepts valid signature with pk[0] |= 0x04 : False   (reference: False)
+       mutant accepts valid signature with R[0] |= 0x20  : False   (reference: False)
+  H2 reserved bit 6 of a point's first byte ignored (mask 0x3E)                      -> SURVIVES all 27 vectors
+       mutant accepts valid signature with R[0] |= 0x40  : False   (reference: False)
+  H3 reserved bit 1 of a point's first byte ignored (mask 0x7C)                      -> SURVIVES all 27 vectors
+       mutant accepts valid signature with pk[0] |= 0x02 : False   (reference: False)
+  H4 s read as its low 521 bits (bits 521..527 of the 66-byte s ignored)             -> SURVIVES all 27 vectors
+       mutant accepts valid signature with s + 2^527     : True   (reference: False)
+       mutant accepts valid signature with s + 2^521     : True   (reference: False)
+  H5 s read as its low 522 bits (bits 522..527 ignored)                              -> SURVIVES all 27 vectors
+       mutant accepts valid signature with s + 2^527     : True   (reference: False)
+  H6 s reduced mod n instead of rejected                                             -> CAUGHT by vectors ['14']
+  H7 x >= p not rejected in decode_point                                             -> SURVIVES all 27 vectors
+  H8 parity bit of R ignored when hashing (challenge over R with bit 7 cleared)      -> CAUGHT by vectors ['3', '4', '23']
+  H9 point length not checked in decode (only total signature length)                -> SURVIVES all 27 vectors
+Waystone reference.py mutants against the 91 verification vectors and 13 point vectors
+  W1 pk header: bit 2 ignored (h < 8 or h > 15)                                      -> CAUGHT by vectors ['75']
+  W2 sig header: bits 5..7 ignored                                                   -> CAUGHT by vectors ['86', '87', '88']
+  W3 s >= n not rejected (reduced instead)                                           -> SURVIVES all vectors
+  W4 x >= p not rejected (reduced instead)                                           -> CAUGHT by vectors ['pt3', 'pt4']
+  W5 challenge hashes sig[0:66] instead of point_to_bytes(R) (verify only)           -> CAUGHT by vectors ['0', '1', '2', '3', '4', '5', '...']
+  W6 challenge reduced mod 2^255                                                     -> CAUGHT by vectors ['0', '1', '2', '4', '7', '9', '...']

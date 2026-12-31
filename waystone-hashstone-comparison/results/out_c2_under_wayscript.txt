@@ -1,0 +1,822 @@
+(1) AS-IS: vectors whose outcome differs under Waystone + Wayscript (84 of 200)
+  #3   P2TR  hashstone=INVALID waystone=valid   | c2/single: SIGHASH_SINGLE without an output at its index
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #4   P2TR  hashstone=INVALID waystone=valid   | c2/single: explicit hash type 0x00
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #5   P2TR  hashstone=INVALID waystone=valid   | c2/single: explicit hash type 0x04
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #6   P2TR  hashstone=INVALID waystone=valid   | c2/single: S + 2 bytes
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #7   P2TR  hashstone=INVALID waystone=valid   | c2/single: S - 1 bytes
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #11  P2TR  hashstone=INVALID waystone=valid   | c2/deep: stateful signature at depth 255, last byte altered
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #14  P2TR  hashstone=INVALID waystone=valid   | c2/single: altered byte
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #15  P2TR  hashstone=INVALID waystone=valid   | c2/single: signature over key_version 0
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #16  P2TR  hashstone=INVALID waystone=valid   | c2/single: signature with an empty context
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #17  P2TR  hashstone=INVALID waystone=valid   | c2/single: signature by another key
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #20  P2TR  hashstone=INVALID waystone=valid   | c2/codesep: signature without the codeseparator position
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #21  P2TR  hashstone=INVALID waystone=valid   | c2/under: OP_CHECKSIG with one stack item
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #22  P2TR  hashstone=INVALID waystone=valid   | c2/under_verify: OP_CHECKSIGVERIFY with one stack item
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #23  P2TR  hashstone=INVALID waystone=valid   | c2/under_add: OP_CHECKSIGADD with two stack items
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #25  P2TR  hashstone=INVALID waystone=valid   | c2/add_num: OP_CHECKSIGADD with a 5-byte number
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #30  P2TR  hashstone=INVALID waystone=valid   | c2/empty_key: empty key, empty signature: fails
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #31  P2TR  hashstone=INVALID waystone=valid   | c2/empty_key: empty key, signature: fails
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #33  P2TR  hashstone=INVALID waystone=valid   | c2/xonly: 32-byte key, SHRINCS signature
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #34  P2TR  hashstone=INVALID waystone=valid   | c2/single: 48-byte key, BIP340 signature
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #35  P2TR  hashstone=INVALID waystone=valid   | c2/single: stateful indicator: charged 250, then verified
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #36  P2TR  hashstone=INVALID waystone=valid   | c2/single: stateless indicator: charged 1000 before verification
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #38  P2TR  hashstone=INVALID waystone=valid   | c2/mix_stateful: checks of an unknown key then one of a SHRINCS key: budget of 1599 does not
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #40  P2TR  hashstone=INVALID waystone=valid   | c2/mix_stateless: checks of an unknown key then one of a SHRINCS key: budget of 6649 does not
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #42  P2TR  hashstone=INVALID waystone=valid   | c2/verify: OP_CHECKSIGVERIFY, empty signature
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #44  P2TR  hashstone=INVALID waystone=valid   | c2/add2: empty signature adds 0
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #45  P2TR  hashstone=INVALID waystone=valid   | c2/add2: invalid second signature of the right length
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #67  P2TR  hashstone=INVALID waystone=valid   | c2/drop: a 6001-byte witness element
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #69  P2TR  hashstone=INVALID waystone=valid   | c2/push_over: a 6001-byte push
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #75  P2TR  hashstone=INVALID waystone=valid   | c2/multisig: OP_CHECKMULTISIG is disabled
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #76  P2TR  hashstone=INVALID waystone=valid   | c2/minimalif: OP_IF takes a minimal argument
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #77  P2TR  hashstone=INVALID waystone=valid   | c2/drop: 1001 initial elements
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #86  P2MR  hashstone=valid   waystone=INVALID | p2mr/shrincs: SHRINCS key, stateful signature
+        reason: P2MR control byte 0xc3: Waystone uses v = c[0] = 0xc3 in the leaf hash (BIP360: c[0] & 0xfe = 0xc2), so k_m != r and the spend fails
+  #87  P2MR  hashstone=valid   waystone=INVALID | p2mr/shrincs: SHRINCS key, stateless signature (5777 bytes)
+        reason: P2MR control byte 0xc3: Waystone uses v = c[0] = 0xc3 in the leaf hash (BIP360: c[0] & 0xfe = 0xc2), so k_m != r and the spend fails
+  #89  P2MR  hashstone=valid   waystone=INVALID | p2mr/shrincs2: 2-of-2 of SHRINCS and secp256k1 keys
+        reason: P2MR control byte 0xc3: Waystone uses v = c[0] = 0xc3 in the leaf hash (BIP360: c[0] & 0xfe = 0xc2), so k_m != r and the spend fails
+  #90  P2MR  hashstone=valid   waystone=INVALID | p2mr/c2_drop: a 6000-byte element in leaf version 0xc2
+        reason: P2MR control byte 0xc3: Waystone uses v = c[0] = 0xc3 in the leaf hash (BIP360: c[0] & 0xfe = 0xc2), so k_m != r and the spend fails
+  #92  P2MR  hashstone=valid   waystone=INVALID | p2mr/p521: P-521 key, valid signature
+        reason: P2MR control byte 0xc3: Waystone uses v = c[0] = 0xc3 in the leaf hash (BIP360: c[0] & 0xfe = 0xc2), so k_m != r and the spend fails
+  #95  P2MR  hashstone=valid   waystone=INVALID | p2mr/p521leaf: 2-of-2 of P-521 and secp256k1 keys in a single leaf
+        reason: P2MR control byte 0xc3: Waystone uses v = c[0] = 0xc3 in the leaf hash (BIP360: c[0] & 0xfe = 0xc2), so k_m != r and the spend fails
+  #96  P2MR  hashstone=valid   waystone=INVALID | p2mr/p521nofn: 2-of-2 of P-521 keys in a single leaf fits the budget
+        reason: P2MR control byte 0xc3: Waystone uses v = c[0] = 0xc3 in the leaf hash (BIP360: c[0] & 0xfe = 0xc2), so k_m != r and the spend fails
+  #98  P2TR  hashstone=INVALID waystone=valid   | p521/tapscript: explicit hash type 0x00
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #104 P2TR  hashstone=INVALID waystone=valid   | p521/tapscript: undefined hash type 0x04
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #105 P2TR  hashstone=INVALID waystone=valid   | p521/tapscript: undefined hash type 0x80
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #106 P2TR  hashstone=INVALID waystone=valid   | p521/tapscript: undefined hash type 0xff
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #107 P2TR  hashstone=INVALID waystone=valid   | p521/tapscript: SIGHASH_SINGLE without an output at its index
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #108 P2TR  hashstone=INVALID waystone=valid   | p521/tapscript: signature over key_version 0
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #109 P2TR  hashstone=INVALID waystone=valid   | p521/tapscript: signature over key_version 0x01
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #110 P2TR  hashstone=INVALID waystone=valid   | p521/tapscript: altered s
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #111 P2TR  hashstone=INVALID waystone=valid   | p521/tapscript: 131-byte signature
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #112 P2TR  hashstone=INVALID waystone=valid   | p521/tapscript: 134-byte signature
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #113 P2TR  hashstone=INVALID waystone=valid   | p521/tapscript: 66-byte key, BIP340 signature
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #116 P2TR  hashstone=INVALID waystone=valid   | p521/tapscript: invalid non-empty signature fails the script
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #118 P2TR  hashstone=INVALID waystone=valid   | p521/tapscript: OP_CHECKSIGVERIFY, empty signature: fails, no weight
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #120 P2TR  hashstone=INVALID waystone=valid   | p521/tapscript: key that is not a point (a reserved bit set), non-empty signature
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #122 P2TR  hashstone=INVALID waystone=valid   | p521/tapscript: key that is not a point (x = p), non-empty signature
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #124 P2TR  hashstone=INVALID waystone=valid   | p521/tapscript: key that is not a point (x with no point), non-empty signature
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #126 P2TR  hashstone=INVALID waystone=valid   | p521/tapscript: key with x = 0, a curve point, another key's signature
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #127 P2TR  hashstone=INVALID waystone=valid   | p521/tapscript: key with the y parity bit flipped (-P): P's signature fails
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #129 P2TR  hashstone=INVALID waystone=valid   | p521/tapscript: after OP_CODESEPARATOR, signed as if none executed
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #131 P2TR  hashstone=INVALID waystone=valid   | p521/tapscript: OP_CHECKSIGADD with an empty signature adds 0
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #132 P2TR  hashstone=INVALID waystone=valid   | p521/tapscript: one key checked 4 times exhausts the budget
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #134 P2TR  hashstone=INVALID waystone=valid   | p521/tapscript: one witness byte fewer leaves -1
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #137 P2TR  hashstone=INVALID waystone=valid   | p521/tapscript: an annex one byte shorter leaves a budget of -1
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #139 P2TR  hashstone=INVALID waystone=valid   | p521/tapscript: with an annex, signed as if none
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #140 P2TR  hashstone=INVALID waystone=valid   | p521/tapscript: signed over an annex the witness does not carry
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #150 P2TR  hashstone=INVALID waystone=valid   | c2/unexec_over: a 6001-byte push in an unexecuted branch
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #157 P2TR  hashstone=INVALID waystone=valid   | c2/sha256: sha256 of another 6000-byte element
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #160 P2TR  hashstone=INVALID waystone=valid   | c2/hash_all: each hash opcode on copies of another 6000-byte element
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #162 P2TR  hashstone=INVALID waystone=valid   | c2/equal: two 6000-byte elements that differ in the last byte
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #163 P2TR  hashstone=INVALID waystone=valid   | c2/equal: two 6000-byte elements that differ in the first byte
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #164 P2TR  hashstone=INVALID waystone=valid   | c2/equal: a 6000-byte element and its first 5999 bytes
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #166 P2TR  hashstone=INVALID waystone=valid   | c2/equalverify: OP_EQUALVERIFY, two 6000-byte elements that differ in the last byte
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #167 P2TR  hashstone=INVALID waystone=valid   | c2/verify: OP_VERIFY, 6000 zero bytes: false
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #168 P2TR  hashstone=INVALID waystone=valid   | c2/verify: OP_VERIFY, 5999 zero bytes then 0x80 (negative zero): false
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #173 P2TR  hashstone=INVALID waystone=valid   | c2/ifdup_false: OP_IFDUP, a true element where a false one is expected
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #176 P2TR  hashstone=INVALID waystone=valid   | c2/ifdup_true: OP_IFDUP, negative zero where a true element is expected
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #178 P2TR  hashstone=INVALID waystone=valid   | c2/final: 6000 zero bytes left as the result
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #179 P2TR  hashstone=INVALID waystone=valid   | c2/final: negative zero left as the result
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #184 P2TR  hashstone=INVALID waystone=valid   | c2/single: explicit hash type 0x80
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #185 P2TR  hashstone=INVALID waystone=valid   | c2/single: explicit hash type 0x84
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #193 P2TR  hashstone=INVALID waystone=valid   | c2/design: 2-of-3 of secp256k1, P-521 and SHRINCS keys: signatures by all three
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #194 P2TR  hashstone=INVALID waystone=valid   | c2/design: 2-of-3 of secp256k1, P-521 and SHRINCS keys: signatures by shrincs
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #195 P2MR  hashstone=valid   waystone=INVALID | p2mr/design: 2-of-3 of secp256k1, P-521 and SHRINCS keys: signatures by p521 and shrincs
+        reason: P2MR control byte 0xc3: Waystone uses v = c[0] = 0xc3 in the leaf hash (BIP360: c[0] & 0xfe = 0xc2), so k_m != r and the spend fails
+  #196 P2MR  hashstone=valid   waystone=INVALID | p2mr/design: 2-of-3 of secp256k1, P-521 and SHRINCS keys: signatures by secp256k1 and shrincs
+        reason: P2MR control byte 0xc3: Waystone uses v = c[0] = 0xc3 in the leaf hash (BIP360: c[0] & 0xfe = 0xc2), so k_m != r and the spend fails
+  #197 P2MR  hashstone=valid   waystone=INVALID | p2mr/hash_all: each hash opcode on copies of one 6000-byte element
+        reason: P2MR control byte 0xc3: Waystone uses v = c[0] = 0xc3 in the leaf hash (BIP360: c[0] & 0xfe = 0xc2), so k_m != r and the spend fails
+  #198 P2MR  hashstone=valid   waystone=INVALID | p2mr/sec1_67: 67-byte compressed SEC1 P-521 key, an unknown type: any signature passes
+        reason: P2MR control byte 0xc3: Waystone uses v = c[0] = 0xc3 in the leaf hash (BIP360: c[0] & 0xfe = 0xc2), so k_m != r and the spend fails
+
+(1) AS-IS: same outcome (116)
+  #0   P2TR  both=valid   | c2/single: stateful signature, SIGHASH_DEFAULT
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #1   P2TR  both=valid   | c2/single: explicit SIGHASH_ALL (S + 1 bytes)
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #2   P2TR  both=valid   | c2/single: explicit SIGHASH_SINGLE
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #8   P2TR  both=valid   | c2/single: stateful signature at depth 21 (3-byte leaf index)
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #9   P2TR  both=valid   | c2/deep: stateful signature at depth 255 (4615 bytes)
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #10  P2TR  both=valid   | c2/deep: stateful signature at depth 255, leaf index 0, explicit SIGHASH_ALL
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #12  P2TR  both=valid   | c2/single: stateless signature (5777 bytes)
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #13  P2TR  both=valid   | c2/single: stateless signature, explicit SIGHASH_ALL
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #18  P2TR  both=valid   | c2/empty_ok: empty signature: false, no weight
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #19  P2TR  both=valid   | c2/codesep: signature with codeseparator position 0
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #24  P2TR  both=valid   | c2/add_num: OP_CHECKSIGADD, empty signature, a 4-byte number
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #26  P2TR  both=valid   | c2/unknown: 49-byte key, an unknown type: any signature passes
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #27  P2TR  both=valid   | c2/unknown_relay: 49-byte key, an unknown type: valid in a block (relay policy discourages it)
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #28  P2TR  both=valid   | c2/unknown_false: 49-byte key, empty signature: false
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #29  P2TR  both=valid   | c2/unknownadd: 49-byte key, OP_CHECKSIGADD: adds 1
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #32  P2TR  both=valid   | c2/xonly: 32-byte key, BIP340 signature
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #37  P2TR  both=valid   | c2/mix_stateful: checks of an unknown key then one of a SHRINCS key: budget of exactly 1600 suffices
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #39  P2TR  both=valid   | c2/mix_stateless: checks of an unknown key then one of a SHRINCS key: budget of exactly 6650 suffices
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #41  P2TR  both=valid   | c2/verify: OP_CHECKSIGVERIFY, valid signature
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #43  P2TR  both=valid   | c2/add2: 2-of-2
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #46  P2TR  both=valid   | c2/hybrid: secp256k1 and SHRINCS in one script
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #47  P2TR  both=valid   | c2/hash: hash with a 600-byte element
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #48  P2TR  both=valid   | c2/size: size with a 600-byte element
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #49  P2TR  both=valid   | c2/drop: drop with a 600-byte element
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #50  P2TR  both=valid   | c2/nip: nip with a 600-byte element
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #51  P2TR  both=valid   | c2/swap: swap with a 600-byte element
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #52  P2TR  both=valid   | c2/alt: alt with a 600-byte element
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #53  P2TR  both=valid   | c2/rot: rot with a 600-byte element
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #54  P2TR  both=valid   | c2/2swap: 2swap with a 600-byte element
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #55  P2TR  both=valid   | c2/2rot: 2rot with a 600-byte element
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #56  P2TR  both=valid   | c2/roll: roll with a 600-byte element
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #57  P2TR  both=valid   | c2/dup: dup with a 600-byte element
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #58  P2TR  both=valid   | c2/2dup: 2dup with a 600-byte element
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #59  P2TR  both=valid   | c2/3dup: 3dup with a 600-byte element
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #60  P2TR  both=valid   | c2/over: over with a 600-byte element
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #61  P2TR  both=valid   | c2/2over: 2over with a 600-byte element
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #62  P2TR  both=valid   | c2/pick: pick with a 600-byte element
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #63  P2TR  both=valid   | c2/tuck: tuck with a 600-byte element
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #64  P2TR  both=valid   | c2/ifdup: ifdup with a 600-byte element
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #65  P2TR  both=valid   | c2/dup: dup of a 6000-byte element
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #66  P2TR  both=valid   | c2/drop: a 6000-byte witness element
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #68  P2TR  both=valid   | c2/push_max: a 6000-byte push
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #70  P2TR  both=valid   | c2/push4: a 6000-byte push by OP_PUSHDATA4
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #71  P2TR  both=valid   | c2/final: large witness element left as the result
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #72  P2TR  both=valid   | c2/push_only: large push left as the result
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #73  P2TR  both=valid   | c2/success_wins: OP_SUCCESS187 precedes the element limit
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #74  P2TR  both=valid   | c2/success_d2: 0xd2 is OP_SUCCESS210
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #78  P2TR  both=valid   | c2/c0_single: 48-byte key in leaf version 0xc0: an unknown type
+        reason: P2TR leaf 0xc0: BIP342, untouched by either proposal
+  #79  P2TR  both=valid   | c2/c0_drop: a 520-byte witness element in leaf version 0xc0
+        reason: P2TR leaf 0xc0: BIP342, untouched by either proposal
+  #80  P2TR  both=INVALID | c2/c0_drop: a 521-byte witness element in leaf version 0xc0
+        reason: P2TR leaf 0xc0: BIP342, untouched by either proposal
+  #81  P2TR  both=INVALID | c2/c0_push: a 600-byte push in leaf version 0xc0
+        reason: P2TR leaf 0xc0: BIP342, untouched by either proposal
+  #82  P2TR  both=valid   | c2/c0_success: 0xd2 is OP_SUCCESS210 in leaf version 0xc0
+        reason: P2TR leaf 0xc0: BIP342, untouched by either proposal
+  #83  P2TR  both=valid   | c2/c4: leaf version 0xc4 succeeds unexecuted
+        reason: P2TR leaf version 0xc4 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #84  P2TR  both=valid   | c2/single: inactive: an invalid signature
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #85  P2TR  both=valid   | c2/drop: inactive: a 6001-byte witness element
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #88  P2MR  both=INVALID | p2mr/shrincs: SHRINCS key, invalid signature
+        reason: P2MR control byte 0xc3: Waystone uses v = c[0] = 0xc3 in the leaf hash (BIP360: c[0] & 0xfe = 0xc2), so k_m != r and the spend fails
+  #91  P2MR  both=INVALID | p2mr/c2_drop: a 6001-byte element in leaf version 0xc2
+        reason: P2MR control byte 0xc3: Waystone uses v = c[0] = 0xc3 in the leaf hash (BIP360: c[0] & 0xfe = 0xc2), so k_m != r and the spend fails
+  #93  P2MR  both=INVALID | p2mr/p521: P-521 key, invalid signature
+        reason: P2MR control byte 0xc3: Waystone uses v = c[0] = 0xc3 in the leaf hash (BIP360: c[0] & 0xfe = 0xc2), so k_m != r and the spend fails
+  #94  P2MR  both=INVALID | p2mr/reuse: four P-521 checks exhaust the budget
+        reason: P2MR control byte 0xc3: Waystone uses v = c[0] = 0xc3 in the leaf hash (BIP360: c[0] & 0xfe = 0xc2), so k_m != r and the spend fails
+  #97  P2TR  both=valid   | p521/tapscript: explicit SIGHASH_ALL (133 bytes)
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #99  P2TR  both=valid   | p521/tapscript: hash type 0x02
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #100 P2TR  both=valid   | p521/tapscript: hash type 0x03
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #101 P2TR  both=valid   | p521/tapscript: hash type 0x81
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #102 P2TR  both=valid   | p521/tapscript: hash type 0x82
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #103 P2TR  both=valid   | p521/tapscript: hash type 0x83
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #114 P2TR  both=valid   | p521/tapscript: 66-byte key in leaf version 0xc0: an unknown type
+        reason: P2TR leaf 0xc0: BIP342, untouched by either proposal
+  #115 P2TR  both=valid   | p521/tapscript: empty signature: false, no weight
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #117 P2TR  both=valid   | p521/tapscript: OP_CHECKSIGVERIFY, valid signature: pushes nothing
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #119 P2TR  both=valid   | p521/tapscript: key that is not a point (a reserved bit set), empty signature
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #121 P2TR  both=valid   | p521/tapscript: key that is not a point (x = p), empty signature
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #123 P2TR  both=valid   | p521/tapscript: key that is not a point (x with no point), empty signature
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #125 P2TR  both=valid   | p521/tapscript: key with x = 0, a curve point, empty signature
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #128 P2TR  both=valid   | p521/tapscript: after OP_CODESEPARATOR, signed at its position 0
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #130 P2TR  both=valid   | p521/tapscript: 3-of-3 fits the budget at weight 201
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #133 P2TR  both=valid   | p521/tapscript: 3 checks at weight 201 leave a budget of exactly 0
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #135 P2TR  both=valid   | p521/tapscript: an empty signature costs nothing with a budget of exactly 0 left
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #136 P2TR  both=valid   | p521/tapscript: an annex's serialized bytes bring the budget to exactly 0
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #138 P2TR  both=valid   | p521/tapscript: with an annex, signed over it
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #141 P2TR  both=valid   | p521/inactive: garbage signature passes
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #142 P2TR  both=valid   | p521/inactive: 4 checks of one key cost nothing
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #143 P2TR  both=valid   | c2/parity: SHRINCS key, output key of odd parity (control byte 0xc3)
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #144 P2TR  both=valid   | p521/parity: P-521 key, output key of odd parity (control byte 0xc3)
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #145 P2TR  both=INVALID | c2/parity: output key of odd parity, control byte 0xc2
+        reason: P2TR: BIP341 commitment check fails (independent of leaf rules)
+  #146 P2TR  both=INVALID | c2/parity: output key of even parity, control byte 0xc3
+        reason: P2TR: BIP341 commitment check fails (independent of leaf rules)
+  #147 P2TR  both=valid   | p521/sec1_67: 67-byte compressed SEC1 P-521 key, an unknown type: any signature passes
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #148 P2TR  both=valid   | p521/sec1_133: 133-byte uncompressed SEC1 P-521 key, an unknown type: any signature passes
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #149 P2TR  both=valid   | p521/sec1_67_false: 67-byte compressed SEC1 P-521 key, empty signature: false
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #151 P2TR  both=valid   | c2/unexec_max: a 6000-byte push in an unexecuted branch
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #152 P2TR  both=valid   | c2/ripemd160: ripemd160 of a 6000-byte element
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #153 P2TR  both=valid   | c2/sha1: sha1 of a 6000-byte element
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #154 P2TR  both=valid   | c2/sha256: sha256 of a 6000-byte element
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #155 P2TR  both=valid   | c2/hash160: hash160 of a 6000-byte element
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #156 P2TR  both=valid   | c2/hash256: hash256 of a 6000-byte element
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #158 P2TR  both=valid   | c2/hash_all: each hash opcode on copies of one 6000-byte element, then sha256 again
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #159 P2TR  both=valid   | c2/hash_all_rev: each hash opcode on copies of one 6000-byte element, hash256 first, then hash160 again
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #161 P2TR  both=valid   | c2/equal: two equal 6000-byte witness elements
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #165 P2TR  both=valid   | c2/equalverify: OP_EQUALVERIFY, two equal 6000-byte witness elements
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #169 P2TR  both=valid   | c2/verify: OP_VERIFY, 5999 zero bytes then 0x01: true
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #170 P2TR  both=valid   | c2/verify: OP_VERIFY, 0x80 then 5999 zero bytes: true
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #171 P2TR  both=valid   | c2/ifdup_false: OP_IFDUP, 6000 zero bytes: not duplicated
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #172 P2TR  both=valid   | c2/ifdup_false: OP_IFDUP, negative zero: not duplicated
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #174 P2TR  both=valid   | c2/ifdup_true: OP_IFDUP, 5999 zero bytes then 0x01: duplicated
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #175 P2TR  both=valid   | c2/ifdup_true: OP_IFDUP, 0x80 then 5999 zero bytes: duplicated
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #177 P2TR  both=valid   | c2/final: a true 6000-byte element left as the result
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #180 P2TR  both=valid   | c2/single: hash type 0x02
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #181 P2TR  both=valid   | c2/single: hash type 0x81
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #182 P2TR  both=valid   | c2/single: hash type 0x82
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #183 P2TR  both=valid   | c2/single: hash type 0x83
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #186 P2TR  both=valid   | c2/deep: stateful signature at depth 24 (918 bytes)
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #187 P2TR  both=valid   | c2/deep: stateful signature at depth 25 (935 bytes)
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #188 P2TR  both=valid   | c2/deep: stateful signature at depth 32 (1047 bytes)
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #189 P2TR  both=valid   | c2/deep: stateful signature at depth 33 (1063 bytes)
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #190 P2TR  both=valid   | c2/design: 2-of-3 of secp256k1, P-521 and SHRINCS keys: signatures by secp256k1 and p521
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #191 P2TR  both=valid   | c2/design: 2-of-3 of secp256k1, P-521 and SHRINCS keys: signatures by secp256k1 and shrincs
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #192 P2TR  both=valid   | c2/design: 2-of-3 of secp256k1, P-521 and SHRINCS keys: signatures by p521 and shrincs
+        reason: P2TR leaf version 0xc2 is not defined by Waystone/Wayscript: BIP341 makes it valid without executing the script
+  #199 P2MR  both=INVALID | p2mr/equal: two 6000-byte elements that differ in the last byte
+        reason: P2MR control byte 0xc3: Waystone uses v = c[0] = 0xc3 in the leaf hash (BIP360: c[0] & 0xfe = 0xc2), so k_m != r and the spend fails
+
+(2) TRANSPLANTED into a Waystone P2MR leaf 0xc2: differing outcomes (79), same (115), skipped (6)
+  #3   hashstone=INVALID wayscript=valid   | c2/single: SIGHASH_SINGLE without an output at its index
+        reason: key type 0x3c unknown: 48-byte key accepts any non-empty signature
+  #4   hashstone=INVALID wayscript=valid   | c2/single: explicit hash type 0x00
+        reason: key type 0x3c unknown: 48-byte key accepts any non-empty signature
+  #5   hashstone=INVALID wayscript=valid   | c2/single: explicit hash type 0x04
+        reason: key type 0x3c unknown: 48-byte key accepts any non-empty signature
+  #6   hashstone=INVALID wayscript=valid   | c2/single: S + 2 bytes
+        reason: key type 0x3c unknown: 48-byte key accepts any non-empty signature
+  #7   hashstone=INVALID wayscript=valid   | c2/single: S - 1 bytes
+        reason: key type 0x3c unknown: 48-byte key accepts any non-empty signature
+  #11  hashstone=INVALID wayscript=valid   | c2/deep: stateful signature at depth 255, last byte altered
+        reason: key type 0xb7 unknown: 48-byte key accepts any non-empty signature
+  #14  hashstone=INVALID wayscript=valid   | c2/single: altered byte
+        reason: key type 0x3c unknown: 48-byte key accepts any non-empty signature
+  #15  hashstone=INVALID wayscript=valid   | c2/single: signature over key_version 0
+        reason: key type 0x3c unknown: 48-byte key accepts any non-empty signature
+  #16  hashstone=INVALID wayscript=valid   | c2/single: signature with an empty context
+        reason: key type 0x3c unknown: 48-byte key accepts any non-empty signature
+  #17  hashstone=INVALID wayscript=valid   | c2/single: signature by another key
+        reason: key type 0x3c unknown: 48-byte key accepts any non-empty signature
+  #20  hashstone=INVALID wayscript=valid   | c2/codesep: signature without the codeseparator position
+        reason: key type 0x3c unknown: 48-byte key accepts any non-empty signature
+  #26  hashstone=valid   wayscript=INVALID | c2/unknown: 49-byte key, an unknown type: any signature passes
+        reason: key type 0x01 (secp256k1) is defined: key_data is 48 bytes, expected 32 -> fail
+  #27  hashstone=valid   wayscript=INVALID | c2/unknown_relay: 49-byte key, an unknown type: valid in a block (relay policy discourages it)
+        reason: key type 0x01 (secp256k1) is defined: key_data is 48 bytes, expected 32 -> fail
+  #29  hashstone=valid   wayscript=INVALID | c2/unknownadd: 49-byte key, OP_CHECKSIGADD: adds 1
+        reason: key type 0x01 (secp256k1) is defined: key_data is 48 bytes, expected 32 -> fail
+  #33  hashstone=INVALID wayscript=valid   | c2/xonly: 32-byte key, SHRINCS signature
+        reason: key type 0x10 unknown: 32-byte key accepts any non-empty signature
+  #34  hashstone=INVALID wayscript=valid   | c2/single: 48-byte key, BIP340 signature
+        reason: key type 0x3c unknown: 48-byte key accepts any non-empty signature
+  #35  hashstone=INVALID wayscript=valid   | c2/single: stateful indicator: charged 250, then verified
+        reason: key type 0x3c unknown: 48-byte key accepts any non-empty signature
+  #36  hashstone=INVALID wayscript=valid   | c2/single: stateless indicator: charged 1000 before verification
+        reason: key type 0x3c unknown: 48-byte key accepts any non-empty signature
+  #37  hashstone=valid   wayscript=INVALID | c2/mix_stateful: checks of an unknown key then one of a SHRINCS key: budget of exactly 1600 suffices
+        reason: key type 0x02 (secp521r1) is defined: key_data is 32 bytes, expected 66 -> fail
+  #39  hashstone=valid   wayscript=INVALID | c2/mix_stateless: checks of an unknown key then one of a SHRINCS key: budget of exactly 6650 suffices
+        reason: key type 0x02 (secp521r1) is defined: key_data is 32 bytes, expected 66 -> fail
+  #45  hashstone=INVALID wayscript=valid   | c2/add2: invalid second signature of the right length
+        reason: key type 0x3c unknown: 48-byte key accepts any non-empty signature; key type 0x82 unknown: 48-byte key accepts any non-empty signature
+  #47  hashstone=valid   wayscript=INVALID | c2/hash: hash with a 600-byte element
+        reason: large-element rule: hash opcode reads or copies an element larger than 520 bytes
+  #57  hashstone=valid   wayscript=INVALID | c2/dup: dup with a 600-byte element
+        reason: large-element rule: OP_DUP reads or copies an element larger than 520 bytes
+  #58  hashstone=valid   wayscript=INVALID | c2/2dup: 2dup with a 600-byte element
+        reason: large-element rule: OP_2DUP reads or copies an element larger than 520 bytes
+  #59  hashstone=valid   wayscript=INVALID | c2/3dup: 3dup with a 600-byte element
+        reason: large-element rule: OP_3DUP reads or copies an element larger than 520 bytes
+  #60  hashstone=valid   wayscript=INVALID | c2/over: over with a 600-byte element
+        reason: large-element rule: OP_OVER reads or copies an element larger than 520 bytes
+  #61  hashstone=valid   wayscript=INVALID | c2/2over: 2over with a 600-byte element
+        reason: large-element rule: OP_2OVER reads or copies an element larger than 520 bytes
+  #62  hashstone=valid   wayscript=INVALID | c2/pick: pick with a 600-byte element
+        reason: large-element rule: OP_PICK reads or copies an element larger than 520 bytes
+  #63  hashstone=valid   wayscript=INVALID | c2/tuck: tuck with a 600-byte element
+        reason: large-element rule: OP_TUCK reads or copies an element larger than 520 bytes
+  #64  hashstone=valid   wayscript=INVALID | c2/ifdup: ifdup with a 600-byte element
+        reason: large-element rule: OP_IFDUP reads or copies an element larger than 520 bytes
+  #65  hashstone=valid   wayscript=INVALID | c2/dup: dup of a 6000-byte element
+        reason: large-element rule: OP_DUP reads or copies an element larger than 520 bytes
+  #68  hashstone=valid   wayscript=INVALID | c2/push_max: a 6000-byte push
+        reason: push larger than 520 bytes (push limit unchanged in Wayscript)
+  #70  hashstone=valid   wayscript=INVALID | c2/push4: a 6000-byte push by OP_PUSHDATA4
+        reason: push larger than 520 bytes (push limit unchanged in Wayscript)
+  #72  hashstone=valid   wayscript=INVALID | c2/push_only: large push left as the result
+        reason: push larger than 520 bytes (push limit unchanged in Wayscript)
+  #80  hashstone=INVALID wayscript=valid   | c2/c0_drop: a 521-byte witness element in leaf version 0xc0
+        reason: leaf version 0xc0 is undefined in Waystone P2MR: succeeds with no execution
+  #81  hashstone=INVALID wayscript=valid   | c2/c0_push: a 600-byte push in leaf version 0xc0
+        reason: leaf version 0xc0 is undefined in Waystone P2MR: succeeds with no execution
+  #88  hashstone=INVALID wayscript=valid   | p2mr/shrincs: SHRINCS key, invalid signature
+        reason: key type 0x9e unknown: 48-byte key accepts any non-empty signature
+  #93  hashstone=INVALID wayscript=valid   | p2mr/p521: P-521 key, invalid signature
+        reason: key type 0x80 unknown: 66-byte key accepts any non-empty signature
+  #94  hashstone=INVALID wayscript=valid   | p2mr/reuse: four P-521 checks exhaust the budget
+        reason: key type 0x80 unknown: 66-byte key accepts any non-empty signature
+  #98  hashstone=INVALID wayscript=valid   | p521/tapscript: explicit hash type 0x00
+        reason: key type 0x80 unknown: 66-byte key accepts any non-empty signature
+  #104 hashstone=INVALID wayscript=valid   | p521/tapscript: undefined hash type 0x04
+        reason: key type 0x80 unknown: 66-byte key accepts any non-empty signature
+  #105 hashstone=INVALID wayscript=valid   | p521/tapscript: undefined hash type 0x80
+        reason: key type 0x80 unknown: 66-byte key accepts any non-empty signature
+  #106 hashstone=INVALID wayscript=valid   | p521/tapscript: undefined hash type 0xff
+        reason: key type 0x80 unknown: 66-byte key accepts any non-empty signature
+  #107 hashstone=INVALID wayscript=valid   | p521/tapscript: SIGHASH_SINGLE without an output at its index
+        reason: key type 0x80 unknown: 66-byte key accepts any non-empty signature
+  #108 hashstone=INVALID wayscript=valid   | p521/tapscript: signature over key_version 0
+        reason: key type 0x80 unknown: 66-byte key accepts any non-empty signature
+  #109 hashstone=INVALID wayscript=valid   | p521/tapscript: signature over key_version 0x01
+        reason: key type 0x80 unknown: 66-byte key accepts any non-empty signature
+  #110 hashstone=INVALID wayscript=valid   | p521/tapscript: altered s
+        reason: key type 0x80 unknown: 66-byte key accepts any non-empty signature
+  #111 hashstone=INVALID wayscript=valid   | p521/tapscript: 131-byte signature
+        reason: key type 0x80 unknown: 66-byte key accepts any non-empty signature
+  #112 hashstone=INVALID wayscript=valid   | p521/tapscript: 134-byte signature
+        reason: key type 0x80 unknown: 66-byte key accepts any non-empty signature
+  #113 hashstone=INVALID wayscript=valid   | p521/tapscript: 66-byte key, BIP340 signature
+        reason: key type 0x80 unknown: 66-byte key accepts any non-empty signature
+  #127 hashstone=INVALID wayscript=valid   | p521/tapscript: key with the y parity bit flipped (-P): P's signature fails
+        reason: key type 0x00 unknown: 66-byte key accepts any non-empty signature
+  #129 hashstone=INVALID wayscript=valid   | p521/tapscript: after OP_CODESEPARATOR, signed as if none executed
+        reason: key type 0x80 unknown: 66-byte key accepts any non-empty signature
+  #130 hashstone=valid   wayscript=INVALID | p521/tapscript: 3-of-3 fits the budget at weight 201
+        reason: key type 0x01 (secp256k1) is defined: key_data is 65 bytes, expected 32 -> fail
+  #132 hashstone=INVALID wayscript=valid   | p521/tapscript: one key checked 4 times exhausts the budget
+        reason: key type 0x80 unknown: 66-byte key accepts any non-empty signature
+  #134 hashstone=INVALID wayscript=valid   | p521/tapscript: one witness byte fewer leaves -1
+        reason: key type 0x80 unknown: 66-byte key accepts any non-empty signature
+  #137 hashstone=INVALID wayscript=valid   | p521/tapscript: an annex one byte shorter leaves a budget of -1
+        reason: key type 0x80 unknown: 66-byte key accepts any non-empty signature
+  #139 hashstone=INVALID wayscript=valid   | p521/tapscript: with an annex, signed as if none
+        reason: key type 0x80 unknown: 66-byte key accepts any non-empty signature
+  #140 hashstone=INVALID wayscript=valid   | p521/tapscript: signed over an annex the witness does not carry
+        reason: key type 0x80 unknown: 66-byte key accepts any non-empty signature
+  #147 hashstone=valid   wayscript=INVALID | p521/sec1_67: 67-byte compressed SEC1 P-521 key, an unknown type: any signature passes
+        reason: key type 0x03 (secp256k1+secp521r1) is defined: key_data is 66 bytes, expected 98 -> fail
+  #151 hashstone=valid   wayscript=INVALID | c2/unexec_max: a 6000-byte push in an unexecuted branch
+        reason: push larger than 520 bytes (push limit unchanged in Wayscript)
+  #152 hashstone=valid   wayscript=INVALID | c2/ripemd160: ripemd160 of a 6000-byte element
+        reason: large-element rule: hash opcode reads or copies an element larger than 520 bytes
+  #153 hashstone=valid   wayscript=INVALID | c2/sha1: sha1 of a 6000-byte element
+        reason: large-element rule: hash opcode reads or copies an element larger than 520 bytes
+  #154 hashstone=valid   wayscript=INVALID | c2/sha256: sha256 of a 6000-byte element
+        reason: large-element rule: hash opcode reads or copies an element larger than 520 bytes
+  #155 hashstone=valid   wayscript=INVALID | c2/hash160: hash160 of a 6000-byte element
+        reason: large-element rule: hash opcode reads or copies an element larger than 520 bytes
+  #156 hashstone=valid   wayscript=INVALID | c2/hash256: hash256 of a 6000-byte element
+        reason: large-element rule: hash opcode reads or copies an element larger than 520 bytes
+  #158 hashstone=valid   wayscript=INVALID | c2/hash_all: each hash opcode on copies of one 6000-byte element, then sha256 again
+        reason: large-element rule: OP_DUP reads or copies an element larger than 520 bytes
+  #159 hashstone=valid   wayscript=INVALID | c2/hash_all_rev: each hash opcode on copies of one 6000-byte element, hash256 first, then hash160 again
+        reason: large-element rule: OP_DUP reads or copies an element larger than 520 bytes
+  #161 hashstone=valid   wayscript=INVALID | c2/equal: two equal 6000-byte witness elements
+        reason: large-element rule: OP_EQUAL/OP_EQUALVERIFY reads or copies an element larger than 520 bytes
+  #165 hashstone=valid   wayscript=INVALID | c2/equalverify: OP_EQUALVERIFY, two equal 6000-byte witness elements
+        reason: large-element rule: OP_EQUAL/OP_EQUALVERIFY reads or copies an element larger than 520 bytes
+  #169 hashstone=valid   wayscript=INVALID | c2/verify: OP_VERIFY, 5999 zero bytes then 0x01: true
+        reason: large-element rule: OP_VERIFY reads or copies an element larger than 520 bytes
+  #170 hashstone=valid   wayscript=INVALID | c2/verify: OP_VERIFY, 0x80 then 5999 zero bytes: true
+        reason: large-element rule: OP_VERIFY reads or copies an element larger than 520 bytes
+  #171 hashstone=valid   wayscript=INVALID | c2/ifdup_false: OP_IFDUP, 6000 zero bytes: not duplicated
+        reason: large-element rule: OP_IFDUP reads or copies an element larger than 520 bytes
+  #172 hashstone=valid   wayscript=INVALID | c2/ifdup_false: OP_IFDUP, negative zero: not duplicated
+        reason: large-element rule: OP_IFDUP reads or copies an element larger than 520 bytes
+  #174 hashstone=valid   wayscript=INVALID | c2/ifdup_true: OP_IFDUP, 5999 zero bytes then 0x01: duplicated
+        reason: large-element rule: OP_IFDUP reads or copies an element larger than 520 bytes
+  #175 hashstone=valid   wayscript=INVALID | c2/ifdup_true: OP_IFDUP, 0x80 then 5999 zero bytes: duplicated
+        reason: large-element rule: OP_IFDUP reads or copies an element larger than 520 bytes
+  #184 hashstone=INVALID wayscript=valid   | c2/single: explicit hash type 0x80
+        reason: key type 0x3a unknown: 48-byte key accepts any non-empty signature
+  #185 hashstone=INVALID wayscript=valid   | c2/single: explicit hash type 0x84
+        reason: key type 0x3a unknown: 48-byte key accepts any non-empty signature
+  #197 hashstone=valid   wayscript=INVALID | p2mr/hash_all: each hash opcode on copies of one 6000-byte element
+        reason: large-element rule: OP_DUP reads or copies an element larger than 520 bytes
+  #198 hashstone=valid   wayscript=INVALID | p2mr/sec1_67: 67-byte compressed SEC1 P-521 key, an unknown type: any signature passes
+        reason: key type 0x03 (secp256k1+secp521r1) is defined: key_data is 66 bytes, expected 98 -> fail
+
+(2) TRANSPLANTED: same outcome or skipped
+  #0   hashstone=valid   wayscript=valid   | c2/single: stateful signature, SIGHASH_DEFAULT
+        reason: key type 0x3c unknown: 48-byte key accepts any non-empty signature
+  #1   hashstone=valid   wayscript=valid   | c2/single: explicit SIGHASH_ALL (S + 1 bytes)
+        reason: key type 0x3c unknown: 48-byte key accepts any non-empty signature
+  #2   hashstone=valid   wayscript=valid   | c2/single: explicit SIGHASH_SINGLE
+        reason: key type 0x3c unknown: 48-byte key accepts any non-empty signature
+  #8   hashstone=valid   wayscript=valid   | c2/single: stateful signature at depth 21 (3-byte leaf index)
+        reason: key type 0x3c unknown: 48-byte key accepts any non-empty signature
+  #9   hashstone=valid   wayscript=valid   | c2/deep: stateful signature at depth 255 (4615 bytes)
+        reason: key type 0xb7 unknown: 48-byte key accepts any non-empty signature
+  #10  hashstone=valid   wayscript=valid   | c2/deep: stateful signature at depth 255, leaf index 0, explicit SIGHASH_ALL
+        reason: key type 0xb7 unknown: 48-byte key accepts any non-empty signature
+  #12  hashstone=valid   wayscript=valid   | c2/single: stateless signature (5777 bytes)
+        reason: key type 0x3c unknown: 48-byte key accepts any non-empty signature
+  #13  hashstone=valid   wayscript=valid   | c2/single: stateless signature, explicit SIGHASH_ALL
+        reason: key type 0x3c unknown: 48-byte key accepts any non-empty signature
+  #18  hashstone=valid   wayscript=valid   | c2/empty_ok: empty signature: false, no weight
+        reason: ok
+  #19  hashstone=valid   wayscript=valid   | c2/codesep: signature with codeseparator position 0
+        reason: key type 0x3c unknown: 48-byte key accepts any non-empty signature
+  #21  hashstone=INVALID wayscript=INVALID | c2/under: OP_CHECKSIG with one stack item
+        reason: stack underflow
+  #22  hashstone=INVALID wayscript=INVALID | c2/under_verify: OP_CHECKSIGVERIFY with one stack item
+        reason: stack underflow
+  #23  hashstone=INVALID wayscript=INVALID | c2/under_add: OP_CHECKSIGADD with two stack items
+        reason: stack underflow
+  #24  hashstone=valid   wayscript=valid   | c2/add_num: OP_CHECKSIGADD, empty signature, a 4-byte number
+        reason: ok
+  #25  hashstone=INVALID wayscript=INVALID | c2/add_num: OP_CHECKSIGADD with a 5-byte number
+        reason: number operand longer than 4 bytes
+  #28  hashstone=valid   wayscript=valid   | c2/unknown_false: 49-byte key, empty signature: false
+        reason: ok
+  #30  hashstone=INVALID wayscript=INVALID | c2/empty_key: empty key, empty signature: fails
+        reason: empty public key
+  #31  hashstone=INVALID wayscript=INVALID | c2/empty_key: empty key, signature: fails
+        reason: empty public key
+  #32  hashstone=valid   wayscript=valid   | c2/xonly: 32-byte key, BIP340 signature
+        reason: key type 0x10 unknown: 32-byte key accepts any non-empty signature
+  #38  hashstone=INVALID wayscript=INVALID | c2/mix_stateful: checks of an unknown key then one of a SHRINCS key: budget of 1599 does not
+        reason: key type 0x02 (secp521r1) is defined: key_data is 32 bytes, expected 66 -> fail
+  #40  hashstone=INVALID wayscript=INVALID | c2/mix_stateless: checks of an unknown key then one of a SHRINCS key: budget of 6649 does not
+        reason: key type 0x02 (secp521r1) is defined: key_data is 32 bytes, expected 66 -> fail
+  #41  hashstone=valid   wayscript=valid   | c2/verify: OP_CHECKSIGVERIFY, valid signature
+        reason: key type 0x3c unknown: 48-byte key accepts any non-empty signature
+  #42  hashstone=INVALID wayscript=INVALID | c2/verify: OP_CHECKSIGVERIFY, empty signature
+        reason: OP_CHECKSIGVERIFY with empty signature
+  #43  hashstone=valid   wayscript=valid   | c2/add2: 2-of-2
+        reason: key type 0x3c unknown: 48-byte key accepts any non-empty signature; key type 0x82 unknown: 48-byte key accepts any non-empty signature
+  #44  hashstone=INVALID wayscript=INVALID | c2/add2: empty signature adds 0
+        reason: final element is false
+  #46  hashstone=valid   wayscript=valid   | c2/hybrid: secp256k1 and SHRINCS in one script
+        reason: key type 0x10 unknown: 32-byte key accepts any non-empty signature; key type 0x3c unknown: 48-byte key accepts any non-empty signature
+  #48  hashstone=valid   wayscript=valid   | c2/size: size with a 600-byte element
+        reason: ok
+  #49  hashstone=valid   wayscript=valid   | c2/drop: drop with a 600-byte element
+        reason: ok
+  #50  hashstone=valid   wayscript=valid   | c2/nip: nip with a 600-byte element
+        reason: ok
+  #51  hashstone=valid   wayscript=valid   | c2/swap: swap with a 600-byte element
+        reason: ok
+  #52  hashstone=valid   wayscript=valid   | c2/alt: alt with a 600-byte element
+        reason: ok
+  #53  hashstone=valid   wayscript=valid   | c2/rot: rot with a 600-byte element
+        reason: ok
+  #54  hashstone=valid   wayscript=valid   | c2/2swap: 2swap with a 600-byte element
+        reason: ok
+  #55  hashstone=valid   wayscript=valid   | c2/2rot: 2rot with a 600-byte element
+        reason: ok
+  #56  hashstone=valid   wayscript=valid   | c2/roll: roll with a 600-byte element
+        reason: ok
+  #66  hashstone=valid   wayscript=valid   | c2/drop: a 6000-byte witness element
+        reason: ok
+  #67  hashstone=INVALID wayscript=INVALID | c2/drop: a 6001-byte witness element
+        reason: initial stack element larger than 6,000 bytes
+  #69  hashstone=INVALID wayscript=INVALID | c2/push_over: a 6001-byte push
+        reason: push larger than 520 bytes (push limit unchanged in Wayscript)
+  #71  hashstone=valid   wayscript=valid   | c2/final: large witness element left as the result
+        reason: ok
+  #73  hashstone=valid   wayscript=valid   | c2/success_wins: OP_SUCCESS187 precedes the element limit
+        reason: OP_SUCCESS187 present: unconditionally valid
+  #74  hashstone=valid   wayscript=valid   | c2/success_d2: 0xd2 is OP_SUCCESS210
+        reason: OP_SUCCESS210 present: unconditionally valid
+  #75  hashstone=INVALID wayscript=INVALID | c2/multisig: OP_CHECKMULTISIG is disabled
+        reason: OP_CHECKMULTISIG(VERIFY) disabled
+  #76  hashstone=INVALID wayscript=INVALID | c2/minimalif: OP_IF takes a minimal argument
+        reason: MINIMALIF
+  #77  hashstone=INVALID wayscript=INVALID | c2/drop: 1001 initial elements
+        reason: initial stack has more than 1000 elements
+  #78  hashstone=valid   wayscript=valid   | c2/c0_single: 48-byte key in leaf version 0xc0: an unknown type
+        reason: leaf version 0xc0 is undefined in Waystone P2MR: succeeds with no execution
+  #79  hashstone=valid   wayscript=valid   | c2/c0_drop: a 520-byte witness element in leaf version 0xc0
+        reason: leaf version 0xc0 is undefined in Waystone P2MR: succeeds with no execution
+  #82  hashstone=valid   wayscript=valid   | c2/c0_success: 0xd2 is OP_SUCCESS210 in leaf version 0xc0
+        reason: leaf version 0xc0 is undefined in Waystone P2MR: succeeds with no execution
+  #83  hashstone=valid   wayscript=valid   | c2/c4: leaf version 0xc4 succeeds unexecuted
+        reason: leaf version 0xc4 is undefined in Waystone P2MR: succeeds with no execution
+  #84  hashstone=valid   wayscript=?       | c2/single: inactive: an invalid signature
+        reason: skipped: vector tests the pre-activation state
+  #85  hashstone=valid   wayscript=?       | c2/drop: inactive: a 6001-byte witness element
+        reason: skipped: vector tests the pre-activation state
+  #86  hashstone=valid   wayscript=valid   | p2mr/shrincs: SHRINCS key, stateful signature
+        reason: key type 0x9e unknown: 48-byte key accepts any non-empty signature
+  #87  hashstone=valid   wayscript=valid   | p2mr/shrincs: SHRINCS key, stateless signature (5777 bytes)
+        reason: key type 0x9e unknown: 48-byte key accepts any non-empty signature
+  #89  hashstone=valid   wayscript=valid   | p2mr/shrincs2: 2-of-2 of SHRINCS and secp256k1 keys
+        reason: key type 0x46 unknown: 32-byte key accepts any non-empty signature; key type 0x9e unknown: 48-byte key accepts any non-empty signature
+  #90  hashstone=valid   wayscript=valid   | p2mr/c2_drop: a 6000-byte element in leaf version 0xc2
+        reason: ok
+  #91  hashstone=INVALID wayscript=INVALID | p2mr/c2_drop: a 6001-byte element in leaf version 0xc2
+        reason: initial stack element larger than 6,000 bytes
+  #92  hashstone=valid   wayscript=valid   | p2mr/p521: P-521 key, valid signature
+        reason: key type 0x80 unknown: 66-byte key accepts any non-empty signature
+  #95  hashstone=valid   wayscript=valid   | p2mr/p521leaf: 2-of-2 of P-521 and secp256k1 keys in a single leaf
+        reason: key type 0x09 unknown: 32-byte key accepts any non-empty signature; key type 0x80 unknown: 66-byte key accepts any non-empty signature
+  #96  hashstone=valid   wayscript=valid   | p2mr/p521nofn: 2-of-2 of P-521 keys in a single leaf fits the budget
+        reason: key type 0x00 unknown: 66-byte key accepts any non-empty signature; key type 0x80 unknown: 66-byte key accepts any non-empty signature
+  #97  hashstone=valid   wayscript=valid   | p521/tapscript: explicit SIGHASH_ALL (133 bytes)
+        reason: key type 0x80 unknown: 66-byte key accepts any non-empty signature
+  #99  hashstone=valid   wayscript=valid   | p521/tapscript: hash type 0x02
+        reason: key type 0x80 unknown: 66-byte key accepts any non-empty signature
+  #100 hashstone=valid   wayscript=valid   | p521/tapscript: hash type 0x03
+        reason: key type 0x80 unknown: 66-byte key accepts any non-empty signature
+  #101 hashstone=valid   wayscript=valid   | p521/tapscript: hash type 0x81
+        reason: key type 0x80 unknown: 66-byte key accepts any non-empty signature
+  #102 hashstone=valid   wayscript=valid   | p521/tapscript: hash type 0x82
+        reason: key type 0x80 unknown: 66-byte key accepts any non-empty signature
+  #103 hashstone=valid   wayscript=valid   | p521/tapscript: hash type 0x83
+        reason: key type 0x80 unknown: 66-byte key accepts any non-empty signature
+  #114 hashstone=valid   wayscript=valid   | p521/tapscript: 66-byte key in leaf version 0xc0: an unknown type
+        reason: leaf version 0xc0 is undefined in Waystone P2MR: succeeds with no execution
+  #115 hashstone=valid   wayscript=valid   | p521/tapscript: empty signature: false, no weight
+        reason: ok
+  #116 hashstone=INVALID wayscript=INVALID | p521/tapscript: invalid non-empty signature fails the script
+        reason: final element is false
+  #117 hashstone=valid   wayscript=valid   | p521/tapscript: OP_CHECKSIGVERIFY, valid signature: pushes nothing
+        reason: key type 0x80 unknown: 66-byte key accepts any non-empty signature
+  #118 hashstone=INVALID wayscript=INVALID | p521/tapscript: OP_CHECKSIGVERIFY, empty signature: fails, no weight
+        reason: OP_CHECKSIGVERIFY with empty signature
+  #119 hashstone=valid   wayscript=valid   | p521/tapscript: key that is not a point (a reserved bit set), empty signature
+        reason: ok
+  #120 hashstone=INVALID wayscript=INVALID | p521/tapscript: key that is not a point (a reserved bit set), non-empty signature
+        reason: final element is false
+  #121 hashstone=valid   wayscript=valid   | p521/tapscript: key that is not a point (x = p), empty signature
+        reason: ok
+  #122 hashstone=INVALID wayscript=INVALID | p521/tapscript: key that is not a point (x = p), non-empty signature
+        reason: key type 0x01 (secp256k1) is defined: key_data is 65 bytes, expected 32 -> fail
+  #123 hashstone=valid   wayscript=valid   | p521/tapscript: key that is not a point (x with no point), empty signature
+        reason: ok
+  #124 hashstone=INVALID wayscript=INVALID | p521/tapscript: key that is not a point (x with no point), non-empty signature
+        reason: final element is false
+  #125 hashstone=valid   wayscript=valid   | p521/tapscript: key with x = 0, a curve point, empty signature
+        reason: ok
+  #126 hashstone=INVALID wayscript=INVALID | p521/tapscript: key with x = 0, a curve point, another key's signature
+        reason: final element is false
+  #128 hashstone=valid   wayscript=valid   | p521/tapscript: after OP_CODESEPARATOR, signed at its position 0
+        reason: key type 0x80 unknown: 66-byte key accepts any non-empty signature
+  #131 hashstone=INVALID wayscript=INVALID | p521/tapscript: OP_CHECKSIGADD with an empty signature adds 0
+        reason: key type 0x01 (secp256k1) is defined: key_data is 65 bytes, expected 32 -> fail
+  #133 hashstone=valid   wayscript=valid   | p521/tapscript: 3 checks at weight 201 leave a budget of exactly 0
+        reason: key type 0x80 unknown: 66-byte key accepts any non-empty signature
+  #135 hashstone=valid   wayscript=valid   | p521/tapscript: an empty signature costs nothing with a budget of exactly 0 left
+        reason: key type 0x80 unknown: 66-byte key accepts any non-empty signature
+  #136 hashstone=valid   wayscript=valid   | p521/tapscript: an annex's serialized bytes bring the budget to exactly 0
+        reason: key type 0x80 unknown: 66-byte key accepts any non-empty signature
+  #138 hashstone=valid   wayscript=valid   | p521/tapscript: with an annex, signed over it
+        reason: key type 0x80 unknown: 66-byte key accepts any non-empty signature
+  #141 hashstone=valid   wayscript=?       | p521/inactive: garbage signature passes
+        reason: skipped: vector tests the pre-activation state
+  #142 hashstone=valid   wayscript=?       | p521/inactive: 4 checks of one key cost nothing
+        reason: skipped: vector tests the pre-activation state
+  #143 hashstone=valid   wayscript=valid   | c2/parity: SHRINCS key, output key of odd parity (control byte 0xc3)
+        reason: key type 0x90 unknown: 48-byte key accepts any non-empty signature
+  #144 hashstone=valid   wayscript=valid   | p521/parity: P-521 key, output key of odd parity (control byte 0xc3)
+        reason: key type 0x81 unknown: 66-byte key accepts any non-empty signature
+  #145 hashstone=INVALID wayscript=?       | c2/parity: output key of odd parity, control byte 0xc2
+        reason: skipped: vector tests the P2TR output-key parity commitment, which P2MR does not have
+  #146 hashstone=INVALID wayscript=?       | c2/parity: output key of even parity, control byte 0xc3
+        reason: skipped: vector tests the P2TR output-key parity commitment, which P2MR does not have
+  #148 hashstone=valid   wayscript=valid   | p521/sec1_133: 133-byte uncompressed SEC1 P-521 key, an unknown type: any signature passes
+        reason: key type 0x04 unknown: 133-byte key accepts any non-empty signature
+  #149 hashstone=valid   wayscript=valid   | p521/sec1_67_false: 67-byte compressed SEC1 P-521 key, empty signature: false
+        reason: ok
+  #150 hashstone=INVALID wayscript=INVALID | c2/unexec_over: a 6001-byte push in an unexecuted branch
+        reason: push larger than 520 bytes (push limit unchanged in Wayscript)
+  #157 hashstone=INVALID wayscript=INVALID | c2/sha256: sha256 of another 6000-byte element
+        reason: large-element rule: hash opcode reads or copies an element larger than 520 bytes
+  #160 hashstone=INVALID wayscript=INVALID | c2/hash_all: each hash opcode on copies of another 6000-byte element
+        reason: large-element rule: OP_DUP reads or copies an element larger than 520 bytes
+  #162 hashstone=INVALID wayscript=INVALID | c2/equal: two 6000-byte elements that differ in the last byte
+        reason: large-element rule: OP_EQUAL/OP_EQUALVERIFY reads or copies an element larger than 520 bytes
+  #163 hashstone=INVALID wayscript=INVALID | c2/equal: two 6000-byte elements that differ in the first byte
+        reason: large-element rule: OP_EQUAL/OP_EQUALVERIFY reads or copies an element larger than 520 bytes
+  #164 hashstone=INVALID wayscript=INVALID | c2/equal: a 6000-byte element and its first 5999 bytes
+        reason: large-element rule: OP_EQUAL/OP_EQUALVERIFY reads or copies an element larger than 520 bytes
+  #166 hashstone=INVALID wayscript=INVALID | c2/equalverify: OP_EQUALVERIFY, two 6000-byte elements that differ in the last byte
+        reason: large-element rule: OP_EQUAL/OP_EQUALVERIFY reads or copies an element larger than 520 bytes
+  #167 hashstone=INVALID wayscript=INVALID | c2/verify: OP_VERIFY, 6000 zero bytes: false
+        reason: large-element rule: OP_VERIFY reads or copies an element larger than 520 bytes
+  #168 hashstone=INVALID wayscript=INVALID | c2/verify: OP_VERIFY, 5999 zero bytes then 0x80 (negative zero): false
+        reason: large-element rule: OP_VERIFY reads or copies an element larger than 520 bytes
+  #173 hashstone=INVALID wayscript=INVALID | c2/ifdup_false: OP_IFDUP, a true element where a false one is expected
+        reason: large-element rule: OP_IFDUP reads or copies an element larger than 520 bytes
+  #176 hashstone=INVALID wayscript=INVALID | c2/ifdup_true: OP_IFDUP, negative zero where a true element is expected
+        reason: large-element rule: OP_IFDUP reads or copies an element larger than 520 bytes
+  #177 hashstone=valid   wayscript=valid   | c2/final: a true 6000-byte element left as the result
+        reason: ok
+  #178 hashstone=INVALID wayscript=INVALID | c2/final: 6000 zero bytes left as the result
+        reason: final element is false
+  #179 hashstone=INVALID wayscript=INVALID | c2/final: negative zero left as the result
+        reason: final element is false
+  #180 hashstone=valid   wayscript=valid   | c2/single: hash type 0x02
+        reason: key type 0x3a unknown: 48-byte key accepts any non-empty signature
+  #181 hashstone=valid   wayscript=valid   | c2/single: hash type 0x81
+        reason: key type 0x3a unknown: 48-byte key accepts any non-empty signature
+  #182 hashstone=valid   wayscript=valid   | c2/single: hash type 0x82
+        reason: key type 0x3a unknown: 48-byte key accepts any non-empty signature
+  #183 hashstone=valid   wayscript=valid   | c2/single: hash type 0x83
+        reason: key type 0x3a unknown: 48-byte key accepts any non-empty signature
+  #186 hashstone=valid   wayscript=valid   | c2/deep: stateful signature at depth 24 (918 bytes)
+        reason: key type 0xb1 unknown: 48-byte key accepts any non-empty signature
+  #187 hashstone=valid   wayscript=valid   | c2/deep: stateful signature at depth 25 (935 bytes)
+        reason: key type 0xb1 unknown: 48-byte key accepts any non-empty signature
+  #188 hashstone=valid   wayscript=valid   | c2/deep: stateful signature at depth 32 (1047 bytes)
+        reason: key type 0xb1 unknown: 48-byte key accepts any non-empty signature
+  #189 hashstone=valid   wayscript=valid   | c2/deep: stateful signature at depth 33 (1063 bytes)
+        reason: key type 0xb1 unknown: 48-byte key accepts any non-empty signature
+  #190 hashstone=valid   wayscript=valid   | c2/design: 2-of-3 of secp256k1, P-521 and SHRINCS keys: signatures by secp256k1 and p521
+        reason: key type 0x0a unknown: 32-byte key accepts any non-empty signature; key type 0x81 unknown: 66-byte key accepts any non-empty signature
+  #191 hashstone=valid   wayscript=valid   | c2/design: 2-of-3 of secp256k1, P-521 and SHRINCS keys: signatures by secp256k1 and shrincs
+        reason: key type 0x0a unknown: 32-byte key accepts any non-empty signature; key type 0x1f unknown: 48-byte key accepts any non-empty signature
+  #192 hashstone=valid   wayscript=valid   | c2/design: 2-of-3 of secp256k1, P-521 and SHRINCS keys: signatures by p521 and shrincs
+        reason: key type 0x1f unknown: 48-byte key accepts any non-empty signature; key type 0x81 unknown: 66-byte key accepts any non-empty signature
+  #193 hashstone=INVALID wayscript=INVALID | c2/design: 2-of-3 of secp256k1, P-521 and SHRINCS keys: signatures by all three
+        reason: final element is false
+  #194 hashstone=INVALID wayscript=INVALID | c2/design: 2-of-3 of secp256k1, P-521 and SHRINCS keys: signatures by shrincs
+        reason: final element is false
+  #195 hashstone=valid   wayscript=valid   | p2mr/design: 2-of-3 of secp256k1, P-521 and SHRINCS keys: signatures by p521 and shrincs
+        reason: key type 0x07 unknown: 48-byte key accepts any non-empty signature; key type 0x81 unknown: 66-byte key accepts any non-empty signature
+  #196 hashstone=valid   wayscript=valid   | p2mr/design: 2-of-3 of secp256k1, P-521 and SHRINCS keys: signatures by secp256k1 and shrincs
+        reason: key type 0x07 unknown: 48-byte key accepts any non-empty signature; key type 0x0a unknown: 32-byte key accepts any non-empty signature
+  #199 hashstone=INVALID wayscript=INVALID | p2mr/equal: two 6000-byte elements that differ in the last byte
+        reason: large-element rule: OP_EQUAL/OP_EQUALVERIFY reads or copies an element larger than 520 bytes
+
+SUMMARY {'asis_same': 116, 'asis_diff': 84, 'trans_same': 115, 'trans_diff': 79, 'trans_skipped': 6}
+    1  INVALID->valid: key type 0x00 unknown
+    1  INVALID->valid: key type 0x10 unknown
+    2  INVALID->valid: key type 0x3a unknown
+   14  INVALID->valid: key type 0x3c unknown
+   19  INVALID->valid: key type 0x80 unknown
+    1  INVALID->valid: key type 0x9e unknown
+    1  INVALID->valid: key type 0xb7 unknown
+    2  INVALID->valid: leaf version 0xc0 is undefined in Waystone P2MR: succeeds with no execution
+    4  valid->INVALID: key type 0x01
+    2  valid->INVALID: key type 0x02
+    2  valid->INVALID: key type 0x03
+   26  valid->INVALID: large-element rule
+    4  valid->INVALID: push larger than 520 bytes (push limit unchanged in Wayscript)

@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Reference implementation of the Anchored Rescue validation primitives.
+"""Illustrative implementation of the rules in bip-rescue-claims.md.
 
-This file is the normative companion to bip-anchored-rescue.md. It favours
-clarity over speed and MUST NOT be used with real keys: the elliptic curve
-arithmetic is not constant time.
+The text of the document is normative; this file is not. It does not execute
+script: values that a script interpreter would produce (the top stack element
+after scriptSig, the public key of a successful signature check) are inputs.
+It favours clarity over speed and MUST NOT be used with real keys: the
+elliptic curve arithmetic is not constant time.
 
 Run `python3 reference.py` to execute the self-tests. Add `--write` to
 regenerate test-vectors.json.
@@ -19,10 +21,11 @@ import sys
 # Constants
 # --------------------------------------------------------------------------
 
-T_ANCESTRY = 1008        # minimum age, in blocks, of an ancestry anchor
-T_PREIMAGE = 4032        # minimum age, in blocks, of a preimage anchor
+T_ANCESTRY = 1008        # minimum age, in blocks, of an ancestry claim output
+T_PREIMAGE = 4032        # minimum age, in blocks, of a preimage claim output
 VETO_BURIAL = 100        # confirmations required of an exposing block
-PREIMAGE_BOND = 100_000  # minimum value, in satoshis, of a preimage anchor
+PREIMAGE_BOND = 100_000  # floor, in satoshis, of the value of a preimage claim output
+BOND_DIVISOR = 1000      # the bond is at least 1/BOND_DIVISOR of the value moved
 SEGWIT_HEIGHT = 481_824  # first mainnet height with enforced witness commitments
 MAX_BRANCH = 32          # maximum Merkle branch length in an exposure proof
 MAX_PATH_DEPTH = 8       # maximum number of derivation steps in one path
@@ -165,18 +168,27 @@ def sha_outputs(outputs):
 
 
 # --------------------------------------------------------------------------
-# Anchor construction
+# Claim output construction
 # --------------------------------------------------------------------------
 
 def target_id(spk):
     return tagged_hash("QRescue/target", spk)[:20]
 
 
+def witness_program(spk):
+    """(version, program) if spk is a BIP 141 witness program, else None."""
+    if 4 <= len(spk) <= 42 and (spk[0] == 0 or 0x51 <= spk[0] <= 0x60) and spk[1] == len(spk) - 2:
+        return (0 if spk[0] == 0 else spk[0] - 0x50), spk[2:]
+    return None
+
+
 def is_legacy_spk(spk):
-    """True unless spk is a witness program of version 2 or higher."""
-    if 4 <= len(spk) <= 42 and 0x52 <= spk[0] <= 0x60 and spk[1] == len(spk) - 2:
-        return False
-    return True
+    """True iff spk is a version 0 witness program, a version 1 witness
+    program of exactly 32 bytes, or not a witness program at all."""
+    wp = witness_program(spk)
+    if wp is None:
+        return True
+    return wp[0] == 0 or (wp[0] == 1 and len(wp[1]) == 32)
 
 
 def sha_legacy_prevouts(outpoints):
@@ -188,20 +200,45 @@ def tx_digest(legacy_outpoints, outputs):
     return sha_legacy_prevouts(legacy_outpoints) + sha_outputs(outputs)
 
 
+def ancestry_inner(claims, digest):
+    """The value a helper is given. It is bound to one tx_digest."""
+    return tagged_hash("QRescue/ancestry/inner", claims + digest)
+
+
+def preimage_inner(x, digest):
+    return tagged_hash("QRescue/preimage/inner", x + digest)
+
+
+def ancestry_commitment_from_inner(inner, digest):
+    return tagged_hash("QRescue/ancestry", inner + digest)
+
+
+def preimage_commitment_from_inner(inner, digest):
+    return tagged_hash("QRescue/preimage", inner + digest)[:20]
+
+
 def ancestry_commitment(claims, legacy_outpoints, outputs):
-    return tagged_hash("QRescue/ancestry", sha256(claims) + tx_digest(legacy_outpoints, outputs))
+    d = tx_digest(legacy_outpoints, outputs)
+    return ancestry_commitment_from_inner(ancestry_inner(claims, d), d)
 
 
 def preimage_commitment(x, legacy_outpoints, outputs):
-    return tagged_hash("QRescue/preimage", sha256(x) + tx_digest(legacy_outpoints, outputs))[:20]
+    d = tx_digest(legacy_outpoints, outputs)
+    return preimage_commitment_from_inner(preimage_inner(x, d), d)
 
 
-def ancestry_anchor_spk(claims, legacy_outpoints, outputs):
+def ancestry_claim_spk(claims, legacy_outpoints, outputs):
     return b"\x53\x20" + ancestry_commitment(claims, legacy_outpoints, outputs)
 
 
-def preimage_anchor_spk(x, target_spk, legacy_outpoints, outputs):
+def preimage_claim_spk(x, target_spk, legacy_outpoints, outputs):
     return b"\x53\x28" + preimage_commitment(x, legacy_outpoints, outputs) + target_id(target_spk)
+
+
+def required_bond(target_value):
+    """Minimum value of a preimage claim output that covers inputs worth
+    target_value satoshis: max(PREIMAGE_BOND, ceil(target_value / BOND_DIVISOR))."""
+    return max(PREIMAGE_BOND, -(-target_value // BOND_DIVISOR))
 
 
 # --------------------------------------------------------------------------
@@ -410,7 +447,9 @@ def parse_stripped_tx(raw):
 
 
 def strip_witness(raw):
-    """Convert a BIP 144 transaction to the serialization without witness."""
+    """Convert a transaction in the BIP 144 extended serialization (marker 00,
+    flag 01) to the serialization without witness. Returns None for anything
+    else, including a transaction serialized without marker and flag."""
     try:
         r = Reader(raw)
         version = r.take(4)
@@ -454,14 +493,16 @@ def coinbase_witness_commitment(coinbase_stripped):
     return found
 
 
-def verify_exposure_proof(e, proof, spend_height, anchor_height, header_merkle_root_at):
+def verify_exposure_proof(e, proof, spend_height, claim_height, header_merkle_root_at):
     """Validate an exposure proof for the 32-byte string e.
 
     The exposing block must be buried VETO_BURIAL deep and must be earlier
-    than the height at which the anchor matures.
+    than the height at which the claim output matures.
 
     header_merkle_root_at(height) returns the 32-byte Merkle root field of the
-    active-chain block header at that height.
+    header at that height on the chain being validated: the ancestor, at that
+    height, of the block that contains the veto (for the mempool, the block at
+    that height on the chain ending in the current tip).
     """
     try:
         r = Reader(proof)
@@ -469,7 +510,7 @@ def verify_exposure_proof(e, proof, spend_height, anchor_height, header_merkle_r
         kind = r.u8()
         if kind not in (0, 1) or height + VETO_BURIAL > spend_height:
             return False
-        if height >= anchor_height + T_PREIMAGE:
+        if height >= claim_height + T_PREIMAGE:
             return False
         if kind == 1 and height < SEGWIT_HEIGHT:
             return False
@@ -504,8 +545,10 @@ def verify_exposure_proof(e, proof, spend_height, anchor_height, header_merkle_r
             if len(tx) == 64 or parse_stripped_tx(tx) is None:
                 return False
             return merkle_root_from_branch(dsha256(tx), index, branch) == root
+        # kind 1 requires the marker and flag: a transaction without witness
+        # data is proven with kind 0. The coinbase has no wtxid of its own.
         if strip_witness(tx) is None or index == 0:
-            return False                      # the coinbase has no wtxid of its own
+            return False
         witness_root = merkle_root_from_branch(dsha256(tx), index, branch)
         if witness_root is None:
             return False
@@ -514,24 +557,27 @@ def verify_exposure_proof(e, proof, spend_height, anchor_height, header_merkle_r
         return False
 
 
-def verify_veto(anchor_program, anchor_height, spend_height, witness, header_merkle_root_at):
-    """Veto-mode spend of a preimage anchor. witness = [X, S, proof]."""
-    if len(anchor_program) != 40 or len(witness) != 3:
+def verify_veto(claim_program, claim_height, spend_height, witness, header_merkle_root_at):
+    """Veto-mode spend of a preimage claim output. witness = [X, S, proof].
+
+    This checks the input only. The transaction-level rule that the value of
+    a vetoed claim output is paid as fee is checked in rescue_context()."""
+    if len(claim_program) != 40 or len(witness) != 3:
         return False
     x, spk, proof = witness
-    if target_id(spk) != anchor_program[20:]:
+    if target_id(spk) != claim_program[20:]:
         return False
     if not preimage_links(x, spk):
         return False
-    return verify_exposure_proof(x[1:33], proof, spend_height, anchor_height, header_merkle_root_at)
+    return verify_exposure_proof(x[1:33], proof, spend_height, claim_height, header_merkle_root_at)
 
 
 # --------------------------------------------------------------------------
 # Transaction-level rules
 # --------------------------------------------------------------------------
 
-def rescue_context(inputs, outputs, spend_height, h_b, header_merkle_root_at=lambda h: None):
-    """Validate every anchor input of a transaction.
+def rescue_context(inputs, outputs, spend_height, h_r=None, header_merkle_root_at=lambda h: None):
+    """Validate every claim input of a transaction.
 
     inputs: list of dicts with keys
         outpoint        36-byte outpoint being spent
@@ -540,35 +586,40 @@ def rescue_context(inputs, outputs, spend_height, h_b, header_merkle_root_at=lam
         height          height of the block that created that output
         witness         witness stack
         script_sig_top  (legacy inputs only) see rescue_preimage()
+    outputs: list of (value, scriptPubKey).
     spend_height: height of the block containing the transaction (for the
                   mempool: the height of the next block).
-    h_b:          the Phase B height.
+    h_r:          the restriction height, or None if no restriction has been
+                  deployed. Ancestry claim outputs are defined only together
+                  with a restriction; with h_r=None a 32-byte version 3
+                  program is not interpreted here.
 
     Returns (ok, ancestry_keys, covered_spks, extra_sigop_cost). ok is False
-    if any anchor input is invalid, which makes the transaction invalid.
+    if any claim input is invalid, which makes the transaction invalid.
     """
     fail = (False, set(), set(), 0)
     legacy = [i["outpoint"] for i in inputs if is_legacy_spk(i["spk"])]
-    ancestry_keys, covered, cost = set(), set(), 0
+    ancestry_keys, covered, cost, vetoed_value = set(), set(), 0, 0
     for inp in inputs:
         spk, wit = inp["spk"], inp["witness"]
         age = spend_height - inp["height"]
-        if len(spk) == 34 and spk[:2] == b"\x53\x20":       # ancestry anchor
-            if len(wit) != 1 or age < T_ANCESTRY or spend_height < h_b:
+        if len(spk) == 34 and spk[:2] == b"\x53\x20":       # ancestry claim output
+            if h_r is None:
+                continue                                    # undefined until a restriction is deployed
+            if len(wit) != 1 or age < T_ANCESTRY or spend_height < h_r:
                 return fail
             keys = parse_and_verify_claims(wit[0])
             if keys is None or ancestry_commitment(wit[0], legacy, outputs) != spk[2:]:
                 return fail
             ancestry_keys |= keys
             cost += claims_sigop_cost(wit[0])
-        elif len(spk) == 42 and spk[:2] == b"\x53\x28":     # preimage anchor
+        elif len(spk) == 42 and spk[:2] == b"\x53\x28":     # preimage claim output
             if len(wit) == 3:                               # veto mode
                 if not verify_veto(spk[2:], inp["height"], spend_height, wit, header_merkle_root_at):
                     return fail
+                vetoed_value += inp["value"]
                 continue
             if len(wit) != 1 or wit[0] != b"" or age < T_PREIMAGE:
-                return fail
-            if inp["value"] < PREIMAGE_BOND:
                 return fail
             x = target = None
             for other in inputs:
@@ -578,26 +629,28 @@ def rescue_context(inputs, outputs, spend_height, h_b, header_merkle_root_at=lam
                     break
             if x is None or not preimage_links(x, target):
                 return fail
+            target_value = sum(i["value"] for i in inputs if i["spk"] == target)
+            if inp["value"] < required_bond(target_value):
+                return fail
             if preimage_commitment(x, legacy, outputs) != spk[2:22]:
                 return fail
             covered.add(target)
+    if vetoed_value:
+        # The value of every vetoed claim output is paid as fee.
+        if sum(v for v, _ in outputs) > sum(i["value"] for i in inputs) - vetoed_value:
+            return fail
     return True, ancestry_keys, covered, cost
 
 
-def legacy_sigcheck_allowed(input_spk, pubkey, ancestry_keys, covered):
-    """Phase B predicate, evaluated for every successful secp256k1 signature
-    check performed while validating a legacy input."""
+def sigcheck_allowed(input_spk, pubkey, spend_height, h_r, ancestry_keys, covered):
+    """The restriction predicate, evaluated for every successful secp256k1
+    signature check performed while validating an input.
+
+    Inputs that do not spend a legacy scriptPubKey are outside the rule, and
+    so is every input below the restriction height."""
+    if h_r is None or spend_height < h_r or not is_legacy_spk(input_spk):
+        return True
     return input_spk in covered or pubkey_x(pubkey) in ancestry_keys
-
-
-def phase_a_output_allowed(spk):
-    """Phase A predicate for a newly created output."""
-    is_wp = 4 <= len(spk) <= 42 and spk[1] == len(spk) - 2 and (spk[0] == 0 or 0x51 <= spk[0] <= 0x60)
-    if not is_wp:
-        return spk[:1] == b"\x6a"
-    if spk[0] == 0:
-        return False
-    return not (spk[0] == 0x51 and len(spk) == 34)
 
 
 # --------------------------------------------------------------------------
@@ -634,8 +687,12 @@ def branch_for(levels, index):
 
 
 def main():
-    vectors = {"ancestry": [], "preimage": [], "exposure": [], "invalid_claims": []}
-    H_B = 900_000                                       # test value only
+    vectors = {"ancestry": [], "preimage": [], "bond": [], "legacy_classification": [],
+               "exposure": [], "veto_transaction": [], "invalid_claims": []}
+    H_R = 900_000                                       # test value only
+
+    def P2MR(tag):
+        return b"\x52\x20" + sha256(tag)
 
     # --- BIP 32 test vector 1: m/0' and m/0'/1 -----------------------------
     xprv_m0h = b58check_decode("xprv9uHRZZhk6KAJC1avXpDAp4MDc3sQKNxDiPvvkX8Br5ngLNv1TxvUxt4cV1rGL5hj6KCesnDYUhd7oWgT11eZG7XnxHrnYeSvkzY7d2bhkJ7")
@@ -667,26 +724,33 @@ def main():
     assert bip86_out in keys86 and bip86_int in keys86 and len(keys86) == 3, "BIP 86 mismatch"
     assert claims_sigop_cost(claims86) == 12
 
-    dest = [(149_000, b"\x52\x20" + sha256(b"example P2MR root"))]
-    other = [(149_000, b"\x52\x20" + sha256(b"attacker root"))]
+    # --- ancestry rescue ----------------------------------------------------
+    dest = [(149_000, P2MR(b"example P2MR root"))]
+    other = [(149_000, P2MR(b"attacker root"))]
     op_a, op_l, op_l2 = b"\xaa" * 32 + b"\x00" * 4, b"\xbb" * 32 + b"\x01\x00\x00\x00", b"\xcc" * 36
-    h0 = H_B + 10
-    spk = ancestry_anchor_spk(claims86, [op_l], dest)
+    h0 = H_R + 10
+    spk = ancestry_claim_spk(claims86, [op_l], dest)
+    tr_spk = b"\x51\x20" + bip86_out
     a_in = {"outpoint": op_a, "spk": spk, "value": 330, "height": h0, "witness": [claims86]}
-    l_in = {"outpoint": op_l, "spk": b"\x51\x20" + bip86_out, "value": 150_000, "height": 5, "witness": [b"\x00" * 64]}
+    l_in = {"outpoint": op_l, "spk": tr_spk, "value": 150_000, "height": 5, "witness": [b"\x00" * 64]}
     fee_in = {"outpoint": b"\xdd" * 36, "spk": dest[0][1], "value": 5000, "height": 9, "witness": []}
-    ok, ak, cov, cost = rescue_context([a_in, l_in], dest, h0 + T_ANCESTRY, H_B)
-    assert ok and cost == 12 and legacy_sigcheck_allowed(l_in["spk"], bip86_out, ak, cov)
-    assert not legacy_sigcheck_allowed(l_in["spk"], b"\x02" + b"\x11" * 32, ak, cov)
-    assert rescue_context([fee_in, a_in, l_in], dest, h0 + 5000, H_B)[0], "non-legacy fee input rejected"
-    assert not rescue_context([a_in, l_in], dest, h0 + T_ANCESTRY - 1, H_B)[0], "immature anchor accepted"
-    assert not rescue_context([a_in, l_in], other, h0 + 5000, H_B)[0], "output substitution accepted"
-    assert not rescue_context([a_in], dest, h0 + 5000, H_B)[0], "legacy input removal accepted"
-    assert not rescue_context([a_in, l_in, dict(l_in, outpoint=op_l2)], dest, h0 + 5000, H_B)[0]
-    assert not rescue_context([dict(a_in, witness=[])], dest, h0 + 10**6, H_B)[0], "empty witness accepted"
-    early = dict(a_in, height=H_B - 5000)
-    assert not rescue_context([early, l_in], dest, H_B - 1, H_B)[0], "ancestry reveal before Phase B accepted"
-    assert rescue_context([early, l_in], dest, H_B, H_B)[0]
+    ok, ak, cov, cost = rescue_context([a_in, l_in], dest, h0 + T_ANCESTRY, H_R)
+    assert ok and cost == 12 and sigcheck_allowed(tr_spk, bip86_out, h0 + T_ANCESTRY, H_R, ak, cov)
+    assert not sigcheck_allowed(tr_spk, b"\x02" + b"\x11" * 32, h0 + T_ANCESTRY, H_R, ak, cov)
+    assert rescue_context([fee_in, a_in, l_in], dest, h0 + 5000, H_R)[0], "non-legacy fee input rejected"
+    assert not rescue_context([a_in, l_in], dest, h0 + T_ANCESTRY - 1, H_R)[0], "immature claim accepted"
+    assert not rescue_context([a_in, l_in], other, h0 + 5000, H_R)[0], "output substitution accepted"
+    assert not rescue_context([a_in], dest, h0 + 5000, H_R)[0], "legacy input removal accepted"
+    assert not rescue_context([a_in, l_in, dict(l_in, outpoint=op_l2)], dest, h0 + 5000, H_R)[0]
+    assert not rescue_context([dict(a_in, witness=[])], dest, h0 + 10**6, H_R)[0], "empty witness accepted"
+    # a 3-element witness is defined for preimage claim outputs only
+    assert not rescue_context([dict(a_in, witness=[claims86, b"", b""]), l_in], dest, h0 + 5000, H_R)[0]
+    early = dict(a_in, height=H_R - 5000)
+    assert not rescue_context([early, l_in], dest, H_R - 1, H_R)[0], "ancestry reveal below H_R accepted"
+    assert rescue_context([early, l_in], dest, H_R, H_R)[0]
+    # Without a restriction deployment the 32-byte program is not defined here.
+    assert rescue_context([dict(a_in, witness=[])], dest, h0 + 1, None) == (True, set(), set(), 0)
+    d86 = tx_digest([op_l], dest)
     vectors["ancestry"].append({
         "comment": "BIP 86 vector wallet; parent node m/86'/0'; three paths",
         "parent_private_key": coin_node[0].to_bytes(32, "big").hex(),
@@ -696,7 +760,9 @@ def main():
         "sigop_cost": 12,
         "legacy_outpoints": [op_l.hex()],
         "outputs": ser_outputs(dest).hex(),
-        "anchor_scriptPubKey": spk.hex(),
+        "tx_digest": d86.hex(),
+        "inner": ancestry_inner(claims86, d86).hex(),
+        "claim_scriptPubKey": spk.hex(),
     })
 
     # --- invalid ancestry claims ------------------------------------------
@@ -713,7 +779,7 @@ def main():
         assert parse_and_verify_claims(blob) is None, why
         vectors["invalid_claims"].append({"comment": why, "claims": blob.hex()})
 
-    # --- preimage anchors ---------------------------------------------------
+    # --- preimage claim outputs ---------------------------------------------
     pt = point_mul(k)                                  # m/0'/1 of BIP 32 TV1
     pk = ser_compressed(pt)
     pk_u = b"\x04" + pt[0].to_bytes(32, "big") + pt[1].to_bytes(32, "big")
@@ -727,24 +793,98 @@ def main():
     }
     for name, (tspk, x, top, wit) in cases.items():
         assert rescue_preimage(tspk, top, wit) == x and preimage_links(x, tspk), name
-        aspk = preimage_anchor_spk(x, tspk, [op_l], dest)
+        aspk = preimage_claim_spk(x, tspk, [op_l], dest)
         ins = [{"outpoint": op_a, "spk": aspk, "value": PREIMAGE_BOND, "height": 2000, "witness": [b""]},
                {"outpoint": op_l, "spk": tspk, "value": 1, "height": 7, "witness": wit, "script_sig_top": top}]
-        ok, ak, cov, _ = rescue_context(ins, dest, 2000 + T_PREIMAGE, H_B)
-        assert ok and legacy_sigcheck_allowed(tspk, pk, ak, cov), name
-        assert not rescue_context(ins, dest, 2000 + T_PREIMAGE - 1, H_B)[0], name
-        assert not rescue_context(ins, other, 9000, H_B)[0], name
-        assert not rescue_context(ins[:1], dest, 9000, H_B)[0], name
-        assert not rescue_context([dict(ins[0], value=PREIMAGE_BOND - 1), ins[1]], dest, 9000, H_B)[0], name
+        ok, ak, cov, _ = rescue_context(ins, dest, 2000 + T_PREIMAGE)
+        assert ok and cov == {tspk}, name
+        # preimage rescue does not depend on a restriction being deployed
+        assert rescue_context(ins, dest, 2000 + T_PREIMAGE, H_R)[0], name
+        assert sigcheck_allowed(tspk, pk, H_R, H_R, ak, cov), name
+        assert not sigcheck_allowed(tspk, pk, H_R, H_R, set(), set()), name
+        assert not rescue_context(ins, dest, 2000 + T_PREIMAGE - 1)[0], name
+        assert not rescue_context(ins, other, 9000)[0], name
+        assert not rescue_context(ins[:1], dest, 9000)[0], name
+        assert not rescue_context([dict(ins[0], value=PREIMAGE_BOND - 1), ins[1]], dest, 9000)[0], name
+        assert not rescue_context([dict(ins[0], witness=[b"\x00"]), ins[1]], dest, 9000)[0], name
+        d = tx_digest([op_l], dest)
         vectors["preimage"].append({
             "comment": name, "target_scriptPubKey": tspk.hex(), "preimage_X": x.hex(),
             "legacy_outpoints": [op_l.hex()], "outputs": ser_outputs(dest).hex(),
-            "anchor_scriptPubKey": aspk.hex()})
+            "tx_digest": d.hex(), "inner": preimage_inner(x, d).hex(),
+            "claim_scriptPubKey": aspk.hex()})
     # script-hash outputs and exposed-key outputs are not eligible
     for bad_spk, x in ((b"\x51\x20" + pk[1:], pk), (b"\x00\x20" + sha256(wscript), wscript),
                        (b"\xa9\x14" + hash160(wscript) + b"\x87", wscript),
                        (b"\xa9\x14" + hash160(b"\x00\x14" + hash160(pk)) + b"\x87", b"\x00\x14" + hash160(pk))):
         assert not preimage_links(x, bad_spk)
+
+    # --- proportional bond --------------------------------------------------
+    for value, bond in ((0, 100_000), (1, 100_000), (100_000_000, 100_000), (100_000_001, 100_001),
+                        (400_000_000, 400_000), (400_000_001, 400_001), (100_000_000_000, 100_000_000)):
+        assert required_bond(value) == bond, value
+        vectors["bond"].append({"target_input_value": value, "minimum_claim_output_value": bond})
+    wpk = cases["p2wpkh"][0]
+    op_l3 = b"\xee" * 36
+    big_out = [(1_000_000_000, P2MR(b"holder"))]
+    bspk = preimage_claim_spk(pk, wpk, [op_l, op_l3], big_out)
+    b_claim = {"outpoint": op_a, "spk": bspk, "value": 1_000_000, "height": 2000, "witness": [b""]}
+    b_l1 = {"outpoint": op_l, "spk": wpk, "value": 600_000_000, "height": 7, "witness": [b"sig", pk]}
+    b_l2 = {"outpoint": op_l3, "spk": wpk, "value": 400_000_001, "height": 8, "witness": [b"sig", pk]}
+    # V is the total over every input that spends S: 1,000,000,001 sat -> bond 1,000,001 sat
+    assert not rescue_context([b_claim, b_l1, b_l2], big_out, 9000)[0], "bond below V/1000 accepted"
+    assert rescue_context([dict(b_claim, value=1_000_001), b_l1, b_l2], big_out, 9000)[0]
+    assert rescue_context([b_claim, b_l1, dict(b_l2, value=400_000_000)], big_out, 9000)[0]
+
+    # --- nested commitment: what a helper is given cannot be redirected -----
+    thief_out = [(149_000, P2MR(b"thief"))]
+    d_h, d_t = tx_digest([op_l], dest), tx_digest([op_l], thief_out)
+    inner = preimage_inner(pk, d_h)                    # given to the helper together with op_l and dest
+    assert b"\x53\x28" + preimage_commitment_from_inner(inner, d_h) + target_id(wpk) == \
+        preimage_claim_spk(pk, wpk, [op_l], dest), "helper cannot recompute c"
+    legacy_w = {"outpoint": op_l, "spk": wpk, "value": 1, "height": 7, "witness": [b"sig", pk]}
+    for forged_c in (preimage_commitment_from_inner(inner, d_t),                     # inner reused for other outputs
+                     tagged_hash("QRescue/preimage", sha256(pk) + d_t)[:20],         # the v0.2.0 construction
+                     tagged_hash("QRescue/preimage/inner", inner + d_t)[:20]):
+        forged = {"outpoint": b"\xa2" * 36, "spk": b"\x53\x28" + forged_c + target_id(wpk),
+                  "value": PREIMAGE_BOND, "height": 2000, "witness": [b""]}
+        assert not rescue_context([forged, legacy_w], thief_out, 9000)[0], "competing claim from inner accepted"
+        assert not rescue_context([forged, legacy_w], dest, 9000)[0]
+    inner_a = ancestry_inner(claims86, d_h)
+    assert b"\x53\x20" + ancestry_commitment_from_inner(inner_a, d_h) == spk
+    for forged_c in (ancestry_commitment_from_inner(inner_a, d_t),
+                     tagged_hash("QRescue/ancestry", sha256(claims86) + d_t)):
+        forged = {"outpoint": b"\xa3" * 36, "spk": b"\x53\x20" + forged_c, "value": 330, "height": h0,
+                  "witness": [claims86]}
+        assert not rescue_context([forged, l_in], thief_out, h0 + 5000, H_R)[0], "competing ancestry claim accepted"
+
+    # --- scope of the restriction ---------------------
+    p2a = bytes.fromhex("51024e73")
+    way = P2MR(b"leaf with a secp256k1 key")
+    for spk_hex, legacy, what in (
+            ("76a914" + "00" * 20 + "88ac", True, "P2PKH"), ("a914" + "00" * 20 + "87", True, "P2SH"),
+            ("21" + "02" * 33 + "ac", True, "P2PK"), ("0014" + "00" * 20, True, "P2WPKH"),
+            ("0020" + "00" * 32, True, "P2WSH"), ("5120" + "00" * 32, True, "P2TR"),
+            ("51", True, "bare script without a signature check"),
+            ("51024e73", False, "P2A"), ("5114" + "00" * 20, False, "version 1, 20 bytes"),
+            ("5220" + "00" * 32, False, "P2MR"), ("5320" + "00" * 32, False, "ancestry claim output"),
+            ("5328" + "00" * 40, False, "preimage claim output"), ("6002" + "00" * 2, False, "version 16")):
+        assert is_legacy_spk(bytes.fromhex(spk_hex)) == legacy, what
+        vectors["legacy_classification"].append({"scriptPubKey": spk_hex, "legacy": legacy, "comment": what})
+    some_key = b"\x02" + b"\x11" * 32
+    assert not sigcheck_allowed(tr_spk, some_key, H_R, H_R, set(), set()), "restriction not applied at H_R"
+    assert sigcheck_allowed(tr_spk, some_key, H_R - 1, H_R, set(), set()), "restriction applied below H_R"
+    assert sigcheck_allowed(tr_spk, some_key, H_R + 10**6, None, set(), set()), "restriction without deployment"
+    assert sigcheck_allowed(way, some_key, H_R, H_R, set(), set()), "restriction applied to a version 2 input"
+    # a P2A or P2MR fee input added later does not change the digest
+    fee_p2a = {"outpoint": b"\xfe" * 36, "spk": p2a, "value": 240, "height": H_R + 1, "witness": []}
+    fee_mr = {"outpoint": b"\xfd" * 36, "spk": way, "value": 240, "height": H_R + 1, "witness": []}
+    assert rescue_context([a_in, l_in, fee_p2a], dest, h0 + 2000, H_R)[0], "rescue with P2A fee input rejected"
+    assert rescue_context([a_in, l_in, fee_mr], dest, h0 + 2000, H_R)[0], "rescue with P2MR fee input rejected"
+    # a legacy output created after H_R is rescue-only: it is an ordinary legacy input
+    late = dict(l_in, height=H_R + 5)
+    ok, ak, cov, _ = rescue_context([a_in, late], dest, h0 + 2000, H_R)
+    assert ok and sigcheck_allowed(tr_spk, bip86_out, h0 + 2000, H_R, ak, cov)
 
     # --- exposure proofs ----------------------------------------------------
     def tx_with(script_sig, n):
@@ -763,7 +903,7 @@ def main():
                 + b"".join(branch) + compact_size(len(coinbase)) + coinbase + b"".join(cb_branch) + reserved)
 
     e = pk[1:]
-    # the chain shows the UNCOMPRESSED key; the anchored address uses the compressed one
+    # the chain shows the UNCOMPRESSED key; the claimed address uses the compressed one
     exposing = tx_with(b"\x03sig" + bytes([len(pk_u)]) + pk_u, 2)
     cb = coinbase_with()
     txs = [cb, tx_with(b"\x01\x01", 1), exposing]
@@ -771,24 +911,86 @@ def main():
     headers = {500: levels[-1][0]}
     proof = ser_proof(500, 0, exposing, e, 2, branch_for(levels, 2), cb, branch_for(levels, 0))
     tspk = cases["p2wpkh"][0]
-    aprog = preimage_anchor_spk(pk, tspk, [op_l], dest)[2:]
+    aprog = preimage_claim_spk(pk, tspk, [op_l], dest)[2:]
     assert verify_veto(aprog, 550, 600, [pk, tspk, proof], headers.get)
     assert not verify_veto(aprog, 550, 599, [pk, tspk, proof], headers.get), "exposing block not buried"
     assert not verify_veto(aprog, 550, 600, [pk, cases["p2pkh"][0], proof], headers.get), "wrong target"
     assert not verify_veto(aprog, 550, 600, [pk, tspk, proof], {}.get), "unknown header accepted"
-    # an anchor that was already mature when the key was exposed cannot be vetoed
+    # the header is looked up on the chain being validated: a competing branch
+    # with another block at that height does not validate the proof
+    assert not verify_veto(aprog, 550, 600, [pk, tspk, proof], {500: b"\x42" * 32}.get)
+    # a claim output that was already mature when the key was exposed cannot be vetoed
     assert verify_veto(aprog, 500 - T_PREIMAGE + 1, 600, [pk, tspk, proof], headers.get)
-    assert not verify_veto(aprog, 500 - T_PREIMAGE, 600, [pk, tspk, proof], headers.get), "mature anchor vetoed"
-    veto_in = {"outpoint": op_a, "spk": b"\x53\x28" + aprog, "value": PREIMAGE_BOND, "height": 550,
-               "witness": [pk, tspk, proof]}
-    assert rescue_context([veto_in], other, 600, H_B, headers.get)[0], "veto spend rejected"
-    assert not rescue_context([veto_in], other, 600, H_B)[0]
-    assert not rescue_context([dict(veto_in, witness=[pk, tspk])], other, 600, H_B, headers.get)[0]
+    assert not verify_veto(aprog, 500 - T_PREIMAGE, 600, [pk, tspk, proof], headers.get), "mature claim vetoed"
     vectors["exposure"].append({
         "comment": "kind 0: the x-coordinate appears in a scriptSig (uncompressed key) at height 500",
-        "X": pk.hex(), "target_scriptPubKey": tspk.hex(), "anchor_program": aprog.hex(),
+        "X": pk.hex(), "target_scriptPubKey": tspk.hex(), "claim_program": aprog.hex(),
         "header_merkle_root": headers[500].hex(), "proof": proof.hex(), "valid_from_spend_height": 600,
-        "valid_if_anchor_height_greater_than": 500 - T_PREIMAGE})
+        "valid_if_claim_height_greater_than": 500 - T_PREIMAGE})
+
+    # --- veto transactions: the vetoed value is paid as fee -----------------
+    # a veto does not pay the party who submits it
+    opret = [(0, b"\x6a\x04veto")]
+    veto_in = {"outpoint": op_a, "spk": b"\x53\x28" + aprog, "value": PREIMAGE_BOND, "height": 550,
+               "witness": [pk, tspk, proof]}
+    assert rescue_context([veto_in], opret, 600, None, headers.get)[0], "veto with no other funds rejected"
+    assert rescue_context([veto_in], opret, 600, H_R, headers.get)[0]
+    assert not rescue_context([veto_in], other, 600, None, headers.get)[0], "veto output took the bond"
+    assert not rescue_context([veto_in], [(1, P2MR(b"watcher"))], 600, None, headers.get)[0]
+    assert not rescue_context([veto_in], opret, 600, None)[0]
+    assert not rescue_context([dict(veto_in, witness=[pk, tspk])], opret, 600, None, headers.get)[0]
+    funding = {"outpoint": b"\xdd" * 36, "spk": way, "value": 5000, "height": 9, "witness": []}
+    assert rescue_context([veto_in, funding], [(5000, way)], 600, None, headers.get)[0]
+    assert not rescue_context([veto_in, funding], [(5001, way)], 600, None, headers.get)[0]
+    veto2 = dict(veto_in, outpoint=b"\xab" * 36, value=250_000)
+    assert rescue_context([veto_in, veto2, funding], [(5000, way)], 600, None, headers.get)[0]
+    assert not rescue_context([veto_in, veto2, funding], [(5001, way)], 600, None, headers.get)[0]
+    vectors["veto_transaction"].append({
+        "comment": "one vetoed claim output of 100,000 sat plus a 5,000 sat input: outputs may total at most 5,000 sat",
+        "vetoed_claim_values": [PREIMAGE_BOND], "other_input_values": [5000], "maximum_output_total": 5000})
+
+    def veto_vsize(tx_len, cb_len, m, s_len=22):
+        """Virtual size of a veto with one input and one zero-value OP_RETURN output."""
+        proof_len = 4 + 1 + len(compact_size(tx_len)) + tx_len + 3 + 1 + 1 + 32 * m \
+            + len(compact_size(cb_len)) + cb_len + 32 * m
+        wit = 1 + (1 + 33) + (1 + s_len) + len(compact_size(proof_len)) + proof_len
+        base = 4 + 1 + 41 + 1 + (8 + 1 + 6) + 4
+        return -(-(4 * base + 2 + wit) // 4)
+    assert 51 == 8 + 1 + 42                             # size of a preimage claim output
+    small, large = veto_vsize(150, 250, 12), veto_vsize(10_000, 250, 12)
+    assert 370 <= small <= 400 and 2800 <= large <= 2900, (small, large)
+    assert PREIMAGE_BOND // small >= 250 and PREIMAGE_BOND // large == 35
+
+    # --- veto incentive, DropKick's condition ---------
+    # include reward (1 - (1 - h)^d) * delta * v must exceed censor reward h * v
+    def gain(h, delta, d):
+        return (1 - (1 - h) ** d) * delta - h
+    d_veto = T_PREIMAGE - VETO_BURIAL
+    assert d_veto == 3932
+    for value_btc in (1, 3.9, 4, 1000, 100_000):
+        v = int(value_btc * 10**8)
+        delta = required_bond(v) / v
+        assert delta >= 1 / BOND_DIVISOR > 1 / d_veto
+        for h in (1e-7, 1e-5, 5e-4):
+            assert gain(h, delta, d_veto) > 0, (value_btc, h)
+    assert gain(1e-7, 1 / d_veto, d_veto) <= 0          # the minimum is exclusive
+    assert gain(1e-3, 1 / BOND_DIVISOR, d_veto) < 0     # at 0.1% of hash rate the bond floor no longer suffices
+    assert gain(1e-7, PREIMAGE_BOND / (4 * 10**8), d_veto) < 0   # the fixed bond of v0.2.0 failed at 4 BTC
+
+    # --- two claims for one key (documented wallet rule)
+    hA1, hA2 = 1_000_000, 1_000_500
+    r1 = hA1 + T_PREIMAGE                               # first rescue confirms at once: X on chain at r1
+    reveal_tx = tx_with(b"\x03sig" + bytes([len(pk)]) + pk, 9)
+    lv = build_merkle([dsha256(cb), dsha256(reveal_tx)])
+    headers[r1] = lv[-1][0]
+    proof_r1 = ser_proof(r1, 0, reveal_tx, e, 1, branch_for(lv, 1), cb, branch_for(lv, 0))
+    second = preimage_claim_spk(pk, tspk, [b"\x22" * 36], dest)[2:]
+    assert r1 < hA2 + T_PREIMAGE
+    assert verify_veto(second, hA2, r1 + VETO_BURIAL, [pk, tspk, proof_r1], headers.get), \
+        "a second, younger claim for the same key is vetoable after the first rescue"
+    # --- superseded mature claim (documented cost) ---------------
+    assert not verify_veto(aprog, hA1, r1 + VETO_BURIAL, [pk, tspk, proof_r1], headers.get), \
+        "a claim that was mature when the key first appeared cannot be vetoed"
 
     # CVE-2017-12842: a fake transaction "below" a 64-byte node must be rejected
     fake = tx_with(b"\x21" + pk, 7)
@@ -797,6 +999,23 @@ def main():
     headers[400] = lv[-1][0]
     deep = ser_proof(400, 0, fake, e, 2, [b"\x11" * 32, lv[0][0]], cb, branch_for(lv, 0))
     assert not verify_exposure_proof(e, deep, 600, 550, headers.get), "depth-extension forgery accepted"
+
+    # 64-byte coinbase (documented limitation): no
+    # exposure in such a block can be proven, so the key is published again
+    cb64 = (b"\x02\x00\x00\x00\x01" + b"\x00" * 32 + b"\xff\xff\xff\xff" + b"\x04\x03\xa0\x5a\x07"
+            + b"\xff\xff\xff\xff" + b"\x01" + (0).to_bytes(8, "little") + b"\x00" + b"\x00\x00\x00\x00")
+    assert len(cb64) == 64 and parse_stripped_tx(cb64) is not None
+    exp64 = tx_with(b"\x21" + pk, 4)
+    l64 = build_merkle([dsha256(cb64), dsha256(exp64)])
+    headers[700_000] = l64[-1][0]
+    p64 = ser_proof(700_000, 0, exp64, e, 1, branch_for(l64, 1), cb64, branch_for(l64, 0))
+    assert not verify_exposure_proof(e, p64, 700_200, 700_150, headers.get), "64-byte coinbase accepted"
+    republished = tx_with(b"", 5)[:-15] + b"\x01" + (0).to_bytes(8, "little") + b"\x22\x6a\x20" + e + b"\x00" * 4
+    assert parse_stripped_tx(republished) is not None
+    lrp = build_merkle([dsha256(cb), dsha256(republished)])
+    headers[700_001] = lrp[-1][0]
+    prp = ser_proof(700_001, 0, republished, e, 1, branch_for(lrp, 1), cb, branch_for(lrp, 0))
+    assert verify_exposure_proof(e, prp, 700_200, 700_150, headers.get), "OP_RETURN republication rejected"
 
     # kind 1: the x-coordinate appears only in witness data
     h1 = SEGWIT_HEIGHT + 1
@@ -820,13 +1039,25 @@ def main():
         "X": pk.hex(), "height": h1, "header_merkle_root": headers[h1].hex(), "proof": proof1.hex(),
         "valid_from_spend_height": h1 + 100})
 
-    # --- Phase A ------------------------------------------------------------
-    for spk_hex, allowed in (("5220" + "00" * 32, True), ("5320" + "00" * 32, True), ("5328" + "00" * 40, True),
-                             ("6a04deadbeef", True), ("51024e73", True), ("5120" + "00" * 32, False),
-                             ("0014" + "00" * 20, False), ("0020" + "00" * 32, False),
-                             ("76a914" + "00" * 20 + "88ac", False), ("a914" + "00" * 20 + "87", False),
-                             ("21" + "02" * 33 + "ac", False), ("", False)):
-        assert phase_a_output_allowed(bytes.fromhex(spk_hex)) == allowed, spk_hex
+    # kind 1 requires marker and flag: a transaction
+    # without witness data is a leaf of the witness tree, and is proven with kind 0
+    h2 = SEGWIT_HEIGHT + 10
+    nowit = tx_with(b"\x03sig" + bytes([len(pk)]) + pk, 3)            # wtxid == txid
+    wl = build_merkle([b"\x00" * 32, dsha256(nowit)])
+    cbw2 = coinbase_with((0).to_bytes(8, "little") + b"\x26\x6a\x24\xaa\x21\xa9\xed" + dsha256(wl[-1][0] + reserved))
+    bl = build_merkle([dsha256(cbw2), dsha256(nowit)])
+    headers[h2] = bl[-1][0]
+    p_k1 = ser_proof(h2, 1, nowit, e, 1, branch_for(wl, 1), cbw2, branch_for(bl, 0), reserved)
+    p_k0 = ser_proof(h2, 0, nowit, e, 1, branch_for(bl, 1), cbw2, branch_for(bl, 0))
+    assert not verify_exposure_proof(e, p_k1, h2 + 100, h2, headers.get), "kind 1 without marker and flag accepted"
+    assert verify_exposure_proof(e, p_k0, h2 + 100, h2, headers.get)
+    assert not verify_exposure_proof(e, ser_proof(h1, 0, wtx, e, 1, branch_for(blevels, 1), cbw,
+                                                  branch_for(blevels, 0)), h1 + 100, h1, headers.get), \
+        "kind 0 with marker and flag accepted"
+    vectors["exposure"].append({
+        "comment": "invalid: kind 1 for a transaction serialized without marker and flag",
+        "X": pk.hex(), "height": h2, "header_merkle_root": headers[h2].hex(), "proof": p_k1.hex(),
+        "valid": False})
 
     if "--write" in sys.argv:
         path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "test-vectors.json")
