@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Illustrative implementation of the rules in bip-rescue-claims.md.
+"""Illustrative implementation of the rules in rescue-claims.md (Part 1 and
+the Part 2 sketch).
 
-The text of the document is normative; this file is not. It does not execute
+The text of the document governs; this file is not normative. It does not execute
 script: values that a script interpreter would produce (the top stack element
 after scriptSig, the public key of a successful signature check) are inputs.
 It favours clarity over speed and MUST NOT be used with real keys: the
@@ -585,6 +586,8 @@ def rescue_context(inputs, outputs, spend_height, h_r=None, header_merkle_root_a
         value           value in satoshis of the output being spent
         height          height of the block that created that output
         witness         witness stack
+        script_sig      (claim inputs only, optional) the input's scriptSig;
+                        it must be empty
         script_sig_top  (legacy inputs only) see rescue_preimage()
     outputs: list of (value, scriptPubKey).
     spend_height: height of the block containing the transaction (for the
@@ -606,6 +609,8 @@ def rescue_context(inputs, outputs, spend_height, h_r=None, header_merkle_root_a
         if len(spk) == 34 and spk[:2] == b"\x53\x20":       # ancestry claim output
             if h_r is None:
                 continue                                    # undefined until a restriction is deployed
+            if inp.get("script_sig"):
+                return fail                                 # scriptSig of a claim input MUST be empty
             if len(wit) != 1 or age < T_ANCESTRY or spend_height < h_r:
                 return fail
             keys = parse_and_verify_claims(wit[0])
@@ -614,6 +619,8 @@ def rescue_context(inputs, outputs, spend_height, h_r=None, header_merkle_root_a
             ancestry_keys |= keys
             cost += claims_sigop_cost(wit[0])
         elif len(spk) == 42 and spk[:2] == b"\x53\x28":     # preimage claim output
+            if inp.get("script_sig"):
+                return fail                                 # scriptSig of a claim input MUST be empty
             if len(wit) == 3:                               # veto mode
                 if not verify_veto(spk[2:], inp["height"], spend_height, wit, header_merkle_root_at):
                     return fail
@@ -961,21 +968,91 @@ def main():
     assert 370 <= small <= 400 and 2800 <= large <= 2900, (small, large)
     assert PREIMAGE_BOND // small >= 250 and PREIMAGE_BOND // large == 35
 
-    # --- veto incentive, DropKick's condition ---------
-    # include reward (1 - (1 - h)^d) * delta * v must exceed censor reward h * v
+    # veto size: vsize ~ 86 + (len(tx) + len(coinbase) + 64 * m) / 4
+    for tx_len, cb_len, m in ((150, 250, 12), (250, 250, 12), (10_000, 250, 12), (100_000, 400, 13)):
+        assert abs(veto_vsize(tx_len, cb_len, m) - (86 + (tx_len + cb_len + 64 * m) / 4)) <= 2
+    v250, v100k = veto_vsize(250, 250, 12), veto_vsize(100_000, 250, 12)
+    assert v250 == 402 and round(PREIMAGE_BOND / v250) == 249
+    assert round(PREIMAGE_BOND / large) == 35 and round(PREIMAGE_BOND / v100k, 1) == 3.9
+
+    # --- an under-bonded claim: never usable, and its veto pays only its value
+    small_claim = dict(veto_in, value=330)
+    assert rescue_context([small_claim], opret, 600, None, headers.get)[0]
+    assert rescue_context([small_claim, funding], [(5000, way)], 600, None, headers.get)[0]
+    assert not rescue_context([small_claim, funding], [(5001, way)], 600, None, headers.get)[0]
+    under = {"outpoint": op_a, "spk": b"\x53\x28" + aprog, "value": 330, "height": 550, "witness": [b""]}
+    assert not rescue_context([under, legacy_w], dest, 550 + T_PREIMAGE)[0], "under-bonded claim rescued"
+    assert rescue_context([dict(under, value=PREIMAGE_BOND), legacy_w], dest, 550 + T_PREIMAGE)[0]
+
+    # --- a decoy: a claim naming an address, made without the key -------------
+    # t needs only the scriptPubKey; c is checked only at rescue.
+    decoy_prog = sha256(b"no secret")[:20] + target_id(tspk)
+    decoy = {"outpoint": b"\xa4" * 36, "spk": b"\x53\x28" + decoy_prog, "value": PREIMAGE_BOND, "height": 550,
+             "witness": [b""]}
+    assert not rescue_context([decoy, legacy_w], dest, 550 + T_PREIMAGE)[0], "decoy claim rescued"
+    assert verify_veto(decoy_prog, 550, 600, [pk, tspk, proof], headers.get), "decoy not vetoable with the key"
+
+    # --- the scriptSig of a claim input must be empty --------------------------
+    assert not rescue_context([dict(veto_in, script_sig=b"\x51")], opret, 600, None, headers.get)[0]
+    assert rescue_context([dict(veto_in, script_sig=b"")], opret, 600, None, headers.get)[0]
+    good = {"outpoint": op_a, "spk": b"\x53\x28" + aprog, "value": PREIMAGE_BOND, "height": 550, "witness": [b""]}
+    assert rescue_context([good, legacy_w], dest, 550 + T_PREIMAGE)[0]
+    assert not rescue_context([dict(good, script_sig=b"\x51"), legacy_w], dest, 550 + T_PREIMAGE)[0]
+    assert not rescue_context([dict(a_in, script_sig=b"\x51"), l_in], dest, h0 + T_ANCESTRY, H_R)[0]
+
+    # --- veto inclusion: the cost of keeping a veto out by payment -------------
+    # The miner of every block in which a veto is valid can take the bond B as
+    # fee. A claimant with hash rate share h must pay the miner of each block it
+    # does not mine more than B to leave the veto out: about d * (1 - h) * B.
+    def suppression_cost(v, h, d):
+        return d * (1 - h) * required_bond(v)
+    d_pub = T_PREIMAGE - VETO_BURIAL                    # key published in the block of the claim
+    d_old = T_PREIMAGE - 1                              # key buried before the claim confirms
+    assert (d_pub, d_old) == (3932, 4031)
+    for v in (10**8, 10**10, 10**12):
+        for h in (0.0, 0.3, 0.5, 0.74):
+            assert suppression_cost(v, h, d_pub) > v, (v, h)
+        assert suppression_cost(v, 0.75, d_pub) < v
+        assert suppression_cost(v, 0.0, BOND_DIVISOR) <= v < suppression_cost(v, 0.0, BOND_DIVISOR + 1)
+    assert round(1 - BOND_DIVISOR / d_pub, 3) == 0.746 and round(1 - BOND_DIVISOR / d_old, 3) == 0.752
+    assert suppression_cost(10**6, 0.97, d_pub) > 10**6     # the floor raises the ratio for small targets
+    # break-even for a claim on an exposed key: p * V > (1 - p) * V / 1000  <=>  p > 1/1001
+    from fractions import Fraction
+    p_star = Fraction(1, BOND_DIVISOR + 1)
+    assert p_star * 1 == (1 - p_star) * Fraction(1, BOND_DIVISOR)
+    # a miner who learns an honest claimant's key: a key published one block after the
+    # claim can be used in the 3,931 blocks before maturity; a pool with 0.1% of
+    # hash rate mines at least one of them with probability 98%
+    assert d_pub - 1 == 3931 and round(1 - (1 - 0.001) ** (d_pub - 1), 2) == 0.98
+    # a bond above the block subsidy (3.125 BTC since the 2024 halving)
+    SUBSIDY = 312_500_000
+    assert required_bond(3125 * 10**8) == SUBSIDY and required_bond(3125 * 10**8 + 1) > SUBSIDY
+    assert required_bond(10_000 * 10**8) == 10 * 10**8
+    # if the fee share of a vetoed bond were capped at one subsidy, payment would cost
+    # less than the prize for targets above d * (1 - h) * cap
+    assert d_pub * SUBSIDY / 10**8 == 12287.5 and d_pub * 0.5 * SUBSIDY / 10**8 == 6143.75
+
+    # --- reveal censorship (Part 2), DropKick's condition ------------------------
+    # include reward (1 - (1 - h)^d) * delta * v must exceed censor reward h * v;
+    # for small h this is delta > 1/d, an exclusive minimum
     def gain(h, delta, d):
         return (1 - (1 - h) ** d) * delta - h
-    d_veto = T_PREIMAGE - VETO_BURIAL
-    assert d_veto == 3932
-    for value_btc in (1, 3.9, 4, 1000, 100_000):
-        v = int(value_btc * 10**8)
-        delta = required_bond(v) / v
-        assert delta >= 1 / BOND_DIVISOR > 1 / d_veto
-        for h in (1e-7, 1e-5, 5e-4):
-            assert gain(h, delta, d_veto) > 0, (value_btc, h)
-    assert gain(1e-7, 1 / d_veto, d_veto) <= 0          # the minimum is exclusive
-    assert gain(1e-3, 1 / BOND_DIVISOR, d_veto) < 0     # at 0.1% of hash rate the bond floor no longer suffices
-    assert gain(1e-7, PREIMAGE_BOND / (4 * 10**8), d_veto) < 0   # the fixed bond of v0.2.0 failed at 4 BTC
+    for d in (T_ANCESTRY, T_PREIMAGE):
+        assert gain(1e-7, 1 / d, d) <= 0 < gain(1e-7, 1.01 / d, d)
+    assert round(100 / T_ANCESTRY, 3) == 0.099 and round(100 / T_PREIMAGE, 3) == 0.025
+
+    # --- size of a known-key index or filter, per 100 million entries ----------
+    import math
+    n_keys = 100_000_000
+    bloom_bits = lambda p: math.log2(1 / p) / math.log(2)          # optimal Bloom filter, bits per entry
+    xor_bits = lambda k: 1.23 * k                                  # xor filter, k-bit fingerprints, fpr 2^-k
+    assert (n_keys * 20, n_keys * 32) == (2 * 10**9, 32 * 10**8)
+    assert round(bloom_bits(0.01), 2) == 9.59 and round(bloom_bits(0.001), 2) == 14.38
+    assert round(n_keys * bloom_bits(0.01) / 8e6) == 120 and round(n_keys * bloom_bits(0.001) / 8e6) == 180
+    assert 2 ** -7 < 0.01 and 2 ** -10 < 0.001
+    assert round(n_keys * xor_bits(7) / 8e6) == 108 and round(n_keys * xor_bits(10) / 8e6) == 154
+    # 20-byte commitment: generic collision bound 2^80 classical; 20-byte target: second preimage
+    assert 8 * 20 // 2 == 80
 
     # --- two claims for one key (documented wallet rule)
     hA1, hA2 = 1_000_000, 1_000_500
