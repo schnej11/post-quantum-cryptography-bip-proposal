@@ -1,0 +1,981 @@
+file	index	expected	expected error	pinned	pinned error	pinned agrees	patched	patched error	patched agrees	comment
+upstream/bip-tapscript-c2/test-vectors.json	0	OK	No error	OK	No error	yes	OK	No error	yes	c2/single: stateful signature, SIGHASH_DEFAULT
+upstream/bip-tapscript-c2/test-vectors.json	1	OK	No error	OK	No error	yes	OK	No error	yes	c2/single: explicit SIGHASH_ALL (S + 1 bytes)
+upstream/bip-tapscript-c2/test-vectors.json	2	OK	No error	OK	No error	yes	OK	No error	yes	c2/single: explicit SIGHASH_SINGLE
+upstream/bip-tapscript-c2/test-vectors.json	3	FAIL	Invalid SHRINCS signature hash type	FAIL	Invalid SHRINCS signature hash type	yes	FAIL	Invalid SHRINCS signature hash type	yes	c2/single: SIGHASH_SINGLE without an output at its index
+upstream/bip-tapscript-c2/test-vectors.json	4	FAIL	Invalid SHRINCS signature hash type	FAIL	Invalid SHRINCS signature hash type	yes	FAIL	Invalid SHRINCS signature hash type	yes	c2/single: explicit hash type 0x00
+upstream/bip-tapscript-c2/test-vectors.json	5	FAIL	Invalid SHRINCS signature hash type	FAIL	Invalid SHRINCS signature hash type	yes	FAIL	Invalid SHRINCS signature hash type	yes	c2/single: explicit hash type 0x04
+upstream/bip-tapscript-c2/test-vectors.json	6	FAIL	Invalid SHRINCS signature size	FAIL	Invalid SHRINCS signature size	yes	FAIL	Invalid SHRINCS signature size	yes	c2/single: S + 2 bytes
+upstream/bip-tapscript-c2/test-vectors.json	7	FAIL	Invalid SHRINCS signature size	FAIL	Invalid SHRINCS signature size	yes	FAIL	Invalid SHRINCS signature size	yes	c2/single: S - 1 bytes
+upstream/bip-tapscript-c2/test-vectors.json	8	OK	No error	OK	No error	yes	OK	No error	yes	c2/single: stateful signature at depth 21 (3-byte leaf index)
+upstream/bip-tapscript-c2/test-vectors.json	9	OK	No error	OK	No error	yes	OK	No error	yes	c2/deep: stateful signature at depth 255 (4615 bytes)
+upstream/bip-tapscript-c2/test-vectors.json	10	OK	No error	OK	No error	yes	OK	No error	yes	c2/deep: stateful signature at depth 255, leaf index 0, explicit SIGHASH_ALL
+upstream/bip-tapscript-c2/test-vectors.json	11	FAIL	Invalid SHRINCS signature	FAIL	Invalid SHRINCS signature	yes	FAIL	Invalid SHRINCS signature	yes	c2/deep: stateful signature at depth 255, last byte altered
+upstream/bip-tapscript-c2/test-vectors.json	12	OK	No error	OK	No error	yes	OK	No error	yes	c2/single: stateless signature (5777 bytes)
+upstream/bip-tapscript-c2/test-vectors.json	13	OK	No error	OK	No error	yes	OK	No error	yes	c2/single: stateless signature, explicit SIGHASH_ALL
+upstream/bip-tapscript-c2/test-vectors.json	14	FAIL	Invalid SHRINCS signature	FAIL	Invalid SHRINCS signature	yes	FAIL	Invalid SHRINCS signature	yes	c2/single: altered byte
+upstream/bip-tapscript-c2/test-vectors.json	15	FAIL	Invalid SHRINCS signature	FAIL	Invalid SHRINCS signature	yes	FAIL	Invalid SHRINCS signature	yes	c2/single: signature over key_version 0
+upstream/bip-tapscript-c2/test-vectors.json	16	FAIL	Invalid SHRINCS signature	FAIL	Invalid SHRINCS signature	yes	FAIL	Invalid SHRINCS signature	yes	c2/single: signature with an empty context
+upstream/bip-tapscript-c2/test-vectors.json	17	FAIL	Invalid SHRINCS signature	FAIL	Invalid SHRINCS signature	yes	FAIL	Invalid SHRINCS signature	yes	c2/single: signature by another key
+upstream/bip-tapscript-c2/test-vectors.json	18	OK	No error	OK	No error	yes	OK	No error	yes	c2/empty_ok: empty signature: false, no weight
+upstream/bip-tapscript-c2/test-vectors.json	19	OK	No error	OK	No error	yes	OK	No error	yes	c2/codesep: signature with codeseparator position 0
+upstream/bip-tapscript-c2/test-vectors.json	20	FAIL	Invalid SHRINCS signature	FAIL	Invalid SHRINCS signature	yes	FAIL	Invalid SHRINCS signature	yes	c2/codesep: signature without the codeseparator position
+upstream/bip-tapscript-c2/test-vectors.json	21	FAIL	Operation not valid with the current stack size	FAIL	Operation not valid with the current stack size	yes	FAIL	Operation not valid with the current stack size	yes	c2/under: OP_CHECKSIG with one stack item
+upstream/bip-tapscript-c2/test-vectors.json	22	FAIL	Operation not valid with the current stack size	FAIL	Operation not valid with the current stack size	yes	FAIL	Operation not valid with the current stack size	yes	c2/under_verify: OP_CHECKSIGVERIFY with one stack item
+upstream/bip-tapscript-c2/test-vectors.json	23	FAIL	Operation not valid with the current stack size	FAIL	Operation not valid with the current stack size	yes	FAIL	Operation not valid with the current stack size	yes	c2/under_add: OP_CHECKSIGADD with two stack items
+upstream/bip-tapscript-c2/test-vectors.json	24	OK	No error	OK	No error	yes	OK	No error	yes	c2/add_num: OP_CHECKSIGADD, empty signature, a 4-byte number
+upstream/bip-tapscript-c2/test-vectors.json	25	FAIL	Script number overflowed or is non-minimally encoded	FAIL	Script number overflowed or is non-minimally encoded	yes	FAIL	Script number overflowed or is non-minimally encoded	yes	c2/add_num: OP_CHECKSIGADD with a 5-byte number
+upstream/bip-tapscript-c2/test-vectors.json	26	OK	No error	OK	No error	yes	OK	No error	yes	c2/unknown: 49-byte key, an unknown type: any signature passes
+upstream/bip-tapscript-c2/test-vectors.json	27	OK	No error	OK	No error	yes	OK	No error	yes	c2/unknown_relay: 49-byte key, an unknown type: valid in a block (relay policy discourages it)
+upstream/bip-tapscript-c2/test-vectors.json	28	OK	No error	OK	No error	yes	OK	No error	yes	c2/unknown_false: 49-byte key, empty signature: false
+upstream/bip-tapscript-c2/test-vectors.json	29	OK	No error	OK	No error	yes	OK	No error	yes	c2/unknownadd: 49-byte key, OP_CHECKSIGADD: adds 1
+upstream/bip-tapscript-c2/test-vectors.json	30	FAIL	Empty public key in tapscript	FAIL	Empty public key in tapscript	yes	FAIL	Empty public key in tapscript	yes	c2/empty_key: empty key, empty signature: fails
+upstream/bip-tapscript-c2/test-vectors.json	31	FAIL	Empty public key in tapscript	FAIL	Empty public key in tapscript	yes	FAIL	Empty public key in tapscript	yes	c2/empty_key: empty key, signature: fails
+upstream/bip-tapscript-c2/test-vectors.json	32	OK	No error	OK	No error	yes	OK	No error	yes	c2/xonly: 32-byte key, BIP340 signature
+upstream/bip-tapscript-c2/test-vectors.json	33	FAIL	Invalid Schnorr signature size	FAIL	Invalid Schnorr signature size	yes	FAIL	Invalid Schnorr signature size	yes	c2/xonly: 32-byte key, SHRINCS signature
+upstream/bip-tapscript-c2/test-vectors.json	34	FAIL	Invalid SHRINCS signature size	FAIL	Invalid SHRINCS signature size	yes	FAIL	Invalid SHRINCS signature size	yes	c2/single: 48-byte key, BIP340 signature
+upstream/bip-tapscript-c2/test-vectors.json	35	FAIL	Invalid SHRINCS signature size	FAIL	Invalid SHRINCS signature size	yes	FAIL	Invalid SHRINCS signature size	yes	c2/single: stateful indicator: charged 250, then verified
+upstream/bip-tapscript-c2/test-vectors.json	36	FAIL	Too much signature validation relative to witness weight	FAIL	Too much signature validation relative to witness weight	yes	FAIL	Too much signature validation relative to witness weight	yes	c2/single: stateless indicator: charged 1000 before verification
+upstream/bip-tapscript-c2/test-vectors.json	37	OK	No error	OK	No error	yes	OK	No error	yes	c2/mix_stateful: checks of an unknown key then one of a SHRINCS key: budget of exactly 1600 suffices
+upstream/bip-tapscript-c2/test-vectors.json	38	FAIL	Too much signature validation relative to witness weight	OK	No error	VALIDITY DIFFERS	FAIL	Too much signature validation relative to witness weight	yes	c2/mix_stateful: checks of an unknown key then one of a SHRINCS key: budget of 1599 does not
+upstream/bip-tapscript-c2/test-vectors.json	39	OK	No error	OK	No error	yes	OK	No error	yes	c2/mix_stateless: checks of an unknown key then one of a SHRINCS key: budget of exactly 6650 suffices
+upstream/bip-tapscript-c2/test-vectors.json	40	FAIL	Too much signature validation relative to witness weight	OK	No error	VALIDITY DIFFERS	FAIL	Too much signature validation relative to witness weight	yes	c2/mix_stateless: checks of an unknown key then one of a SHRINCS key: budget of 6649 does not
+upstream/bip-tapscript-c2/test-vectors.json	41	OK	No error	OK	No error	yes	OK	No error	yes	c2/verify: OP_CHECKSIGVERIFY, valid signature
+upstream/bip-tapscript-c2/test-vectors.json	42	FAIL	Script failed an OP_CHECKSIGVERIFY operation	FAIL	Script failed an OP_CHECKSIGVERIFY operation	yes	FAIL	Script failed an OP_CHECKSIGVERIFY operation	yes	c2/verify: OP_CHECKSIGVERIFY, empty signature
+upstream/bip-tapscript-c2/test-vectors.json	43	OK	No error	OK	No error	yes	OK	No error	yes	c2/add2: 2-of-2
+upstream/bip-tapscript-c2/test-vectors.json	44	FAIL	Script evaluated without error but finished with a false/empty top stack element	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	c2/add2: empty signature adds 0
+upstream/bip-tapscript-c2/test-vectors.json	45	FAIL	Invalid SHRINCS signature	FAIL	Invalid SHRINCS signature	yes	FAIL	Invalid SHRINCS signature	yes	c2/add2: invalid second signature of the right length
+upstream/bip-tapscript-c2/test-vectors.json	46	OK	No error	OK	No error	yes	OK	No error	yes	c2/hybrid: secp256k1 and SHRINCS in one script
+upstream/bip-tapscript-c2/test-vectors.json	47	OK	No error	OK	No error	yes	OK	No error	yes	c2/hash: hash with a 600-byte element
+upstream/bip-tapscript-c2/test-vectors.json	48	OK	No error	OK	No error	yes	OK	No error	yes	c2/size: size with a 600-byte element
+upstream/bip-tapscript-c2/test-vectors.json	49	OK	No error	OK	No error	yes	OK	No error	yes	c2/drop: drop with a 600-byte element
+upstream/bip-tapscript-c2/test-vectors.json	50	OK	No error	OK	No error	yes	OK	No error	yes	c2/nip: nip with a 600-byte element
+upstream/bip-tapscript-c2/test-vectors.json	51	OK	No error	OK	No error	yes	OK	No error	yes	c2/swap: swap with a 600-byte element
+upstream/bip-tapscript-c2/test-vectors.json	52	OK	No error	OK	No error	yes	OK	No error	yes	c2/alt: alt with a 600-byte element
+upstream/bip-tapscript-c2/test-vectors.json	53	OK	No error	OK	No error	yes	OK	No error	yes	c2/rot: rot with a 600-byte element
+upstream/bip-tapscript-c2/test-vectors.json	54	OK	No error	OK	No error	yes	OK	No error	yes	c2/2swap: 2swap with a 600-byte element
+upstream/bip-tapscript-c2/test-vectors.json	55	OK	No error	OK	No error	yes	OK	No error	yes	c2/2rot: 2rot with a 600-byte element
+upstream/bip-tapscript-c2/test-vectors.json	56	OK	No error	OK	No error	yes	OK	No error	yes	c2/roll: roll with a 600-byte element
+upstream/bip-tapscript-c2/test-vectors.json	57	OK	No error	OK	No error	yes	OK	No error	yes	c2/dup: dup with a 600-byte element
+upstream/bip-tapscript-c2/test-vectors.json	58	OK	No error	OK	No error	yes	OK	No error	yes	c2/2dup: 2dup with a 600-byte element
+upstream/bip-tapscript-c2/test-vectors.json	59	OK	No error	OK	No error	yes	OK	No error	yes	c2/3dup: 3dup with a 600-byte element
+upstream/bip-tapscript-c2/test-vectors.json	60	OK	No error	OK	No error	yes	OK	No error	yes	c2/over: over with a 600-byte element
+upstream/bip-tapscript-c2/test-vectors.json	61	OK	No error	OK	No error	yes	OK	No error	yes	c2/2over: 2over with a 600-byte element
+upstream/bip-tapscript-c2/test-vectors.json	62	OK	No error	OK	No error	yes	OK	No error	yes	c2/pick: pick with a 600-byte element
+upstream/bip-tapscript-c2/test-vectors.json	63	OK	No error	OK	No error	yes	OK	No error	yes	c2/tuck: tuck with a 600-byte element
+upstream/bip-tapscript-c2/test-vectors.json	64	OK	No error	OK	No error	yes	OK	No error	yes	c2/ifdup: ifdup with a 600-byte element
+upstream/bip-tapscript-c2/test-vectors.json	65	OK	No error	OK	No error	yes	OK	No error	yes	c2/dup: dup of a 6000-byte element
+upstream/bip-tapscript-c2/test-vectors.json	66	OK	No error	OK	No error	yes	OK	No error	yes	c2/drop: a 6000-byte witness element
+upstream/bip-tapscript-c2/test-vectors.json	67	FAIL	Push value size limit exceeded	FAIL	Push value size limit exceeded	yes	FAIL	Push value size limit exceeded	yes	c2/drop: a 6001-byte witness element
+upstream/bip-tapscript-c2/test-vectors.json	68	OK	No error	OK	No error	yes	OK	No error	yes	c2/push_max: a 6000-byte push
+upstream/bip-tapscript-c2/test-vectors.json	69	FAIL	Push value size limit exceeded	FAIL	Push value size limit exceeded	yes	FAIL	Push value size limit exceeded	yes	c2/push_over: a 6001-byte push
+upstream/bip-tapscript-c2/test-vectors.json	70	OK	No error	OK	No error	yes	OK	No error	yes	c2/push4: a 6000-byte push by OP_PUSHDATA4
+upstream/bip-tapscript-c2/test-vectors.json	71	OK	No error	OK	No error	yes	OK	No error	yes	c2/final: large witness element left as the result
+upstream/bip-tapscript-c2/test-vectors.json	72	OK	No error	OK	No error	yes	OK	No error	yes	c2/push_only: large push left as the result
+upstream/bip-tapscript-c2/test-vectors.json	73	OK	No error	OK	No error	yes	OK	No error	yes	c2/success_wins: OP_SUCCESS187 precedes the element limit
+upstream/bip-tapscript-c2/test-vectors.json	74	OK	No error	OK	No error	yes	OK	No error	yes	c2/success_d2: 0xd2 is OP_SUCCESS210
+upstream/bip-tapscript-c2/test-vectors.json	75	FAIL	OP_CHECKMULTISIG(VERIFY) is not available in tapscript	FAIL	OP_CHECKMULTISIG(VERIFY) is not available in tapscript	yes	FAIL	OP_CHECKMULTISIG(VERIFY) is not available in tapscript	yes	c2/multisig: OP_CHECKMULTISIG is disabled
+upstream/bip-tapscript-c2/test-vectors.json	76	FAIL	OP_IF/NOTIF argument must be minimal in tapscript	FAIL	OP_IF/NOTIF argument must be minimal in tapscript	yes	FAIL	OP_IF/NOTIF argument must be minimal in tapscript	yes	c2/minimalif: OP_IF takes a minimal argument
+upstream/bip-tapscript-c2/test-vectors.json	77	FAIL	Stack size limit exceeded	FAIL	Stack size limit exceeded	yes	FAIL	Stack size limit exceeded	yes	c2/drop: 1001 initial elements
+upstream/bip-tapscript-c2/test-vectors.json	78	OK	No error	OK	No error	yes	OK	No error	yes	c2/c0_single: 48-byte key in leaf version 0xc0: an unknown type
+upstream/bip-tapscript-c2/test-vectors.json	79	OK	No error	OK	No error	yes	OK	No error	yes	c2/c0_drop: a 520-byte witness element in leaf version 0xc0
+upstream/bip-tapscript-c2/test-vectors.json	80	FAIL	Push value size limit exceeded	FAIL	Push value size limit exceeded	yes	FAIL	Push value size limit exceeded	yes	c2/c0_drop: a 521-byte witness element in leaf version 0xc0
+upstream/bip-tapscript-c2/test-vectors.json	81	FAIL	Push value size limit exceeded	FAIL	Push value size limit exceeded	yes	FAIL	Push value size limit exceeded	yes	c2/c0_push: a 600-byte push in leaf version 0xc0
+upstream/bip-tapscript-c2/test-vectors.json	82	OK	No error	OK	No error	yes	OK	No error	yes	c2/c0_success: 0xd2 is OP_SUCCESS210 in leaf version 0xc0
+upstream/bip-tapscript-c2/test-vectors.json	83	OK	No error	OK	No error	yes	OK	No error	yes	c2/c4: leaf version 0xc4 succeeds unexecuted
+upstream/bip-tapscript-c2/test-vectors.json	84	OK	No error	OK	No error	yes	OK	No error	yes	c2/single: inactive: an invalid signature
+upstream/bip-tapscript-c2/test-vectors.json	85	OK	No error	OK	No error	yes	OK	No error	yes	c2/drop: inactive: a 6001-byte witness element
+upstream/bip-tapscript-c2/test-vectors.json	86	OK	No error	OK	No error	yes	OK	No error	yes	p2mr/shrincs: SHRINCS key, stateful signature
+upstream/bip-tapscript-c2/test-vectors.json	87	OK	No error	OK	No error	yes	OK	No error	yes	p2mr/shrincs: SHRINCS key, stateless signature (5777 bytes)
+upstream/bip-tapscript-c2/test-vectors.json	88	FAIL	Invalid SHRINCS signature	FAIL	Invalid SHRINCS signature	yes	FAIL	Invalid SHRINCS signature	yes	p2mr/shrincs: SHRINCS key, invalid signature
+upstream/bip-tapscript-c2/test-vectors.json	89	OK	No error	OK	No error	yes	OK	No error	yes	p2mr/shrincs2: 2-of-2 of SHRINCS and secp256k1 keys
+upstream/bip-tapscript-c2/test-vectors.json	90	OK	No error	OK	No error	yes	OK	No error	yes	p2mr/c2_drop: a 6000-byte element in leaf version 0xc2
+upstream/bip-tapscript-c2/test-vectors.json	91	FAIL	Push value size limit exceeded	FAIL	Push value size limit exceeded	yes	FAIL	Push value size limit exceeded	yes	p2mr/c2_drop: a 6001-byte element in leaf version 0xc2
+upstream/bip-tapscript-c2/test-vectors.json	92	OK	No error	OK	No error	yes	OK	No error	yes	p2mr/p521: P-521 key, valid signature
+upstream/bip-tapscript-c2/test-vectors.json	93	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p2mr/p521: P-521 key, invalid signature
+upstream/bip-tapscript-c2/test-vectors.json	94	FAIL	Too much signature validation relative to witness weight	FAIL	Too much signature validation relative to witness weight	yes	FAIL	Too much signature validation relative to witness weight	yes	p2mr/reuse: four P-521 checks exhaust the budget
+upstream/bip-tapscript-c2/test-vectors.json	95	OK	No error	OK	No error	yes	OK	No error	yes	p2mr/p521leaf: 2-of-2 of P-521 and secp256k1 keys in a single leaf
+upstream/bip-tapscript-c2/test-vectors.json	96	OK	No error	OK	No error	yes	OK	No error	yes	p2mr/p521nofn: 2-of-2 of P-521 keys in a single leaf fits the budget
+upstream/bip-tapscript-c2/test-vectors.json	97	OK	No error	OK	No error	yes	OK	No error	yes	p521/tapscript: explicit SIGHASH_ALL (133 bytes)
+upstream/bip-tapscript-c2/test-vectors.json	98	FAIL	Invalid P-521 signature hash type	FAIL	Invalid P-521 signature hash type	yes	FAIL	Invalid P-521 signature hash type	yes	p521/tapscript: explicit hash type 0x00
+upstream/bip-tapscript-c2/test-vectors.json	99	OK	No error	OK	No error	yes	OK	No error	yes	p521/tapscript: hash type 0x02
+upstream/bip-tapscript-c2/test-vectors.json	100	OK	No error	OK	No error	yes	OK	No error	yes	p521/tapscript: hash type 0x03
+upstream/bip-tapscript-c2/test-vectors.json	101	OK	No error	OK	No error	yes	OK	No error	yes	p521/tapscript: hash type 0x81
+upstream/bip-tapscript-c2/test-vectors.json	102	OK	No error	OK	No error	yes	OK	No error	yes	p521/tapscript: hash type 0x82
+upstream/bip-tapscript-c2/test-vectors.json	103	OK	No error	OK	No error	yes	OK	No error	yes	p521/tapscript: hash type 0x83
+upstream/bip-tapscript-c2/test-vectors.json	104	FAIL	Invalid P-521 signature hash type	FAIL	Invalid P-521 signature hash type	yes	FAIL	Invalid P-521 signature hash type	yes	p521/tapscript: undefined hash type 0x04
+upstream/bip-tapscript-c2/test-vectors.json	105	FAIL	Invalid P-521 signature hash type	FAIL	Invalid P-521 signature hash type	yes	FAIL	Invalid P-521 signature hash type	yes	p521/tapscript: undefined hash type 0x80
+upstream/bip-tapscript-c2/test-vectors.json	106	FAIL	Invalid P-521 signature hash type	FAIL	Invalid P-521 signature hash type	yes	FAIL	Invalid P-521 signature hash type	yes	p521/tapscript: undefined hash type 0xff
+upstream/bip-tapscript-c2/test-vectors.json	107	FAIL	Invalid P-521 signature hash type	FAIL	Invalid P-521 signature hash type	yes	FAIL	Invalid P-521 signature hash type	yes	p521/tapscript: SIGHASH_SINGLE without an output at its index
+upstream/bip-tapscript-c2/test-vectors.json	108	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/tapscript: signature over key_version 0
+upstream/bip-tapscript-c2/test-vectors.json	109	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/tapscript: signature over key_version 0x01
+upstream/bip-tapscript-c2/test-vectors.json	110	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/tapscript: altered s
+upstream/bip-tapscript-c2/test-vectors.json	111	FAIL	Invalid P-521 signature size	FAIL	Invalid P-521 signature size	yes	FAIL	Invalid P-521 signature size	yes	p521/tapscript: 131-byte signature
+upstream/bip-tapscript-c2/test-vectors.json	112	FAIL	Invalid P-521 signature size	FAIL	Invalid P-521 signature size	yes	FAIL	Invalid P-521 signature size	yes	p521/tapscript: 134-byte signature
+upstream/bip-tapscript-c2/test-vectors.json	113	FAIL	Invalid P-521 signature size	FAIL	Invalid P-521 signature size	yes	FAIL	Invalid P-521 signature size	yes	p521/tapscript: 66-byte key, BIP340 signature
+upstream/bip-tapscript-c2/test-vectors.json	114	OK	No error	OK	No error	yes	OK	No error	yes	p521/tapscript: 66-byte key in leaf version 0xc0: an unknown type
+upstream/bip-tapscript-c2/test-vectors.json	115	OK	No error	OK	No error	yes	OK	No error	yes	p521/tapscript: empty signature: false, no weight
+upstream/bip-tapscript-c2/test-vectors.json	116	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/tapscript: invalid non-empty signature fails the script
+upstream/bip-tapscript-c2/test-vectors.json	117	OK	No error	OK	No error	yes	OK	No error	yes	p521/tapscript: OP_CHECKSIGVERIFY, valid signature: pushes nothing
+upstream/bip-tapscript-c2/test-vectors.json	118	FAIL	Script failed an OP_CHECKSIGVERIFY operation	FAIL	Script failed an OP_CHECKSIGVERIFY operation	yes	FAIL	Script failed an OP_CHECKSIGVERIFY operation	yes	p521/tapscript: OP_CHECKSIGVERIFY, empty signature: fails, no weight
+upstream/bip-tapscript-c2/test-vectors.json	119	OK	No error	OK	No error	yes	OK	No error	yes	p521/tapscript: key that is not a point (a reserved bit set), empty signature
+upstream/bip-tapscript-c2/test-vectors.json	120	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/tapscript: key that is not a point (a reserved bit set), non-empty signature
+upstream/bip-tapscript-c2/test-vectors.json	121	OK	No error	OK	No error	yes	OK	No error	yes	p521/tapscript: key that is not a point (x = p), empty signature
+upstream/bip-tapscript-c2/test-vectors.json	122	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/tapscript: key that is not a point (x = p), non-empty signature
+upstream/bip-tapscript-c2/test-vectors.json	123	OK	No error	OK	No error	yes	OK	No error	yes	p521/tapscript: key that is not a point (x with no point), empty signature
+upstream/bip-tapscript-c2/test-vectors.json	124	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/tapscript: key that is not a point (x with no point), non-empty signature
+upstream/bip-tapscript-c2/test-vectors.json	125	OK	No error	OK	No error	yes	OK	No error	yes	p521/tapscript: key with x = 0, a curve point, empty signature
+upstream/bip-tapscript-c2/test-vectors.json	126	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/tapscript: key with x = 0, a curve point, another key's signature
+upstream/bip-tapscript-c2/test-vectors.json	127	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/tapscript: key with the y parity bit flipped (-P): P's signature fails
+upstream/bip-tapscript-c2/test-vectors.json	128	OK	No error	OK	No error	yes	OK	No error	yes	p521/tapscript: after OP_CODESEPARATOR, signed at its position 0
+upstream/bip-tapscript-c2/test-vectors.json	129	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/tapscript: after OP_CODESEPARATOR, signed as if none executed
+upstream/bip-tapscript-c2/test-vectors.json	130	OK	No error	OK	No error	yes	OK	No error	yes	p521/tapscript: 3-of-3 fits the budget at weight 201
+upstream/bip-tapscript-c2/test-vectors.json	131	FAIL	Script evaluated without error but finished with a false/empty top stack element	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	p521/tapscript: OP_CHECKSIGADD with an empty signature adds 0
+upstream/bip-tapscript-c2/test-vectors.json	132	FAIL	Too much signature validation relative to witness weight	FAIL	Too much signature validation relative to witness weight	yes	FAIL	Too much signature validation relative to witness weight	yes	p521/tapscript: one key checked 4 times exhausts the budget
+upstream/bip-tapscript-c2/test-vectors.json	133	OK	No error	OK	No error	yes	OK	No error	yes	p521/tapscript: 3 checks at weight 201 leave a budget of exactly 0
+upstream/bip-tapscript-c2/test-vectors.json	134	FAIL	Too much signature validation relative to witness weight	FAIL	Too much signature validation relative to witness weight	yes	FAIL	Too much signature validation relative to witness weight	yes	p521/tapscript: one witness byte fewer leaves -1
+upstream/bip-tapscript-c2/test-vectors.json	135	OK	No error	OK	No error	yes	OK	No error	yes	p521/tapscript: an empty signature costs nothing with a budget of exactly 0 left
+upstream/bip-tapscript-c2/test-vectors.json	136	OK	No error	OK	No error	yes	OK	No error	yes	p521/tapscript: an annex's serialized bytes bring the budget to exactly 0
+upstream/bip-tapscript-c2/test-vectors.json	137	FAIL	Too much signature validation relative to witness weight	FAIL	Too much signature validation relative to witness weight	yes	FAIL	Too much signature validation relative to witness weight	yes	p521/tapscript: an annex one byte shorter leaves a budget of -1
+upstream/bip-tapscript-c2/test-vectors.json	138	OK	No error	OK	No error	yes	OK	No error	yes	p521/tapscript: with an annex, signed over it
+upstream/bip-tapscript-c2/test-vectors.json	139	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/tapscript: with an annex, signed as if none
+upstream/bip-tapscript-c2/test-vectors.json	140	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/tapscript: signed over an annex the witness does not carry
+upstream/bip-tapscript-c2/test-vectors.json	141	OK	No error	OK	No error	yes	OK	No error	yes	p521/inactive: garbage signature passes
+upstream/bip-tapscript-c2/test-vectors.json	142	OK	No error	OK	No error	yes	OK	No error	yes	p521/inactive: 4 checks of one key cost nothing
+upstream/bip-tapscript-c2/test-vectors.json	143	OK	No error	OK	No error	yes	OK	No error	yes	c2/parity: SHRINCS key, output key of odd parity (control byte 0xc3)
+upstream/bip-tapscript-c2/test-vectors.json	144	OK	No error	OK	No error	yes	OK	No error	yes	p521/parity: P-521 key, output key of odd parity (control byte 0xc3)
+upstream/bip-tapscript-c2/test-vectors.json	145	FAIL	Witness program hash mismatch	FAIL	Witness program hash mismatch	yes	FAIL	Witness program hash mismatch	yes	c2/parity: output key of odd parity, control byte 0xc2
+upstream/bip-tapscript-c2/test-vectors.json	146	FAIL	Witness program hash mismatch	FAIL	Witness program hash mismatch	yes	FAIL	Witness program hash mismatch	yes	c2/parity: output key of even parity, control byte 0xc3
+upstream/bip-tapscript-c2/test-vectors.json	147	OK	No error	OK	No error	yes	OK	No error	yes	p521/sec1_67: 67-byte compressed SEC1 P-521 key, an unknown type: any signature passes
+upstream/bip-tapscript-c2/test-vectors.json	148	OK	No error	OK	No error	yes	OK	No error	yes	p521/sec1_133: 133-byte uncompressed SEC1 P-521 key, an unknown type: any signature passes
+upstream/bip-tapscript-c2/test-vectors.json	149	OK	No error	OK	No error	yes	OK	No error	yes	p521/sec1_67_false: 67-byte compressed SEC1 P-521 key, empty signature: false
+upstream/bip-tapscript-c2/test-vectors.json	150	FAIL	Push value size limit exceeded	FAIL	Push value size limit exceeded	yes	FAIL	Push value size limit exceeded	yes	c2/unexec_over: a 6001-byte push in an unexecuted branch
+upstream/bip-tapscript-c2/test-vectors.json	151	OK	No error	OK	No error	yes	OK	No error	yes	c2/unexec_max: a 6000-byte push in an unexecuted branch
+upstream/bip-tapscript-c2/test-vectors.json	152	OK	No error	OK	No error	yes	OK	No error	yes	c2/ripemd160: ripemd160 of a 6000-byte element
+upstream/bip-tapscript-c2/test-vectors.json	153	OK	No error	OK	No error	yes	OK	No error	yes	c2/sha1: sha1 of a 6000-byte element
+upstream/bip-tapscript-c2/test-vectors.json	154	OK	No error	OK	No error	yes	OK	No error	yes	c2/sha256: sha256 of a 6000-byte element
+upstream/bip-tapscript-c2/test-vectors.json	155	OK	No error	OK	No error	yes	OK	No error	yes	c2/hash160: hash160 of a 6000-byte element
+upstream/bip-tapscript-c2/test-vectors.json	156	OK	No error	OK	No error	yes	OK	No error	yes	c2/hash256: hash256 of a 6000-byte element
+upstream/bip-tapscript-c2/test-vectors.json	157	FAIL	Script evaluated without error but finished with a false/empty top stack element	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	c2/sha256: sha256 of another 6000-byte element
+upstream/bip-tapscript-c2/test-vectors.json	158	OK	No error	OK	No error	yes	OK	No error	yes	c2/hash_all: each hash opcode on copies of one 6000-byte element, then sha256 again
+upstream/bip-tapscript-c2/test-vectors.json	159	OK	No error	OK	No error	yes	OK	No error	yes	c2/hash_all_rev: each hash opcode on copies of one 6000-byte element, hash256 first, then hash160 again
+upstream/bip-tapscript-c2/test-vectors.json	160	FAIL	Script failed an OP_EQUALVERIFY operation	FAIL	Script failed an OP_EQUALVERIFY operation	yes	FAIL	Script failed an OP_EQUALVERIFY operation	yes	c2/hash_all: each hash opcode on copies of another 6000-byte element
+upstream/bip-tapscript-c2/test-vectors.json	161	OK	No error	OK	No error	yes	OK	No error	yes	c2/equal: two equal 6000-byte witness elements
+upstream/bip-tapscript-c2/test-vectors.json	162	FAIL	Script evaluated without error but finished with a false/empty top stack element	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	c2/equal: two 6000-byte elements that differ in the last byte
+upstream/bip-tapscript-c2/test-vectors.json	163	FAIL	Script evaluated without error but finished with a false/empty top stack element	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	c2/equal: two 6000-byte elements that differ in the first byte
+upstream/bip-tapscript-c2/test-vectors.json	164	FAIL	Script evaluated without error but finished with a false/empty top stack element	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	c2/equal: a 6000-byte element and its first 5999 bytes
+upstream/bip-tapscript-c2/test-vectors.json	165	OK	No error	OK	No error	yes	OK	No error	yes	c2/equalverify: OP_EQUALVERIFY, two equal 6000-byte witness elements
+upstream/bip-tapscript-c2/test-vectors.json	166	FAIL	Script failed an OP_EQUALVERIFY operation	FAIL	Script failed an OP_EQUALVERIFY operation	yes	FAIL	Script failed an OP_EQUALVERIFY operation	yes	c2/equalverify: OP_EQUALVERIFY, two 6000-byte elements that differ in the last byte
+upstream/bip-tapscript-c2/test-vectors.json	167	FAIL	Script failed an OP_VERIFY operation	FAIL	Script failed an OP_VERIFY operation	yes	FAIL	Script failed an OP_VERIFY operation	yes	c2/verify: OP_VERIFY, 6000 zero bytes: false
+upstream/bip-tapscript-c2/test-vectors.json	168	FAIL	Script failed an OP_VERIFY operation	FAIL	Script failed an OP_VERIFY operation	yes	FAIL	Script failed an OP_VERIFY operation	yes	c2/verify: OP_VERIFY, 5999 zero bytes then 0x80 (negative zero): false
+upstream/bip-tapscript-c2/test-vectors.json	169	OK	No error	OK	No error	yes	OK	No error	yes	c2/verify: OP_VERIFY, 5999 zero bytes then 0x01: true
+upstream/bip-tapscript-c2/test-vectors.json	170	OK	No error	OK	No error	yes	OK	No error	yes	c2/verify: OP_VERIFY, 0x80 then 5999 zero bytes: true
+upstream/bip-tapscript-c2/test-vectors.json	171	OK	No error	OK	No error	yes	OK	No error	yes	c2/ifdup_false: OP_IFDUP, 6000 zero bytes: not duplicated
+upstream/bip-tapscript-c2/test-vectors.json	172	OK	No error	OK	No error	yes	OK	No error	yes	c2/ifdup_false: OP_IFDUP, negative zero: not duplicated
+upstream/bip-tapscript-c2/test-vectors.json	173	FAIL	Script failed an OP_EQUALVERIFY operation	FAIL	Script failed an OP_EQUALVERIFY operation	yes	FAIL	Script failed an OP_EQUALVERIFY operation	yes	c2/ifdup_false: OP_IFDUP, a true element where a false one is expected
+upstream/bip-tapscript-c2/test-vectors.json	174	OK	No error	OK	No error	yes	OK	No error	yes	c2/ifdup_true: OP_IFDUP, 5999 zero bytes then 0x01: duplicated
+upstream/bip-tapscript-c2/test-vectors.json	175	OK	No error	OK	No error	yes	OK	No error	yes	c2/ifdup_true: OP_IFDUP, 0x80 then 5999 zero bytes: duplicated
+upstream/bip-tapscript-c2/test-vectors.json	176	FAIL	Script failed an OP_EQUALVERIFY operation	FAIL	Script failed an OP_EQUALVERIFY operation	yes	FAIL	Script failed an OP_EQUALVERIFY operation	yes	c2/ifdup_true: OP_IFDUP, negative zero where a true element is expected
+upstream/bip-tapscript-c2/test-vectors.json	177	OK	No error	OK	No error	yes	OK	No error	yes	c2/final: a true 6000-byte element left as the result
+upstream/bip-tapscript-c2/test-vectors.json	178	FAIL	Script evaluated without error but finished with a false/empty top stack element	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	c2/final: 6000 zero bytes left as the result
+upstream/bip-tapscript-c2/test-vectors.json	179	FAIL	Script evaluated without error but finished with a false/empty top stack element	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	c2/final: negative zero left as the result
+upstream/bip-tapscript-c2/test-vectors.json	180	OK	No error	OK	No error	yes	OK	No error	yes	c2/single: hash type 0x02
+upstream/bip-tapscript-c2/test-vectors.json	181	OK	No error	OK	No error	yes	OK	No error	yes	c2/single: hash type 0x81
+upstream/bip-tapscript-c2/test-vectors.json	182	OK	No error	OK	No error	yes	OK	No error	yes	c2/single: hash type 0x82
+upstream/bip-tapscript-c2/test-vectors.json	183	OK	No error	OK	No error	yes	OK	No error	yes	c2/single: hash type 0x83
+upstream/bip-tapscript-c2/test-vectors.json	184	FAIL	Invalid SHRINCS signature hash type	FAIL	Invalid SHRINCS signature hash type	yes	FAIL	Invalid SHRINCS signature hash type	yes	c2/single: explicit hash type 0x80
+upstream/bip-tapscript-c2/test-vectors.json	185	FAIL	Invalid SHRINCS signature hash type	FAIL	Invalid SHRINCS signature hash type	yes	FAIL	Invalid SHRINCS signature hash type	yes	c2/single: explicit hash type 0x84
+upstream/bip-tapscript-c2/test-vectors.json	186	OK	No error	OK	No error	yes	OK	No error	yes	c2/deep: stateful signature at depth 24 (918 bytes)
+upstream/bip-tapscript-c2/test-vectors.json	187	OK	No error	OK	No error	yes	OK	No error	yes	c2/deep: stateful signature at depth 25 (935 bytes)
+upstream/bip-tapscript-c2/test-vectors.json	188	OK	No error	OK	No error	yes	OK	No error	yes	c2/deep: stateful signature at depth 32 (1047 bytes)
+upstream/bip-tapscript-c2/test-vectors.json	189	OK	No error	OK	No error	yes	OK	No error	yes	c2/deep: stateful signature at depth 33 (1063 bytes)
+upstream/bip-tapscript-c2/test-vectors.json	190	OK	No error	OK	No error	yes	OK	No error	yes	c2/design: 2-of-3 of secp256k1, P-521 and SHRINCS keys: signatures by secp256k1 and p521
+upstream/bip-tapscript-c2/test-vectors.json	191	OK	No error	OK	No error	yes	OK	No error	yes	c2/design: 2-of-3 of secp256k1, P-521 and SHRINCS keys: signatures by secp256k1 and shrincs
+upstream/bip-tapscript-c2/test-vectors.json	192	OK	No error	OK	No error	yes	OK	No error	yes	c2/design: 2-of-3 of secp256k1, P-521 and SHRINCS keys: signatures by p521 and shrincs
+upstream/bip-tapscript-c2/test-vectors.json	193	FAIL	Script evaluated without error but finished with a false/empty top stack element	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	c2/design: 2-of-3 of secp256k1, P-521 and SHRINCS keys: signatures by all three
+upstream/bip-tapscript-c2/test-vectors.json	194	FAIL	Script evaluated without error but finished with a false/empty top stack element	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	c2/design: 2-of-3 of secp256k1, P-521 and SHRINCS keys: signatures by shrincs
+upstream/bip-tapscript-c2/test-vectors.json	195	OK	No error	OK	No error	yes	OK	No error	yes	p2mr/design: 2-of-3 of secp256k1, P-521 and SHRINCS keys: signatures by p521 and shrincs
+upstream/bip-tapscript-c2/test-vectors.json	196	OK	No error	OK	No error	yes	OK	No error	yes	p2mr/design: 2-of-3 of secp256k1, P-521 and SHRINCS keys: signatures by secp256k1 and shrincs
+upstream/bip-tapscript-c2/test-vectors.json	197	OK	No error	OK	No error	yes	OK	No error	yes	p2mr/hash_all: each hash opcode on copies of one 6000-byte element
+upstream/bip-tapscript-c2/test-vectors.json	198	OK	No error	OK	No error	yes	OK	No error	yes	p2mr/sec1_67: 67-byte compressed SEC1 P-521 key, an unknown type: any signature passes
+upstream/bip-tapscript-c2/test-vectors.json	199	FAIL	Script evaluated without error but finished with a false/empty top stack element	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	p2mr/equal: two 6000-byte elements that differ in the last byte
+new-vectors.json	0	OK	No error	OK	No error	yes	OK	No error	yes	large/p2tr: 520-byte element: each hash opcode on copies, in opcode order, twice
+new-vectors.json	1	OK	No error	OK	No error	yes	OK	No error	yes	large/p2mr: 520-byte element: each hash opcode on copies, in opcode order, twice
+new-vectors.json	2	OK	No error	OK	No error	yes	OK	No error	yes	large/p2tr: 520-byte element: each hash opcode on copies, in reverse opcode order, twice
+new-vectors.json	3	OK	No error	OK	No error	yes	OK	No error	yes	large/p2mr: 520-byte element: each hash opcode on copies, in reverse opcode order, twice
+new-vectors.json	4	OK	No error	OK	No error	yes	OK	No error	yes	large/p2tr: 521-byte element: each hash opcode on copies, in opcode order, twice
+new-vectors.json	5	OK	No error	OK	No error	yes	OK	No error	yes	large/p2mr: 521-byte element: each hash opcode on copies, in opcode order, twice
+new-vectors.json	6	OK	No error	OK	No error	yes	OK	No error	yes	large/p2tr: 521-byte element: each hash opcode on copies, in reverse opcode order, twice
+new-vectors.json	7	OK	No error	OK	No error	yes	OK	No error	yes	large/p2mr: 521-byte element: each hash opcode on copies, in reverse opcode order, twice
+new-vectors.json	8	FAIL	Script evaluated without error but finished with a false/empty top stack element	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	large/521-byte element: opcode 0xa6 after the other hashes, compared with another hash of it
+new-vectors.json	9	FAIL	Script evaluated without error but finished with a false/empty top stack element	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	large/521-byte element: opcode 0xa7 after the other hashes, compared with another hash of it
+new-vectors.json	10	FAIL	Script evaluated without error but finished with a false/empty top stack element	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	large/521-byte element: opcode 0xa8 after the other hashes, compared with another hash of it
+new-vectors.json	11	FAIL	Script evaluated without error but finished with a false/empty top stack element	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	large/521-byte element: opcode 0xa9 after the other hashes, compared with another hash of it
+new-vectors.json	12	FAIL	Script evaluated without error but finished with a false/empty top stack element	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	large/521-byte element: opcode 0xaa after the other hashes, compared with another hash of it
+new-vectors.json	13	OK	No error	OK	No error	yes	OK	No error	yes	large/p2tr: 6000-byte element: each hash opcode on copies, in opcode order, twice
+new-vectors.json	14	OK	No error	OK	No error	yes	OK	No error	yes	large/p2mr: 6000-byte element: each hash opcode on copies, in opcode order, twice
+new-vectors.json	15	OK	No error	OK	No error	yes	OK	No error	yes	large/p2tr: 6000-byte element: each hash opcode on copies, in reverse opcode order, twice
+new-vectors.json	16	OK	No error	OK	No error	yes	OK	No error	yes	large/p2mr: 6000-byte element: each hash opcode on copies, in reverse opcode order, twice
+new-vectors.json	17	FAIL	Script evaluated without error but finished with a false/empty top stack element	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	large/520 zero bytes: left as the result
+new-vectors.json	18	FAIL	Script failed an OP_VERIFY operation	FAIL	Script failed an OP_VERIFY operation	yes	FAIL	Script failed an OP_VERIFY operation	yes	large/520 zero bytes: OP_DUP OP_VERIFY OP_VERIFY
+new-vectors.json	19	FAIL	Script evaluated without error but finished with a false/empty top stack element	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	large/520 zero bytes: OP_IFDUP twice, depth 1
+new-vectors.json	20	FAIL	Script evaluated without error but finished with a false/empty top stack element	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	large/520 zero bytes ending in 0x80: left as the result
+new-vectors.json	21	FAIL	Script failed an OP_VERIFY operation	FAIL	Script failed an OP_VERIFY operation	yes	FAIL	Script failed an OP_VERIFY operation	yes	large/520 zero bytes ending in 0x80: OP_DUP OP_VERIFY OP_VERIFY
+new-vectors.json	22	FAIL	Script evaluated without error but finished with a false/empty top stack element	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	large/520 zero bytes ending in 0x80: OP_IFDUP twice, depth 1
+new-vectors.json	23	OK	No error	OK	No error	yes	OK	No error	yes	large/520 zero bytes ending in 0x01: left as the result
+new-vectors.json	24	OK	No error	OK	No error	yes	OK	No error	yes	large/520 zero bytes ending in 0x01: OP_DUP OP_VERIFY OP_VERIFY
+new-vectors.json	25	OK	No error	OK	No error	yes	OK	No error	yes	large/520 zero bytes ending in 0x01: OP_IFDUP twice, depth 3
+new-vectors.json	26	OK	No error	OK	No error	yes	OK	No error	yes	large/520 0x80 then zero bytes: left as the result
+new-vectors.json	27	OK	No error	OK	No error	yes	OK	No error	yes	large/520 0x80 then zero bytes: OP_DUP OP_VERIFY OP_VERIFY
+new-vectors.json	28	OK	No error	OK	No error	yes	OK	No error	yes	large/520 0x80 then zero bytes: OP_IFDUP twice, depth 3
+new-vectors.json	29	FAIL	Script evaluated without error but finished with a false/empty top stack element	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	large/521 zero bytes: left as the result
+new-vectors.json	30	FAIL	Script failed an OP_VERIFY operation	FAIL	Script failed an OP_VERIFY operation	yes	FAIL	Script failed an OP_VERIFY operation	yes	large/521 zero bytes: OP_DUP OP_VERIFY OP_VERIFY
+new-vectors.json	31	FAIL	Script evaluated without error but finished with a false/empty top stack element	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	large/521 zero bytes: OP_IFDUP twice, depth 1
+new-vectors.json	32	FAIL	Script evaluated without error but finished with a false/empty top stack element	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	large/521 zero bytes ending in 0x80: left as the result
+new-vectors.json	33	FAIL	Script failed an OP_VERIFY operation	FAIL	Script failed an OP_VERIFY operation	yes	FAIL	Script failed an OP_VERIFY operation	yes	large/521 zero bytes ending in 0x80: OP_DUP OP_VERIFY OP_VERIFY
+new-vectors.json	34	FAIL	Script evaluated without error but finished with a false/empty top stack element	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	large/521 zero bytes ending in 0x80: OP_IFDUP twice, depth 1
+new-vectors.json	35	OK	No error	OK	No error	yes	OK	No error	yes	large/521 zero bytes ending in 0x01: left as the result
+new-vectors.json	36	OK	No error	OK	No error	yes	OK	No error	yes	large/521 zero bytes ending in 0x01: OP_DUP OP_VERIFY OP_VERIFY
+new-vectors.json	37	OK	No error	OK	No error	yes	OK	No error	yes	large/521 zero bytes ending in 0x01: OP_IFDUP twice, depth 3
+new-vectors.json	38	OK	No error	OK	No error	yes	OK	No error	yes	large/521 0x80 then zero bytes: left as the result
+new-vectors.json	39	OK	No error	OK	No error	yes	OK	No error	yes	large/521 0x80 then zero bytes: OP_DUP OP_VERIFY OP_VERIFY
+new-vectors.json	40	OK	No error	OK	No error	yes	OK	No error	yes	large/521 0x80 then zero bytes: OP_IFDUP twice, depth 3
+new-vectors.json	41	OK	No error	OK	No error	yes	OK	No error	yes	large/521-byte witness element equals the same bytes pushed by the script
+new-vectors.json	42	FAIL	Script evaluated without error but finished with a false/empty top stack element	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	large/521-byte witness element and a push that differs in the last byte
+new-vectors.json	43	OK	No error	OK	No error	yes	OK	No error	yes	large/521-byte element equals its copy, after hashing one of them
+new-vectors.json	44	FAIL	Script evaluated without error but finished with a false/empty top stack element	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	large/521-byte element and one a byte shorter
+new-vectors.json	45	OK	No error	OK	No error	yes	OK	No error	yes	large/6000-byte witness element equals the same bytes pushed by the script
+new-vectors.json	46	FAIL	Script evaluated without error but finished with a false/empty top stack element	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	large/6000-byte witness element and a push that differs in the last byte
+new-vectors.json	47	OK	No error	OK	No error	yes	OK	No error	yes	large/6000-byte element equals its copy, after hashing one of them
+new-vectors.json	48	FAIL	Script evaluated without error but finished with a false/empty top stack element	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	large/6000-byte element and one a byte shorter
+new-vectors.json	49	OK	No error	OK	No error	yes	OK	No error	yes	budget/p2tr: 6 checks of a secp256k1 key: budget of exactly 300 suffices
+new-vectors.json	50	FAIL	Too much signature validation relative to witness weight	FAIL	Too much signature validation relative to witness weight	yes	FAIL	Too much signature validation relative to witness weight	yes	budget/p2tr: 6 checks of a secp256k1 key: budget of 299 does not
+new-vectors.json	51	OK	No error	OK	No error	yes	OK	No error	yes	budget/p2mr: 6 checks of a secp256k1 key: budget of exactly 300 suffices
+new-vectors.json	52	FAIL	Too much signature validation relative to witness weight	FAIL	Too much signature validation relative to witness weight	yes	FAIL	Too much signature validation relative to witness weight	yes	budget/p2mr: 6 checks of a secp256k1 key: budget of 299 does not
+new-vectors.json	53	OK	No error	OK	No error	yes	OK	No error	yes	budget/p2tr: 4 checks of a unknown key of 33 bytes: budget of exactly 200 suffices
+new-vectors.json	54	FAIL	Too much signature validation relative to witness weight	FAIL	Too much signature validation relative to witness weight	yes	FAIL	Too much signature validation relative to witness weight	yes	budget/p2tr: 4 checks of a unknown key of 33 bytes: budget of 199 does not
+new-vectors.json	55	OK	No error	OK	No error	yes	OK	No error	yes	budget/p2mr: 4 checks of a unknown key of 33 bytes: budget of exactly 200 suffices
+new-vectors.json	56	FAIL	Too much signature validation relative to witness weight	FAIL	Too much signature validation relative to witness weight	yes	FAIL	Too much signature validation relative to witness weight	yes	budget/p2mr: 4 checks of a unknown key of 33 bytes: budget of 199 does not
+new-vectors.json	57	OK	No error	OK	No error	yes	OK	No error	yes	budget/p2tr: 3 checks of a unknown key of 1 byte: budget of exactly 150 suffices
+new-vectors.json	58	FAIL	Too much signature validation relative to witness weight	FAIL	Too much signature validation relative to witness weight	yes	FAIL	Too much signature validation relative to witness weight	yes	budget/p2tr: 3 checks of a unknown key of 1 byte: budget of 149 does not
+new-vectors.json	59	OK	No error	OK	No error	yes	OK	No error	yes	budget/p2mr: 3 checks of a unknown key of 1 byte: budget of exactly 150 suffices
+new-vectors.json	60	FAIL	Too much signature validation relative to witness weight	FAIL	Too much signature validation relative to witness weight	yes	FAIL	Too much signature validation relative to witness weight	yes	budget/p2mr: 3 checks of a unknown key of 1 byte: budget of 149 does not
+new-vectors.json	61	OK	No error	OK	No error	yes	OK	No error	yes	budget/p2tr: 2 checks of a P-521 key: budget of exactly 402 suffices
+new-vectors.json	62	FAIL	Too much signature validation relative to witness weight	FAIL	Too much signature validation relative to witness weight	yes	FAIL	Too much signature validation relative to witness weight	yes	budget/p2tr: 2 checks of a P-521 key: budget of 401 does not
+new-vectors.json	63	OK	No error	OK	No error	yes	OK	No error	yes	budget/p2mr: 2 checks of a P-521 key: budget of exactly 402 suffices
+new-vectors.json	64	FAIL	Too much signature validation relative to witness weight	FAIL	Too much signature validation relative to witness weight	yes	FAIL	Too much signature validation relative to witness weight	yes	budget/p2mr: 2 checks of a P-521 key: budget of 401 does not
+new-vectors.json	65	OK	No error	OK	No error	yes	OK	No error	yes	budget/p2tr: 4 checks of a SHRINCS key, stateful signature at depth 1: budget of exactly 1000 suffices
+new-vectors.json	66	FAIL	Too much signature validation relative to witness weight	OK	No error	VALIDITY DIFFERS	FAIL	Too much signature validation relative to witness weight	yes	budget/p2tr: 4 checks of a SHRINCS key, stateful signature at depth 1: budget of 999 does not
+new-vectors.json	67	OK	No error	OK	No error	yes	OK	No error	yes	budget/p2mr: 4 checks of a SHRINCS key, stateful signature at depth 1: budget of exactly 1000 suffices
+new-vectors.json	68	FAIL	Too much signature validation relative to witness weight	OK	No error	VALIDITY DIFFERS	FAIL	Too much signature validation relative to witness weight	yes	budget/p2mr: 4 checks of a SHRINCS key, stateful signature at depth 1: budget of 999 does not
+new-vectors.json	69	OK	No error	OK	No error	yes	OK	No error	yes	budget/p2tr: 20 checks of a SHRINCS key, stateful signature at depth 255: budget of exactly 5000 suffices
+new-vectors.json	70	FAIL	Too much signature validation relative to witness weight	OK	No error	VALIDITY DIFFERS	FAIL	Too much signature validation relative to witness weight	yes	budget/p2tr: 20 checks of a SHRINCS key, stateful signature at depth 255: budget of 4999 does not
+new-vectors.json	71	OK	No error	OK	No error	yes	OK	No error	yes	budget/p2tr: 6 checks of a SHRINCS key, stateless signature: budget of exactly 6000 suffices
+new-vectors.json	72	FAIL	Too much signature validation relative to witness weight	OK	No error	VALIDITY DIFFERS	FAIL	Too much signature validation relative to witness weight	yes	budget/p2tr: 6 checks of a SHRINCS key, stateless signature: budget of 5999 does not
+new-vectors.json	73	OK	No error	OK	No error	yes	OK	No error	yes	budget/p2mr: 6 checks of a SHRINCS key, stateless signature: budget of exactly 6000 suffices
+new-vectors.json	74	FAIL	Too much signature validation relative to witness weight	OK	No error	VALIDITY DIFFERS	FAIL	Too much signature validation relative to witness weight	yes	budget/p2mr: 6 checks of a SHRINCS key, stateless signature: budget of 5999 does not
+new-vectors.json	75	OK	No error	OK	No error	yes	OK	No error	yes	budget/budget of exactly 0 left, then an empty signature for a secp256k1 key: no charge
+new-vectors.json	76	OK	No error	OK	No error	yes	OK	No error	yes	budget/budget of exactly 0 left, then an empty signature for a SHRINCS key: no charge
+new-vectors.json	77	OK	No error	OK	No error	yes	OK	No error	yes	budget/budget of exactly 0 left, then an empty signature for a P-521 key: no charge
+new-vectors.json	78	OK	No error	OK	No error	yes	OK	No error	yes	budget/budget of exactly 0 left, then an empty signature for a unknown (33 bytes) key: no charge
+new-vectors.json	79	FAIL	Empty public key in tapscript	FAIL	Too much signature validation relative to witness weight	error differs	FAIL	Too much signature validation relative to witness weight	error differs	budget/budget of exactly 0 left, then an empty key with a non-empty signature
+new-vectors.json	80	OK	No error	OK	No error	yes	OK	No error	yes	budget/one check of each key type and 7 stateless checks: budget of exactly 7551 suffices
+new-vectors.json	81	FAIL	Too much signature validation relative to witness weight	OK	No error	VALIDITY DIFFERS	FAIL	Too much signature validation relative to witness weight	yes	budget/one check of each key type and 7 stateless checks: budget of 7550 does not
+new-vectors.json	82	FAIL	Too much signature validation relative to witness weight	FAIL	Too much signature validation relative to witness weight	yes	FAIL	Too much signature validation relative to witness weight	yes	budget/SHRINCS key, 2-byte signature ff 01: charged 1000 with a budget below 1000
+new-vectors.json	83	FAIL	Invalid SHRINCS signature size	FAIL	Invalid SHRINCS signature size	yes	FAIL	Invalid SHRINCS signature size	yes	budget/SHRINCS key, 2-byte signature ff 01: budget of exactly 1000, then the size fails
+new-vectors.json	84	FAIL	Too much signature validation relative to witness weight	FAIL	Invalid SHRINCS signature size	error differs	FAIL	Too much signature validation relative to witness weight	yes	budget/SHRINCS key, 2-byte signature ff 01: budget of 999
+new-vectors.json	85	FAIL	Invalid SHRINCS signature size	FAIL	Invalid SHRINCS signature size	yes	FAIL	Invalid SHRINCS signature size	yes	budget/SHRINCS key, 1-byte signature 00: budget of exactly 250, then the size fails
+new-vectors.json	86	FAIL	Too much signature validation relative to witness weight	FAIL	Invalid SHRINCS signature size	error differs	FAIL	Too much signature validation relative to witness weight	yes	budget/SHRINCS key, 1-byte signature 00: budget of 249
+new-vectors.json	87	FAIL	Invalid SHRINCS signature size	FAIL	Invalid SHRINCS signature size	yes	FAIL	Invalid SHRINCS signature size	yes	budget/SHRINCS key, 5777 bytes with indicator fe: charged 250, then the size fails
+new-vectors.json	88	FAIL	Invalid P-521 signature size	FAIL	Invalid P-521 signature size	yes	FAIL	Invalid P-521 signature size	yes	budget/P-521 key, 1-byte signature: budget of exactly 201, then the size fails
+new-vectors.json	89	FAIL	Too much signature validation relative to witness weight	FAIL	Too much signature validation relative to witness weight	yes	FAIL	Too much signature validation relative to witness weight	yes	budget/P-521 key, 1-byte signature: budget of 200
+new-vectors.json	90	OK	No error	OK	No error	yes	OK	No error	yes	budget/leaf version 0xc0: 3 checks of a 48-byte key (unknown type): budget of exactly 150 suffices
+new-vectors.json	91	FAIL	Too much signature validation relative to witness weight	FAIL	Too much signature validation relative to witness weight	yes	FAIL	Too much signature validation relative to witness weight	yes	budget/leaf version 0xc0: 3 checks of a 48-byte key (unknown type): budget of 149 does not
+new-vectors.json	92	OK	No error	OK	No error	yes	OK	No error	yes	budget/leaf version 0xc0: 4 checks of a 66-byte key (unknown type): budget of exactly 200 suffices
+new-vectors.json	93	FAIL	Too much signature validation relative to witness weight	FAIL	Too much signature validation relative to witness weight	yes	FAIL	Too much signature validation relative to witness weight	yes	budget/leaf version 0xc0: 4 checks of a 66-byte key (unknown type): budget of 199 does not
+new-vectors.json	94	OK	No error	OK	No error	yes	OK	No error	yes	budget/leaf version 0xc0: 5 checks of a secp256k1 key: budget of exactly 250 suffices
+new-vectors.json	95	FAIL	Too much signature validation relative to witness weight	FAIL	Too much signature validation relative to witness weight	yes	FAIL	Too much signature validation relative to witness weight	yes	budget/leaf version 0xc0: 5 checks of a secp256k1 key: budget of 249 does not
+new-vectors.json	96	OK	No error	OK	No error	yes	OK	No error	yes	shrincs/stateful signature at depth 1 (548 bytes)
+new-vectors.json	97	OK	No error	OK	No error	yes	OK	No error	yes	shrincs/stateful signature at depth 2 (564 bytes)
+new-vectors.json	98	OK	No error	OK	No error	yes	OK	No error	yes	shrincs/stateful signature at depth 8 (660 bytes)
+new-vectors.json	99	OK	No error	OK	No error	yes	OK	No error	yes	shrincs/stateful signature at depth 9 (677 bytes)
+new-vectors.json	100	OK	No error	OK	No error	yes	OK	No error	yes	shrincs/stateful signature at depth 16 (789 bytes)
+new-vectors.json	101	OK	No error	OK	No error	yes	OK	No error	yes	shrincs/stateful signature at depth 17 (806 bytes)
+new-vectors.json	102	OK	No error	OK	No error	yes	OK	No error	yes	shrincs/stateful signature at depth 31 (1031 bytes)
+new-vectors.json	103	OK	No error	OK	No error	yes	OK	No error	yes	shrincs/stateful signature at depth 64 (1559 bytes)
+new-vectors.json	104	OK	No error	OK	No error	yes	OK	No error	yes	shrincs/stateful signature at depth 254 (4599 bytes)
+new-vectors.json	105	FAIL	Invalid SHRINCS signature size	FAIL	Invalid SHRINCS signature size	yes	FAIL	Invalid SHRINCS signature size	yes	shrincs/depth 1: S - 1 bytes (547)
+new-vectors.json	106	OK	No error	OK	No error	yes	OK	No error	yes	shrincs/depth 1: S + 1 bytes, hash type 0x01, signed for it
+new-vectors.json	107	FAIL	Invalid SHRINCS signature hash type	FAIL	Invalid SHRINCS signature hash type	yes	FAIL	Invalid SHRINCS signature hash type	yes	shrincs/depth 1: S + 1 bytes, explicit hash type 0x00
+new-vectors.json	108	FAIL	Invalid SHRINCS signature size	FAIL	Invalid SHRINCS signature size	yes	FAIL	Invalid SHRINCS signature size	yes	shrincs/depth 1: S + 2 bytes, valid signature for hash type 0x01 followed by 01 01
+new-vectors.json	109	FAIL	Invalid SHRINCS signature size	FAIL	Invalid SHRINCS signature size	yes	FAIL	Invalid SHRINCS signature size	yes	shrincs/depth 1: S + 2 bytes, valid signature for SIGHASH_DEFAULT followed by 01 01
+new-vectors.json	110	FAIL	Invalid SHRINCS signature size	FAIL	Invalid SHRINCS signature size	yes	FAIL	Invalid SHRINCS signature size	yes	shrincs/depth 9: S - 1 bytes (676)
+new-vectors.json	111	OK	No error	OK	No error	yes	OK	No error	yes	shrincs/depth 9: S + 1 bytes, hash type 0x01, signed for it
+new-vectors.json	112	FAIL	Invalid SHRINCS signature hash type	FAIL	Invalid SHRINCS signature hash type	yes	FAIL	Invalid SHRINCS signature hash type	yes	shrincs/depth 9: S + 1 bytes, explicit hash type 0x00
+new-vectors.json	113	FAIL	Invalid SHRINCS signature size	FAIL	Invalid SHRINCS signature size	yes	FAIL	Invalid SHRINCS signature size	yes	shrincs/depth 9: S + 2 bytes, valid signature for hash type 0x01 followed by 01 01
+new-vectors.json	114	FAIL	Invalid SHRINCS signature size	FAIL	Invalid SHRINCS signature size	yes	FAIL	Invalid SHRINCS signature size	yes	shrincs/depth 9: S + 2 bytes, valid signature for SIGHASH_DEFAULT followed by 01 01
+new-vectors.json	115	FAIL	Invalid SHRINCS signature size	FAIL	Invalid SHRINCS signature size	yes	FAIL	Invalid SHRINCS signature size	yes	shrincs/depth 17: S - 1 bytes (805)
+new-vectors.json	116	OK	No error	OK	No error	yes	OK	No error	yes	shrincs/depth 17: S + 1 bytes, hash type 0x01, signed for it
+new-vectors.json	117	FAIL	Invalid SHRINCS signature hash type	FAIL	Invalid SHRINCS signature hash type	yes	FAIL	Invalid SHRINCS signature hash type	yes	shrincs/depth 17: S + 1 bytes, explicit hash type 0x00
+new-vectors.json	118	FAIL	Invalid SHRINCS signature size	FAIL	Invalid SHRINCS signature size	yes	FAIL	Invalid SHRINCS signature size	yes	shrincs/depth 17: S + 2 bytes, valid signature for hash type 0x01 followed by 01 01
+new-vectors.json	119	FAIL	Invalid SHRINCS signature size	FAIL	Invalid SHRINCS signature size	yes	FAIL	Invalid SHRINCS signature size	yes	shrincs/depth 17: S + 2 bytes, valid signature for SIGHASH_DEFAULT followed by 01 01
+new-vectors.json	120	FAIL	Invalid SHRINCS signature size	FAIL	Invalid SHRINCS signature size	yes	FAIL	Invalid SHRINCS signature size	yes	shrincs/depth 255: S - 1 bytes (4614)
+new-vectors.json	121	OK	No error	OK	No error	yes	OK	No error	yes	shrincs/depth 255: S + 1 bytes, hash type 0x01, signed for it
+new-vectors.json	122	FAIL	Invalid SHRINCS signature hash type	FAIL	Invalid SHRINCS signature hash type	yes	FAIL	Invalid SHRINCS signature hash type	yes	shrincs/depth 255: S + 1 bytes, explicit hash type 0x00
+new-vectors.json	123	FAIL	Invalid SHRINCS signature size	FAIL	Invalid SHRINCS signature size	yes	FAIL	Invalid SHRINCS signature size	yes	shrincs/depth 255: S + 2 bytes, valid signature for hash type 0x01 followed by 01 01
+new-vectors.json	124	FAIL	Invalid SHRINCS signature size	FAIL	Invalid SHRINCS signature size	yes	FAIL	Invalid SHRINCS signature size	yes	shrincs/depth 255: S + 2 bytes, valid signature for SIGHASH_DEFAULT followed by 01 01
+new-vectors.json	125	FAIL	Invalid SHRINCS signature size	FAIL	Invalid SHRINCS signature size	yes	FAIL	Invalid SHRINCS signature size	yes	shrincs/depth 9 signature with the indicator of depth 8
+new-vectors.json	126	FAIL	Invalid SHRINCS signature size	FAIL	Invalid SHRINCS signature size	yes	FAIL	Invalid SHRINCS signature size	yes	shrincs/depth 8 signature with the indicator of depth 9, one byte appended (length of depth 8 + hash type)
+new-vectors.json	127	FAIL	Invalid SHRINCS signature size	FAIL	Invalid SHRINCS signature size	yes	FAIL	Invalid SHRINCS signature size	yes	shrincs/depth 1 signature with indicator ff (stateless), budget raised to 1000
+new-vectors.json	128	FAIL	Invalid SHRINCS signature size	FAIL	Invalid SHRINCS signature size	yes	FAIL	Invalid SHRINCS signature size	yes	shrincs/stateless: 5776 bytes
+new-vectors.json	129	OK	No error	OK	No error	yes	OK	No error	yes	shrincs/stateless: 5778 bytes, hash type 0x83, signed for it
+new-vectors.json	130	FAIL	Invalid SHRINCS signature hash type	FAIL	Invalid SHRINCS signature hash type	yes	FAIL	Invalid SHRINCS signature hash type	yes	shrincs/stateless: 5778 bytes, explicit hash type 0x00
+new-vectors.json	131	FAIL	Invalid SHRINCS signature size	FAIL	Invalid SHRINCS signature size	yes	FAIL	Invalid SHRINCS signature size	yes	shrincs/stateless: 5779 bytes, valid signature for hash type 0x01 followed by 01 01
+new-vectors.json	132	FAIL	Invalid SHRINCS signature size	FAIL	Invalid SHRINCS signature size	yes	FAIL	Invalid SHRINCS signature size	yes	shrincs/stateless signature with indicator fe (depth 1)
+new-vectors.json	133	FAIL	Invalid SHRINCS signature	FAIL	Invalid SHRINCS signature	yes	FAIL	Invalid SHRINCS signature	yes	shrincs/stateless signature with its last byte altered
+new-vectors.json	134	FAIL	Invalid SHRINCS signature	FAIL	Invalid SHRINCS signature	yes	FAIL	Invalid SHRINCS signature	yes	shrincs/stateless signature by another key
+new-vectors.json	135	FAIL	Invalid SHRINCS signature	FAIL	Invalid SHRINCS signature	yes	FAIL	Invalid SHRINCS signature	yes	shrincs/stateless signature with an empty context
+new-vectors.json	136	OK	No error	OK	No error	yes	OK	No error	yes	shrincs/stateless signature, OP_CHECKSIGVERIFY
+new-vectors.json	137	OK	No error	OK	No error	yes	OK	No error	yes	shrincs/stateless signature, OP_CHECKSIGADD
+new-vectors.json	138	OK	No error	OK	No error	yes	OK	No error	yes	shrincs/balanced tree of depth 5: leaf index 31
+new-vectors.json	139	OK	No error	OK	No error	yes	OK	No error	yes	shrincs/balanced tree of depth 5: leaf index 0
+new-vectors.json	140	FAIL	Invalid SHRINCS signature	FAIL	Invalid SHRINCS signature	yes	FAIL	Invalid SHRINCS signature	yes	shrincs/depth 5: valid signature for leaf index 31 with index byte 31 + 32
+new-vectors.json	141	FAIL	Invalid SHRINCS signature	FAIL	Invalid SHRINCS signature	yes	FAIL	Invalid SHRINCS signature	yes	shrincs/depth 5: valid signature for leaf index 0 with index byte 0x80
+new-vectors.json	142	FAIL	Invalid SHRINCS signature	FAIL	Invalid SHRINCS signature	yes	FAIL	Invalid SHRINCS signature	yes	shrincs/depth 9: valid signature for leaf index 1 with index 1 + 512 (2 index bytes)
+new-vectors.json	143	FAIL	Invalid SHRINCS signature	FAIL	Invalid SHRINCS signature	yes	FAIL	Invalid SHRINCS signature	yes	shrincs/depth 33: valid signature for leaf index 1 with the top bit of the 4-byte index set
+new-vectors.json	144	FAIL	Invalid SHRINCS signature	FAIL	Invalid SHRINCS signature	yes	FAIL	Invalid SHRINCS signature	yes	shrincs/depth 1: valid signature for leaf index 1 with index 3
+new-vectors.json	145	FAIL	Invalid SHRINCS signature	FAIL	Invalid SHRINCS signature	yes	FAIL	Invalid SHRINCS signature	yes	shrincs/stateful signature over key_version 0x01
+new-vectors.json	146	FAIL	Invalid SHRINCS signature	FAIL	Invalid SHRINCS signature	yes	FAIL	Invalid SHRINCS signature	yes	shrincs/stateful signature over key_version 0x02
+new-vectors.json	147	FAIL	Invalid SHRINCS signature	FAIL	Invalid SHRINCS signature	yes	FAIL	Invalid SHRINCS signature	yes	shrincs/stateful signature over key_version 0x04
+new-vectors.json	148	FAIL	Invalid SHRINCS signature	FAIL	Invalid SHRINCS signature	yes	FAIL	Invalid SHRINCS signature	yes	shrincs/stateful signature with context bitcoin/tapscripT
+new-vectors.json	149	FAIL	Invalid SHRINCS signature	FAIL	Invalid SHRINCS signature	yes	FAIL	Invalid SHRINCS signature	yes	shrincs/stateful signature with the context of 16 bytes bitcoin/tapscrip
+new-vectors.json	150	FAIL	Invalid SHRINCS signature	FAIL	Invalid SHRINCS signature	yes	FAIL	Invalid SHRINCS signature	yes	shrincs/stateful signature over leaf version 0xc0 in the tapleaf hash
+new-vectors.json	151	OK	No error	OK	No error	yes	OK	No error	yes	shrincs/47-byte key (a SHRINCS key without its last byte): unknown type, a SHRINCS signature passes
+new-vectors.json	152	OK	No error	OK	No error	yes	OK	No error	yes	shrincs/47-byte key: unknown type, a 1-byte signature passes
+new-vectors.json	153	FAIL	Invalid SHRINCS signature	FAIL	Invalid SHRINCS signature	yes	FAIL	Invalid SHRINCS signature	yes	shrincs/48 zero bytes as key, well-formed stateful signature by another key
+new-vectors.json	154	FAIL	Too much signature validation relative to witness weight	FAIL	Invalid SHRINCS signature size	error differs	FAIL	Too much signature validation relative to witness weight	yes	shrincs/48-byte key that is a secp256k1 key followed by 16 zero bytes, BIP340 signature: charged 250 with a budget of 201
+new-vectors.json	155	FAIL	Invalid SHRINCS signature size	FAIL	Invalid SHRINCS signature size	yes	FAIL	Invalid SHRINCS signature size	yes	shrincs/48-byte key that is a secp256k1 key followed by 16 zero bytes, BIP340 signature, budget of 250
+new-vectors.json	156	OK	No error	OK	No error	yes	OK	No error	yes	shrincs/stateful signature, hash type 0x01, two inputs and outputs, input 1
+new-vectors.json	157	OK	No error	OK	No error	yes	OK	No error	yes	shrincs/stateful signature, hash type 0x03, two inputs and outputs, input 1
+new-vectors.json	158	FAIL	Invalid SHRINCS signature hash type	FAIL	Invalid SHRINCS signature hash type	yes	FAIL	Invalid SHRINCS signature hash type	yes	shrincs/stateful signature over the message that hash type 0x04 would give
+new-vectors.json	159	FAIL	Invalid SHRINCS signature hash type	FAIL	Invalid SHRINCS signature hash type	yes	FAIL	Invalid SHRINCS signature hash type	yes	shrincs/stateful signature over the message that hash type 0x41 would give
+new-vectors.json	160	FAIL	Invalid SHRINCS signature hash type	FAIL	Invalid SHRINCS signature hash type	yes	FAIL	Invalid SHRINCS signature hash type	yes	shrincs/stateful signature over the message that hash type 0x7f would give
+new-vectors.json	161	FAIL	Invalid SHRINCS signature hash type	FAIL	Invalid SHRINCS signature hash type	yes	FAIL	Invalid SHRINCS signature hash type	yes	shrincs/stateful signature over the message that hash type 0x80 would give
+new-vectors.json	162	FAIL	Invalid SHRINCS signature hash type	FAIL	Invalid SHRINCS signature hash type	yes	FAIL	Invalid SHRINCS signature hash type	yes	shrincs/stateful signature over the message that hash type 0x84 would give
+new-vectors.json	163	FAIL	Invalid SHRINCS signature hash type	FAIL	Invalid SHRINCS signature hash type	yes	FAIL	Invalid SHRINCS signature hash type	yes	shrincs/stateful signature over the message that hash type 0xc1 would give
+new-vectors.json	164	FAIL	Invalid SHRINCS signature hash type	FAIL	Invalid SHRINCS signature hash type	yes	FAIL	Invalid SHRINCS signature hash type	yes	shrincs/stateful signature over the message that hash type 0xff would give
+new-vectors.json	165	FAIL	Invalid SHRINCS signature hash type	FAIL	Invalid SHRINCS signature hash type	yes	FAIL	Invalid SHRINCS signature hash type	yes	shrincs/stateful signature over the message that hash type 0x04 would give, without sha_outputs
+new-vectors.json	166	FAIL	Invalid SHRINCS signature hash type	FAIL	Invalid SHRINCS signature hash type	yes	FAIL	Invalid SHRINCS signature hash type	yes	shrincs/stateful signature over the message that hash type 0x80 would give, without sha_outputs
+new-vectors.json	167	FAIL	Invalid SHRINCS signature hash type	FAIL	Invalid SHRINCS signature hash type	yes	FAIL	Invalid SHRINCS signature hash type	yes	shrincs/stateful signature over the message that hash type 0x84 would give, without sha_outputs
+new-vectors.json	168	FAIL	Invalid SHRINCS signature hash type	FAIL	Invalid SHRINCS signature hash type	yes	FAIL	Invalid SHRINCS signature hash type	yes	shrincs/SIGHASH_SINGLE without an output at its index, signed with 32 zero bytes in its place
+new-vectors.json	169	FAIL	Invalid SHRINCS signature	FAIL	Invalid SHRINCS signature	yes	FAIL	Invalid SHRINCS signature	yes	shrincs/S + 1 bytes, hash type 0x01, signed for SIGHASH_DEFAULT
+new-vectors.json	170	FAIL	Invalid SHRINCS signature	FAIL	Invalid SHRINCS signature	yes	FAIL	Invalid SHRINCS signature	yes	shrincs/signature for input 0 used for input 1
+new-vectors.json	171	OK	No error	OK	No error	yes	OK	No error	yes	shrincs/with an annex, signed over it
+new-vectors.json	172	FAIL	Invalid SHRINCS signature	FAIL	Invalid SHRINCS signature	yes	FAIL	Invalid SHRINCS signature	yes	shrincs/with an annex, signed as if none
+new-vectors.json	173	FAIL	Invalid SHRINCS signature	FAIL	Invalid SHRINCS signature	yes	FAIL	Invalid SHRINCS signature	yes	shrincs/signed over an annex the witness does not carry
+new-vectors.json	174	FAIL	Invalid SHRINCS signature	FAIL	Invalid SHRINCS signature	yes	FAIL	Invalid SHRINCS signature	yes	shrincs/with an annex, signed with spend_type 3 but without sha_annex
+new-vectors.json	175	FAIL	Invalid SHRINCS signature	FAIL	Invalid SHRINCS signature	yes	FAIL	Invalid SHRINCS signature	yes	shrincs/well-formed stateful signature for another message, OP_CHECKSIG, OP_NOT
+new-vectors.json	176	FAIL	Invalid SHRINCS signature	FAIL	Invalid SHRINCS signature	yes	FAIL	Invalid SHRINCS signature	yes	shrincs/well-formed stateless signature for another message, OP_CHECKSIG, OP_NOT
+new-vectors.json	177	FAIL	Invalid SHRINCS signature	FAIL	Invalid SHRINCS signature	yes	FAIL	Invalid SHRINCS signature	yes	shrincs/well-formed stateful signature for another message, OP_CHECKSIGADD, OP_NOT
+new-vectors.json	178	FAIL	Invalid SHRINCS signature	FAIL	Invalid SHRINCS signature	yes	FAIL	Invalid SHRINCS signature	yes	shrincs/well-formed stateless signature for another message, OP_CHECKSIGADD, OP_NOT
+new-vectors.json	179	OK	No error	OK	No error	yes	OK	No error	yes	p521/valid signature, public key parity bit 0, R parity bit 0
+new-vectors.json	180	OK	No error	OK	No error	yes	OK	No error	yes	p521/valid signature, public key parity bit 0, R parity bit 1
+new-vectors.json	181	OK	No error	OK	No error	yes	OK	No error	yes	p521/valid signature, public key parity bit 1, R parity bit 0
+new-vectors.json	182	OK	No error	OK	No error	yes	OK	No error	yes	p521/valid signature, public key parity bit 1, R parity bit 1
+new-vectors.json	183	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/public key with reserved bit 1 set, signature valid for the key without it, challenge over the key as given
+new-vectors.json	184	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/public key with reserved bit 2 set, signature valid for the key without it, challenge over the key as given
+new-vectors.json	185	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/public key with reserved bit 3 set, signature valid for the key without it, challenge over the key as given
+new-vectors.json	186	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/public key with reserved bit 4 set, signature valid for the key without it, challenge over the key as given
+new-vectors.json	187	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/public key with reserved bit 5 set, signature valid for the key without it, challenge over the key as given
+new-vectors.json	188	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/public key with reserved bit 6 set, signature valid for the key without it, challenge over the key as given
+new-vectors.json	189	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/R with reserved bit 1 set, challenge over R as given
+new-vectors.json	190	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/R with reserved bit 2 set, challenge over R as given
+new-vectors.json	191	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/R with reserved bit 3 set, challenge over R as given
+new-vectors.json	192	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/R with reserved bit 4 set, challenge over R as given
+new-vectors.json	193	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/R with reserved bit 5 set, challenge over R as given
+new-vectors.json	194	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/R with reserved bit 6 set, challenge over R as given
+new-vectors.json	195	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/R with reserved bit 1 set after signing
+new-vectors.json	196	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/R with reserved bit 2 set after signing
+new-vectors.json	197	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/R with reserved bit 3 set after signing
+new-vectors.json	198	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/R with reserved bit 4 set after signing
+new-vectors.json	199	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/R with reserved bit 5 set after signing
+new-vectors.json	200	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/R with reserved bit 6 set after signing
+new-vectors.json	201	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/s + 2^521
+new-vectors.json	202	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/s + 2^522
+new-vectors.json	203	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/s + 2^523
+new-vectors.json	204	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/s + 2^524
+new-vectors.json	205	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/s + 2^525
+new-vectors.json	206	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/s + 2^526
+new-vectors.json	207	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/s + 2^527
+new-vectors.json	208	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/s + n
+new-vectors.json	209	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/s replaced by n
+new-vectors.json	210	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/s replaced by 0
+new-vectors.json	211	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/s replaced by n - s
+new-vectors.json	212	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/R with x = p, parity bit 0
+new-vectors.json	213	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/R with x = p, parity bit 1
+new-vectors.json	214	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/R with its parity bit flipped
+new-vectors.json	215	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/R replaced by 66 zero bytes (x = 0, a curve point)
+new-vectors.json	216	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/public key of 66 zero bytes (x = 0, a curve point), signature by another key
+new-vectors.json	217	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/public key 0x80 then 65 zero bytes, signature by another key
+new-vectors.json	218	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/public key 0x02 then 65 zero bytes (reserved bit 1 alone)
+new-vectors.json	219	OK	No error	OK	No error	yes	OK	No error	yes	p521/65-byte key (a P-521 key without its first byte): unknown type, any signature passes
+new-vectors.json	220	OK	No error	OK	No error	yes	OK	No error	yes	p521/65-byte key (a P-521 key without its last byte): unknown type, an invalid 132-byte signature passes
+new-vectors.json	221	OK	No error	OK	No error	yes	OK	No error	yes	p521/64-byte key: unknown type, any signature passes
+new-vectors.json	222	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/signature over key_version 0x02
+new-vectors.json	223	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/signature over key_version 0x03
+new-vectors.json	224	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/signature over leaf version 0xc0 in the tapleaf hash
+new-vectors.json	225	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/signature over leaf version 0xc3 in the tapleaf hash, P2MR
+new-vectors.json	226	FAIL	Invalid P-521 signature hash type	FAIL	Invalid P-521 signature hash type	yes	FAIL	Invalid P-521 signature hash type	yes	p521/signature over the message that hash type 0x41 would give
+new-vectors.json	227	FAIL	Invalid P-521 signature hash type	FAIL	Invalid P-521 signature hash type	yes	FAIL	Invalid P-521 signature hash type	yes	p521/signature over the message that hash type 0x7f would give
+new-vectors.json	228	FAIL	Invalid P-521 signature hash type	FAIL	Invalid P-521 signature hash type	yes	FAIL	Invalid P-521 signature hash type	yes	p521/signature over the message that hash type 0x84 would give
+new-vectors.json	229	FAIL	Invalid P-521 signature hash type	FAIL	Invalid P-521 signature hash type	yes	FAIL	Invalid P-521 signature hash type	yes	p521/signature over the message that hash type 0xc1 would give
+new-vectors.json	230	FAIL	Invalid P-521 signature hash type	FAIL	Invalid P-521 signature hash type	yes	FAIL	Invalid P-521 signature hash type	yes	p521/signature over the message that hash type 0x04 would give, without sha_outputs
+new-vectors.json	231	FAIL	Invalid P-521 signature hash type	FAIL	Invalid P-521 signature hash type	yes	FAIL	Invalid P-521 signature hash type	yes	p521/signature over the message that hash type 0x80 would give, without sha_outputs
+new-vectors.json	232	FAIL	Invalid P-521 signature hash type	FAIL	Invalid P-521 signature hash type	yes	FAIL	Invalid P-521 signature hash type	yes	p521/signature over the message that hash type 0x84 would give, without sha_outputs
+new-vectors.json	233	FAIL	Invalid P-521 signature hash type	FAIL	Invalid P-521 signature hash type	yes	FAIL	Invalid P-521 signature hash type	yes	p521/SIGHASH_SINGLE without an output at its index, signed with 32 zero bytes in its place
+new-vectors.json	234	FAIL	Invalid P-521 signature size	FAIL	Invalid P-521 signature size	yes	FAIL	Invalid P-521 signature size	yes	p521/134 bytes: valid signature for hash type 0x01 followed by 01 01
+new-vectors.json	235	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/133 bytes, hash type 0x01, signed for SIGHASH_DEFAULT
+new-vectors.json	236	OK	No error	OK	No error	yes	OK	No error	yes	p521/hash type 0x83, two inputs and outputs, input 1
+new-vectors.json	237	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/signature for input 0 used for input 1
+new-vectors.json	238	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/signature by another P-521 key
+new-vectors.json	239	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	p521/OP_CHECKSIGADD, invalid 132-byte signature, OP_NOT
+new-vectors.json	240	OK	No error	OK	No error	yes	OK	No error	yes	secp256k1/p2tr: 32-byte key in leaf version 0xc2, hash type 0x00
+new-vectors.json	241	OK	No error	OK	No error	yes	OK	No error	yes	secp256k1/p2tr: 32-byte key in leaf version 0xc2, hash type 0x01
+new-vectors.json	242	OK	No error	OK	No error	yes	OK	No error	yes	secp256k1/p2tr: 32-byte key in leaf version 0xc2, hash type 0x02
+new-vectors.json	243	OK	No error	OK	No error	yes	OK	No error	yes	secp256k1/p2tr: 32-byte key in leaf version 0xc2, hash type 0x03
+new-vectors.json	244	OK	No error	OK	No error	yes	OK	No error	yes	secp256k1/p2tr: 32-byte key in leaf version 0xc2, hash type 0x81
+new-vectors.json	245	OK	No error	OK	No error	yes	OK	No error	yes	secp256k1/p2tr: 32-byte key in leaf version 0xc2, hash type 0x82
+new-vectors.json	246	OK	No error	OK	No error	yes	OK	No error	yes	secp256k1/p2tr: 32-byte key in leaf version 0xc2, hash type 0x83
+new-vectors.json	247	OK	No error	OK	No error	yes	OK	No error	yes	secp256k1/p2mr: 32-byte key in leaf version 0xc2, hash type 0x00
+new-vectors.json	248	OK	No error	OK	No error	yes	OK	No error	yes	secp256k1/p2mr: 32-byte key in leaf version 0xc2, hash type 0x01
+new-vectors.json	249	OK	No error	OK	No error	yes	OK	No error	yes	secp256k1/p2mr: 32-byte key in leaf version 0xc2, hash type 0x02
+new-vectors.json	250	OK	No error	OK	No error	yes	OK	No error	yes	secp256k1/p2mr: 32-byte key in leaf version 0xc2, hash type 0x03
+new-vectors.json	251	OK	No error	OK	No error	yes	OK	No error	yes	secp256k1/p2mr: 32-byte key in leaf version 0xc2, hash type 0x81
+new-vectors.json	252	OK	No error	OK	No error	yes	OK	No error	yes	secp256k1/p2mr: 32-byte key in leaf version 0xc2, hash type 0x82
+new-vectors.json	253	OK	No error	OK	No error	yes	OK	No error	yes	secp256k1/p2mr: 32-byte key in leaf version 0xc2, hash type 0x83
+new-vectors.json	254	FAIL	Invalid Schnorr signature	FAIL	Invalid Schnorr signature	yes	FAIL	Invalid Schnorr signature	yes	secp256k1/signature over key_version 0x03
+new-vectors.json	255	FAIL	Invalid Schnorr signature	FAIL	Invalid Schnorr signature	yes	FAIL	Invalid Schnorr signature	yes	secp256k1/signature over key_version 0x04
+new-vectors.json	256	FAIL	Invalid Schnorr signature	FAIL	Invalid Schnorr signature	yes	FAIL	Invalid Schnorr signature	yes	secp256k1/signature over leaf version 0xc0 in the tapleaf hash
+new-vectors.json	257	FAIL	Invalid Schnorr signature hash type	FAIL	Invalid Schnorr signature hash type	yes	FAIL	Invalid Schnorr signature hash type	yes	secp256k1/65 bytes, explicit hash type 0x00
+new-vectors.json	258	FAIL	Invalid Schnorr signature size	FAIL	Invalid Schnorr signature size	yes	FAIL	Invalid Schnorr signature size	yes	secp256k1/66 bytes: valid signature for hash type 0x01 followed by 01 01
+new-vectors.json	259	FAIL	Invalid Schnorr signature size	FAIL	Invalid Schnorr signature size	yes	FAIL	Invalid Schnorr signature size	yes	secp256k1/63 bytes
+new-vectors.json	260	FAIL	Invalid Schnorr signature hash type	FAIL	Invalid Schnorr signature hash type	yes	FAIL	Invalid Schnorr signature hash type	yes	secp256k1/signature over the message that hash type 0x04 would give
+new-vectors.json	261	FAIL	Invalid Schnorr signature hash type	FAIL	Invalid Schnorr signature hash type	yes	FAIL	Invalid Schnorr signature hash type	yes	secp256k1/signature over the message that hash type 0x04 would give, without sha_outputs
+new-vectors.json	262	FAIL	Invalid Schnorr signature hash type	FAIL	Invalid Schnorr signature hash type	yes	FAIL	Invalid Schnorr signature hash type	yes	secp256k1/signature over the message that hash type 0x80 would give
+new-vectors.json	263	FAIL	Invalid Schnorr signature hash type	FAIL	Invalid Schnorr signature hash type	yes	FAIL	Invalid Schnorr signature hash type	yes	secp256k1/signature over the message that hash type 0x80 would give, without sha_outputs
+new-vectors.json	264	FAIL	Invalid Schnorr signature hash type	FAIL	Invalid Schnorr signature hash type	yes	FAIL	Invalid Schnorr signature hash type	yes	secp256k1/signature over the message that hash type 0x84 would give
+new-vectors.json	265	FAIL	Invalid Schnorr signature hash type	FAIL	Invalid Schnorr signature hash type	yes	FAIL	Invalid Schnorr signature hash type	yes	secp256k1/signature over the message that hash type 0x84 would give, without sha_outputs
+new-vectors.json	266	FAIL	Invalid Schnorr signature	FAIL	Invalid Schnorr signature	yes	FAIL	Invalid Schnorr signature	yes	secp256k1/invalid 64-byte signature, OP_CHECKSIG, OP_NOT
+new-vectors.json	267	FAIL	Invalid Schnorr signature	FAIL	Invalid Schnorr signature	yes	FAIL	Invalid Schnorr signature	yes	secp256k1/invalid 64-byte signature, OP_CHECKSIGADD, OP_NOT
+new-vectors.json	268	FAIL	Invalid Schnorr signature	FAIL	Invalid Schnorr signature	yes	FAIL	Invalid Schnorr signature	yes	secp256k1/32-byte key that is not an x coordinate, 64-byte signature
+new-vectors.json	269	OK	No error	OK	No error	yes	OK	No error	yes	secp256k1/with an annex, signed over it
+new-vectors.json	270	FAIL	Invalid Schnorr signature	FAIL	Invalid Schnorr signature	yes	FAIL	Invalid Schnorr signature	yes	secp256k1/with an annex, signed as if none
+new-vectors.json	271	FAIL	Invalid Schnorr signature	FAIL	Invalid Schnorr signature	yes	FAIL	Invalid Schnorr signature	yes	secp256k1/P2TR key path spend, invalid signature
+new-vectors.json	272	OK	No error	OK	No error	yes	OK	No error	yes	secp256k1/P2TR key path spend of an output with a 0xc2 leaf
+new-vectors.json	273	OK	No error	OK	No error	yes	OK	No error	yes	secp256k1/P2TR key path spend, signature starting with 0x50: a single element is not an annex
+new-vectors.json	274	OK	No error	OK	No error	yes	OK	No error	yes	secp256k1/P2TR key path spend with an annex, hash type 0x83
+new-vectors.json	275	FAIL	Invalid Schnorr signature size	FAIL	Invalid Schnorr signature size	yes	FAIL	Invalid Schnorr signature size	yes	secp256k1/P2TR key path spend with a P-521 signature by the leaf's key
+new-vectors.json	276	OK	No error	OK	No error	yes	OK	No error	yes	secp256k1/P2TR key path spend, TAPSCRIPT_C2 and P2MR not active
+new-vectors.json	277	FAIL	Invalid Schnorr signature	FAIL	Invalid Schnorr signature	yes	FAIL	Invalid Schnorr signature	yes	secp256k1/P2MR: signature made for the same leaf in a P2TR output
+new-vectors.json	278	FAIL	Invalid Schnorr signature	FAIL	Invalid Schnorr signature	yes	FAIL	Invalid Schnorr signature	yes	secp256k1/P2MR: signature with hash type 0x81 made for the same leaf in a P2TR output
+new-vectors.json	279	FAIL	Empty public key in tapscript	FAIL	Empty public key in tapscript	yes	FAIL	Empty public key in tapscript	yes	keys/p2tr: empty key, empty signature, OP_CHECKSIG, OP_NOT
+new-vectors.json	280	FAIL	Empty public key in tapscript	FAIL	Empty public key in tapscript	yes	FAIL	Empty public key in tapscript	yes	keys/p2tr: empty key, 1-byte signature, OP_CHECKSIG, OP_NOT
+new-vectors.json	281	FAIL	Empty public key in tapscript	FAIL	Empty public key in tapscript	yes	FAIL	Empty public key in tapscript	yes	keys/p2mr: empty key, empty signature, OP_CHECKSIG, OP_NOT
+new-vectors.json	282	FAIL	Empty public key in tapscript	FAIL	Empty public key in tapscript	yes	FAIL	Empty public key in tapscript	yes	keys/p2mr: empty key, 1-byte signature, OP_CHECKSIG, OP_NOT
+new-vectors.json	283	FAIL	Empty public key in tapscript	FAIL	Empty public key in tapscript	yes	FAIL	Empty public key in tapscript	yes	keys/p2tr: empty key, empty signature, OP_CHECKSIGVERIFY
+new-vectors.json	284	FAIL	Empty public key in tapscript	FAIL	Empty public key in tapscript	yes	FAIL	Empty public key in tapscript	yes	keys/p2tr: empty key, 1-byte signature, OP_CHECKSIGVERIFY
+new-vectors.json	285	FAIL	Empty public key in tapscript	FAIL	Empty public key in tapscript	yes	FAIL	Empty public key in tapscript	yes	keys/p2mr: empty key, empty signature, OP_CHECKSIGVERIFY
+new-vectors.json	286	FAIL	Empty public key in tapscript	FAIL	Empty public key in tapscript	yes	FAIL	Empty public key in tapscript	yes	keys/p2mr: empty key, 1-byte signature, OP_CHECKSIGVERIFY
+new-vectors.json	287	FAIL	Empty public key in tapscript	FAIL	Empty public key in tapscript	yes	FAIL	Empty public key in tapscript	yes	keys/p2tr: empty key, empty signature, OP_CHECKSIGADD, OP_NOT
+new-vectors.json	288	FAIL	Empty public key in tapscript	FAIL	Empty public key in tapscript	yes	FAIL	Empty public key in tapscript	yes	keys/p2tr: empty key, 1-byte signature, OP_CHECKSIGADD, OP_NOT
+new-vectors.json	289	FAIL	Empty public key in tapscript	FAIL	Empty public key in tapscript	yes	FAIL	Empty public key in tapscript	yes	keys/p2mr: empty key, empty signature, OP_CHECKSIGADD, OP_NOT
+new-vectors.json	290	FAIL	Empty public key in tapscript	FAIL	Empty public key in tapscript	yes	FAIL	Empty public key in tapscript	yes	keys/p2mr: empty key, 1-byte signature, OP_CHECKSIGADD, OP_NOT
+new-vectors.json	291	OK	No error	OK	No error	yes	OK	No error	yes	keys/empty key in an unexecuted branch
+new-vectors.json	292	OK	No error	OK	No error	yes	OK	No error	yes	keys/1-byte key: unknown type, 1-byte signature passes
+new-vectors.json	293	OK	No error	OK	No error	yes	OK	No error	yes	keys/2-byte key: unknown type, 1-byte signature passes
+new-vectors.json	294	OK	No error	OK	No error	yes	OK	No error	yes	keys/31-byte key: unknown type, 1-byte signature passes
+new-vectors.json	295	OK	No error	OK	No error	yes	OK	No error	yes	keys/33-byte key: unknown type, 1-byte signature passes
+new-vectors.json	296	OK	No error	OK	No error	yes	OK	No error	yes	keys/34-byte key: unknown type, 1-byte signature passes
+new-vectors.json	297	OK	No error	OK	No error	yes	OK	No error	yes	keys/49-byte key: unknown type, 1-byte signature passes
+new-vectors.json	298	OK	No error	OK	No error	yes	OK	No error	yes	keys/50-byte key: unknown type, 1-byte signature passes
+new-vectors.json	299	OK	No error	OK	No error	yes	OK	No error	yes	keys/68-byte key: unknown type, 1-byte signature passes
+new-vectors.json	300	OK	No error	OK	No error	yes	OK	No error	yes	keys/132-byte key: unknown type, 1-byte signature passes
+new-vectors.json	301	OK	No error	OK	No error	yes	OK	No error	yes	keys/520-byte key: unknown type, 1-byte signature passes
+new-vectors.json	302	OK	No error	OK	No error	yes	OK	No error	yes	keys/521-byte key: unknown type, 1-byte signature passes
+new-vectors.json	303	OK	No error	OK	No error	yes	OK	No error	yes	keys/5999-byte key: unknown type, 1-byte signature passes
+new-vectors.json	304	OK	No error	OK	No error	yes	OK	No error	yes	keys/6000-byte key: unknown type, 1-byte signature passes
+new-vectors.json	305	OK	No error	OK	No error	yes	OK	No error	yes	keys/6000-byte key and 6000-byte signature: unknown type, passes
+new-vectors.json	306	OK	No error	OK	No error	yes	OK	No error	yes	keys/P2MR: 6000-byte key and 6000-byte signature: unknown type, passes
+new-vectors.json	307	FAIL	Script evaluated without error but finished with a false/empty top stack element	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	keys/33-byte key, empty signature, OP_CHECKSIG: false
+new-vectors.json	308	FAIL	Script failed an OP_CHECKSIGVERIFY operation	FAIL	Script failed an OP_CHECKSIGVERIFY operation	yes	FAIL	Script failed an OP_CHECKSIGVERIFY operation	yes	keys/33-byte key, empty signature, OP_CHECKSIGVERIFY
+new-vectors.json	309	OK	No error	OK	No error	yes	OK	No error	yes	keys/33-byte key, 1-byte signature, OP_CHECKSIGVERIFY
+new-vectors.json	310	OK	No error	OK	No error	yes	OK	No error	yes	keys/33-byte key, OP_CHECKSIGADD with 1-byte signature: adds 1
+new-vectors.json	311	OK	No error	OK	No error	yes	OK	No error	yes	keys/33-byte key, OP_CHECKSIGADD with empty signature: adds 0
+new-vectors.json	312	OK	No error	OK	No error	yes	OK	No error	yes	keys/secp256k1 key, empty signature, OP_CHECKSIG, OP_NOT
+new-vectors.json	313	FAIL	Script failed an OP_CHECKSIGVERIFY operation	FAIL	Script failed an OP_CHECKSIGVERIFY operation	yes	FAIL	Script failed an OP_CHECKSIGVERIFY operation	yes	keys/secp256k1 key, empty signature, OP_CHECKSIGVERIFY
+new-vectors.json	314	OK	No error	OK	No error	yes	OK	No error	yes	keys/secp256k1 key, empty signature, OP_CHECKSIGADD leaves n
+new-vectors.json	315	OK	No error	OK	No error	yes	OK	No error	yes	keys/SHRINCS key, empty signature, OP_CHECKSIG, OP_NOT
+new-vectors.json	316	FAIL	Script failed an OP_CHECKSIGVERIFY operation	FAIL	Script failed an OP_CHECKSIGVERIFY operation	yes	FAIL	Script failed an OP_CHECKSIGVERIFY operation	yes	keys/SHRINCS key, empty signature, OP_CHECKSIGVERIFY
+new-vectors.json	317	OK	No error	OK	No error	yes	OK	No error	yes	keys/SHRINCS key, empty signature, OP_CHECKSIGADD leaves n
+new-vectors.json	318	OK	No error	OK	No error	yes	OK	No error	yes	keys/P-521 key, empty signature, OP_CHECKSIG, OP_NOT
+new-vectors.json	319	FAIL	Script failed an OP_CHECKSIGVERIFY operation	FAIL	Script failed an OP_CHECKSIGVERIFY operation	yes	FAIL	Script failed an OP_CHECKSIGVERIFY operation	yes	keys/P-521 key, empty signature, OP_CHECKSIGVERIFY
+new-vectors.json	320	OK	No error	OK	No error	yes	OK	No error	yes	keys/P-521 key, empty signature, OP_CHECKSIGADD leaves n
+new-vectors.json	321	FAIL	Operation not valid with the current stack size	FAIL	Operation not valid with the current stack size	yes	FAIL	Operation not valid with the current stack size	yes	keys/OP_CHECKSIG with only the key on the stack, OP_NOT
+new-vectors.json	322	FAIL	Operation not valid with the current stack size	FAIL	Operation not valid with the current stack size	yes	FAIL	Operation not valid with the current stack size	yes	keys/OP_CHECKSIGADD with only n and the key on the stack, OP_NOT
+new-vectors.json	323	FAIL	Operation not valid with the current stack size	FAIL	Operation not valid with the current stack size	yes	FAIL	Operation not valid with the current stack size	yes	keys/OP_CHECKSIGVERIFY with only the key on the stack
+new-vectors.json	324	OK	No error	OK	No error	yes	OK	No error	yes	checksigadd/p2tr: 3-of-3 of secp256k1, P-521 and SHRINCS keys (stateful)
+new-vectors.json	325	OK	No error	OK	No error	yes	OK	No error	yes	checksigadd/p2mr: 3-of-3 of secp256k1, P-521 and SHRINCS keys (stateful)
+new-vectors.json	326	OK	No error	OK	No error	yes	OK	No error	yes	checksigadd/3-of-3 of secp256k1, P-521 and SHRINCS keys (stateless)
+new-vectors.json	327	FAIL	Invalid P-521 signature size	FAIL	Invalid P-521 signature size	yes	FAIL	Invalid P-521 signature size	yes	checksigadd/3-of-3: the P-521 and SHRINCS signatures swapped
+new-vectors.json	328	FAIL	Invalid Schnorr signature size	FAIL	Invalid Schnorr signature size	yes	FAIL	Invalid Schnorr signature size	yes	checksigadd/3-of-3: the secp256k1 signature where the P-521 one belongs and the reverse
+new-vectors.json	329	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	checksigadd/3-of-3: valid secp256k1 and SHRINCS signatures, invalid non-empty P-521 signature
+new-vectors.json	330	FAIL	Script evaluated without error but finished with a false/empty top stack element	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	FAIL	Script evaluated without error but finished with a false/empty top stack element	yes	checksigadd/3-of-3: empty signatures: count 0
+new-vectors.json	331	OK	No error	OK	No error	yes	OK	No error	yes	checksigadd/four key types, all satisfied: 4
+new-vectors.json	332	OK	No error	OK	No error	yes	OK	No error	yes	checksigadd/four key types, only the unknown key satisfied: 1
+new-vectors.json	333	OK	No error	OK	No error	yes	OK	No error	yes	checksigadd/four key types, only the SHRINCS key satisfied: 1
+new-vectors.json	334	OK	No error	OK	No error	yes	OK	No error	yes	checksigadd/n = 2^31 - 1, satisfied: pushes the 5-byte number 2^31
+new-vectors.json	335	OK	No error	OK	No error	yes	OK	No error	yes	checksigadd/n = -1, satisfied: pushes 0 (the empty vector)
+new-vectors.json	336	OK	No error	OK	No error	yes	OK	No error	yes	checksigadd/n = -(2^31 - 1), unsatisfied: pushes n unchanged
+new-vectors.json	337	OK	No error	OK	No error	yes	OK	No error	yes	checksigadd/n = 01 00 (non-minimal 1), satisfied: pushes 2 minimally
+new-vectors.json	338	OK	No error	OK	No error	yes	OK	No error	yes	checksigadd/n = 00 (non-minimal 0), unsatisfied: pushes 0 minimally
+new-vectors.json	339	OK	No error	OK	No error	yes	OK	No error	yes	checksigadd/n = 80 (negative zero), satisfied: pushes 1
+new-vectors.json	340	FAIL	Script number overflowed or is non-minimally encoded	FAIL	Script number overflowed or is non-minimally encoded	yes	FAIL	Script number overflowed or is non-minimally encoded	yes	checksigadd/5-byte n with a valid signature
+new-vectors.json	341	FAIL	Script number overflowed or is non-minimally encoded	FAIL	Script number overflowed or is non-minimally encoded	yes	FAIL	Script number overflowed or is non-minimally encoded	yes	checksigadd/5-byte n with an empty signature
+new-vectors.json	342	FAIL	Script number overflowed or is non-minimally encoded	FAIL	Script number overflowed or is non-minimally encoded	yes	FAIL	Script number overflowed or is non-minimally encoded	yes	checksigadd/5-byte n with an invalid signature: fails on the number, before the check
+new-vectors.json	343	FAIL	Script number overflowed or is non-minimally encoded	FAIL	Script number overflowed or is non-minimally encoded	yes	FAIL	Script number overflowed or is non-minimally encoded	yes	checksigadd/5-byte n with an empty key: fails on the number, before the check
+new-vectors.json	344	FAIL	Script number overflowed or is non-minimally encoded	FAIL	Script number overflowed or is non-minimally encoded	yes	FAIL	Script number overflowed or is non-minimally encoded	yes	checksigadd/6000-byte n with an empty signature
+new-vectors.json	345	FAIL	Script number overflowed or is non-minimally encoded	FAIL	Script number overflowed or is non-minimally encoded	yes	FAIL	Script number overflowed or is non-minimally encoded	yes	checksigadd/operands in the order n sig pk
+new-vectors.json	346	OK	No error	OK	No error	yes	OK	No error	yes	checksigadd/operands sig n pk with sig and n of one byte each: the lower one is the signature
+new-vectors.json	347	OK	No error	OK	No error	yes	OK	No error	yes	codesep/secp256k1: after a 600-byte push, signed with the opcode position 3
+new-vectors.json	348	FAIL	Invalid Schnorr signature	FAIL	Invalid Schnorr signature	yes	FAIL	Invalid Schnorr signature	yes	codesep/secp256k1: after a 600-byte push, signed with the byte position
+new-vectors.json	349	OK	No error	OK	No error	yes	OK	No error	yes	codesep/secp256k1: two OP_CODESEPARATOR, signed with the position of the last (2)
+new-vectors.json	350	FAIL	Invalid Schnorr signature	FAIL	Invalid Schnorr signature	yes	FAIL	Invalid Schnorr signature	yes	codesep/secp256k1: two OP_CODESEPARATOR, signed with the position of the first (0)
+new-vectors.json	351	OK	No error	OK	No error	yes	OK	No error	yes	codesep/secp256k1: OP_CODESEPARATOR in an unexecuted branch, signed with 0xffffffff
+new-vectors.json	352	FAIL	Invalid Schnorr signature	FAIL	Invalid Schnorr signature	yes	FAIL	Invalid Schnorr signature	yes	codesep/secp256k1: OP_CODESEPARATOR in an unexecuted branch, signed with its position 2
+new-vectors.json	353	OK	No error	OK	No error	yes	OK	No error	yes	codesep/P-521: after a 600-byte push, signed with the opcode position 3
+new-vectors.json	354	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	codesep/P-521: after a 600-byte push, signed with the byte position
+new-vectors.json	355	OK	No error	OK	No error	yes	OK	No error	yes	codesep/P-521: two OP_CODESEPARATOR, signed with the position of the last (2)
+new-vectors.json	356	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	codesep/P-521: two OP_CODESEPARATOR, signed with the position of the first (0)
+new-vectors.json	357	OK	No error	OK	No error	yes	OK	No error	yes	codesep/P-521: OP_CODESEPARATOR in an unexecuted branch, signed with 0xffffffff
+new-vectors.json	358	FAIL	Invalid P-521 signature	FAIL	Invalid P-521 signature	yes	FAIL	Invalid P-521 signature	yes	codesep/P-521: OP_CODESEPARATOR in an unexecuted branch, signed with its position 2
+new-vectors.json	359	OK	No error	OK	No error	yes	OK	No error	yes	codesep/SHRINCS: after a 600-byte push, signed with the opcode position 3
+new-vectors.json	360	FAIL	Invalid SHRINCS signature	FAIL	Invalid SHRINCS signature	yes	FAIL	Invalid SHRINCS signature	yes	codesep/SHRINCS: after a 600-byte push, signed with the byte position
+new-vectors.json	361	OK	No error	OK	No error	yes	OK	No error	yes	codesep/SHRINCS: two OP_CODESEPARATOR, signed with the position of the last (2)
+new-vectors.json	362	FAIL	Invalid SHRINCS signature	FAIL	Invalid SHRINCS signature	yes	FAIL	Invalid SHRINCS signature	yes	codesep/SHRINCS: two OP_CODESEPARATOR, signed with the position of the first (0)
+new-vectors.json	363	OK	No error	OK	No error	yes	OK	No error	yes	codesep/SHRINCS: OP_CODESEPARATOR in an unexecuted branch, signed with 0xffffffff
+new-vectors.json	364	FAIL	Invalid SHRINCS signature	FAIL	Invalid SHRINCS signature	yes	FAIL	Invalid SHRINCS signature	yes	codesep/SHRINCS: OP_CODESEPARATOR in an unexecuted branch, signed with its position 2
+new-vectors.json	365	OK	No error	OK	No error	yes	OK	No error	yes	codesep/P-521: OP_CODESEPARATOR in an executed branch, signed with its position 2
+new-vectors.json	366	OK	No error	OK	No error	yes	OK	No error	yes	codesep/SHRINCS: OP_CODESEPARATOR after the check, signed with 0xffffffff
+new-vectors.json	367	FAIL	Invalid SHRINCS signature	FAIL	Invalid SHRINCS signature	yes	FAIL	Invalid SHRINCS signature	yes	codesep/SHRINCS: OP_CODESEPARATOR after the check, signed with its position 2
+new-vectors.json	368	OK	No error	OK	No error	yes	OK	No error	yes	codesep/three key types around two OP_CODESEPARATOR: positions 0xffffffff, 2 and 5
+new-vectors.json	369	FAIL	Invalid SHRINCS signature	FAIL	Invalid SHRINCS signature	yes	FAIL	Invalid SHRINCS signature	yes	codesep/three key types around two OP_CODESEPARATOR: the SHRINCS signature with position 2
+new-vectors.json	370	OK	No error	OK	No error	yes	OK	No error	yes	codesep/P2MR: three key types around two OP_CODESEPARATOR: positions 0xffffffff, 2 and 5
+new-vectors.json	371	FAIL	Push value size limit exceeded	FAIL	Push value size limit exceeded	yes	FAIL	Push value size limit exceeded	yes	limits/p2tr: 6001-byte push by OP_PUSHDATA4
+new-vectors.json	372	FAIL	Push value size limit exceeded	FAIL	Push value size limit exceeded	yes	FAIL	Push value size limit exceeded	yes	limits/p2tr: 6001-byte push after OP_RETURN in an unexecuted branch
+new-vectors.json	373	OK	No error	OK	No error	yes	OK	No error	yes	limits/p2tr: script of 20001 bytes, 20000 of them OP_NOP
+new-vectors.json	374	OK	No error	OK	No error	yes	OK	No error	yes	limits/p2tr: script of 60041 bytes: 10 6000-byte pushes, each dropped
+new-vectors.json	375	OK	No error	OK	No error	yes	OK	No error	yes	limits/p2tr: annex of 7000 bytes: not an element of the initial stack
+new-vectors.json	376	OK	No error	OK	No error	yes	OK	No error	yes	limits/p2tr: annex of 7000 bytes and a 6000-byte element
+new-vectors.json	377	OK	No error	OK	No error	yes	OK	No error	yes	limits/p2tr: leaf version 0xc0: 520-byte element
+new-vectors.json	378	FAIL	Push value size limit exceeded	FAIL	Push value size limit exceeded	yes	FAIL	Push value size limit exceeded	yes	limits/p2tr: leaf version 0xc0: 521-byte element
+new-vectors.json	379	FAIL	Push value size limit exceeded	FAIL	Push value size limit exceeded	yes	FAIL	Push value size limit exceeded	yes	limits/p2tr: leaf version 0xc0: 521-byte push
+new-vectors.json	380	OK	No error	OK	No error	yes	OK	No error	yes	limits/p2tr: leaf version 0xc0: 520-byte push
+new-vectors.json	381	OK	No error	OK	No error	yes	OK	No error	yes	limits/p2tr: leaf version 0xc0: annex of 521 bytes
+new-vectors.json	382	FAIL	Push value size limit exceeded	FAIL	Push value size limit exceeded	yes	FAIL	Push value size limit exceeded	yes	limits/p2mr: 6001-byte push by OP_PUSHDATA4
+new-vectors.json	383	FAIL	Push value size limit exceeded	FAIL	Push value size limit exceeded	yes	FAIL	Push value size limit exceeded	yes	limits/p2mr: 6001-byte push after OP_RETURN in an unexecuted branch
+new-vectors.json	384	OK	No error	OK	No error	yes	OK	No error	yes	limits/p2mr: script of 20001 bytes, 20000 of them OP_NOP
+new-vectors.json	385	OK	No error	OK	No error	yes	OK	No error	yes	limits/p2mr: script of 60041 bytes: 10 6000-byte pushes, each dropped
+new-vectors.json	386	OK	No error	OK	No error	yes	OK	No error	yes	limits/p2mr: annex of 7000 bytes: not an element of the initial stack
+new-vectors.json	387	OK	No error	OK	No error	yes	OK	No error	yes	limits/p2mr: annex of 7000 bytes and a 6000-byte element
+new-vectors.json	388	OK	No error	OK	No error	yes	OK	No error	yes	limits/p2mr: leaf version 0xc0: 520-byte element
+new-vectors.json	389	FAIL	Push value size limit exceeded	FAIL	Push value size limit exceeded	yes	FAIL	Push value size limit exceeded	yes	limits/p2mr: leaf version 0xc0: 521-byte element
+new-vectors.json	390	FAIL	Push value size limit exceeded	FAIL	Push value size limit exceeded	yes	FAIL	Push value size limit exceeded	yes	limits/p2mr: leaf version 0xc0: 521-byte push
+new-vectors.json	391	OK	No error	OK	No error	yes	OK	No error	yes	limits/p2mr: leaf version 0xc0: 520-byte push
+new-vectors.json	392	OK	No error	OK	No error	yes	OK	No error	yes	limits/p2mr: leaf version 0xc0: annex of 521 bytes
+new-vectors.json	393	FAIL	Push value size limit exceeded	FAIL	Push value size limit exceeded	yes	FAIL	Push value size limit exceeded	yes	limits/6001-byte element under 999 others
+new-vectors.json	394	FAIL	Push value size limit exceeded	FAIL	Push value size limit exceeded	yes	FAIL	Push value size limit exceeded	yes	limits/6001-byte signature for an unknown key
+new-vectors.json	395	FAIL	Push value size limit exceeded	FAIL	Push value size limit exceeded	yes	FAIL	Push value size limit exceeded	yes	limits/6001-byte key pushed for OP_CHECKSIG
+new-vectors.json	396	OK	No error	OK	No error	yes	OK	No error	yes	limits/OP_SIZE of a 6000-byte element is 6000 (70 17)
+new-vectors.json	397	FAIL	Script failed an OP_EQUALVERIFY operation	FAIL	Script failed an OP_EQUALVERIFY operation	yes	FAIL	Script failed an OP_EQUALVERIFY operation	yes	limits/OP_SIZE of a 5999-byte element is not 6000
+new-vectors.json	398	FAIL	Script number overflowed or is non-minimally encoded	FAIL	Script number overflowed or is non-minimally encoded	yes	FAIL	Script number overflowed or is non-minimally encoded	yes	limits/OP_1ADD on a 6000-byte element
+new-vectors.json	399	FAIL	Script number overflowed or is non-minimally encoded	FAIL	Script number overflowed or is non-minimally encoded	yes	FAIL	Script number overflowed or is non-minimally encoded	yes	limits/OP_1ADD on a 5-byte element
+new-vectors.json	400	FAIL	Script number overflowed or is non-minimally encoded	FAIL	Script number overflowed or is non-minimally encoded	yes	FAIL	Script number overflowed or is non-minimally encoded	yes	limits/OP_ADD with a 6000-byte second operand
+new-vectors.json	401	FAIL	Script number overflowed or is non-minimally encoded	FAIL	Script number overflowed or is non-minimally encoded	yes	FAIL	Script number overflowed or is non-minimally encoded	yes	limits/OP_NOT on 6000 zero bytes
+new-vectors.json	402	FAIL	Script number overflowed or is non-minimally encoded	FAIL	Script number overflowed or is non-minimally encoded	yes	FAIL	Script number overflowed or is non-minimally encoded	yes	limits/OP_WITHIN with a 6000-byte first operand
+new-vectors.json	403	FAIL	Script number overflowed or is non-minimally encoded	FAIL	Script number overflowed or is non-minimally encoded	yes	FAIL	Script number overflowed or is non-minimally encoded	yes	limits/OP_PICK with a 5-byte index
+new-vectors.json	404	FAIL	Script number overflowed or is non-minimally encoded	FAIL	Script number overflowed or is non-minimally encoded	yes	FAIL	Script number overflowed or is non-minimally encoded	yes	limits/OP_ROLL with a 6000-byte index
+new-vectors.json	405	FAIL	OP_IF/NOTIF argument must be minimal in tapscript	FAIL	OP_IF/NOTIF argument must be minimal in tapscript	yes	FAIL	OP_IF/NOTIF argument must be minimal in tapscript	yes	limits/OP_IF on a 6000-byte element
+new-vectors.json	406	FAIL	OP_IF/NOTIF argument must be minimal in tapscript	FAIL	OP_IF/NOTIF argument must be minimal in tapscript	yes	FAIL	OP_IF/NOTIF argument must be minimal in tapscript	yes	limits/OP_IF on 6000 zero bytes
+new-vectors.json	407	FAIL	OP_IF/NOTIF argument must be minimal in tapscript	FAIL	OP_IF/NOTIF argument must be minimal in tapscript	yes	FAIL	OP_IF/NOTIF argument must be minimal in tapscript	yes	limits/OP_NOTIF on 01 00
+new-vectors.json	408	FAIL	OP_IF/NOTIF argument must be minimal in tapscript	FAIL	OP_IF/NOTIF argument must be minimal in tapscript	yes	FAIL	OP_IF/NOTIF argument must be minimal in tapscript	yes	limits/OP_IF on 02
+new-vectors.json	409	OK	No error	OK	No error	yes	OK	No error	yes	limits/OP_IF on 01 and OP_NOTIF on the empty vector
+new-vectors.json	410	OK	No error	OK	No error	yes	OK	No error	yes	limits/OP_CHECKLOCKTIMEVERIFY with a 5-byte operand
+new-vectors.json	411	FAIL	Script number overflowed or is non-minimally encoded	FAIL	Script number overflowed or is non-minimally encoded	yes	FAIL	Script number overflowed or is non-minimally encoded	yes	limits/OP_CHECKLOCKTIMEVERIFY with a 6-byte operand
+new-vectors.json	412	FAIL	Script number overflowed or is non-minimally encoded	FAIL	Script number overflowed or is non-minimally encoded	yes	FAIL	Script number overflowed or is non-minimally encoded	yes	limits/OP_CHECKLOCKTIMEVERIFY with a 6000-byte operand
+new-vectors.json	413	OK	No error	OK	No error	yes	OK	No error	yes	limits/OP_CHECKSEQUENCEVERIFY with a 5-byte operand that sets the disable flag
+new-vectors.json	414	FAIL	Script number overflowed or is non-minimally encoded	FAIL	Script number overflowed or is non-minimally encoded	yes	FAIL	Script number overflowed or is non-minimally encoded	yes	limits/OP_CHECKSEQUENCEVERIFY with a 6-byte operand
+new-vectors.json	415	OK	No error	OK	No error	yes	OK	No error	yes	limits/6000-byte elements on the altstack and back
+new-vectors.json	416	OK	No error	OK	No error	yes	OK	No error	yes	limits/OP_SHA256 of 6000 bytes, compared
+new-vectors.json	417	OK	No error	OK	No error	yes	OK	No error	yes	limits/p2tr: 1000 initial elements
+new-vectors.json	418	FAIL	Stack size limit exceeded	FAIL	Stack size limit exceeded	yes	FAIL	Stack size limit exceeded	yes	limits/p2tr: 1001 initial elements
+new-vectors.json	419	FAIL	Stack size limit exceeded	FAIL	Stack size limit exceeded	yes	FAIL	Stack size limit exceeded	yes	limits/p2tr: 1000 initial elements, then a push that is dropped at once
+new-vectors.json	420	OK	No error	OK	No error	yes	OK	No error	yes	limits/p2tr: 999 initial elements, then a push
+new-vectors.json	421	OK	No error	OK	No error	yes	OK	No error	yes	limits/p2mr: 1000 initial elements
+new-vectors.json	422	FAIL	Stack size limit exceeded	FAIL	Stack size limit exceeded	yes	FAIL	Stack size limit exceeded	yes	limits/p2mr: 1001 initial elements
+new-vectors.json	423	FAIL	Stack size limit exceeded	FAIL	Stack size limit exceeded	yes	FAIL	Stack size limit exceeded	yes	limits/p2mr: 1000 initial elements, then a push that is dropped at once
+new-vectors.json	424	OK	No error	OK	No error	yes	OK	No error	yes	limits/p2mr: 999 initial elements, then a push
+new-vectors.json	425	OK	No error	OK	No error	yes	OK	No error	yes	limits/999 elements with one moved to the altstack, then a push: 1000 together
+new-vectors.json	426	FAIL	Stack size limit exceeded	FAIL	Stack size limit exceeded	yes	FAIL	Stack size limit exceeded	yes	limits/1000 elements with one moved to the altstack, then a push: 1001 together
+new-vectors.json	427	OK	No error	OK	No error	yes	OK	No error	yes	limits/997 elements, OP_3DUP: 1000
+new-vectors.json	428	FAIL	Stack size limit exceeded	FAIL	Stack size limit exceeded	yes	FAIL	Stack size limit exceeded	yes	limits/998 elements, OP_3DUP: 1001
+new-vectors.json	429	FAIL	Stack size limit exceeded	FAIL	Stack size limit exceeded	yes	FAIL	Stack size limit exceeded	yes	limits/1000 elements, OP_DEPTH
+new-vectors.json	430	FAIL	Stack size limit exceeded	FAIL	Stack size limit exceeded	yes	FAIL	Stack size limit exceeded	yes	limits/1000 elements, OP_IFDUP on a true element
+new-vectors.json	431	OK	No error	OK	No error	yes	OK	No error	yes	limits/1000 elements, OP_IFDUP on a false element
+new-vectors.json	432	FAIL	Stack size limit exceeded	FAIL	Stack size limit exceeded	yes	FAIL	Stack size limit exceeded	yes	limits/1000 elements with a signature on top: OP_CHECKSIG with a pushed key exceeds 1000
+new-vectors.json	433	OK	No error	OK	No error	yes	OK	No error	yes	limits/999 elements with a signature on top: OP_CHECKSIG with a pushed key
+new-vectors.json	434	OK	No error	OK	No error	yes	OK	No error	yes	limits/OP_SUCCESS80 with 1001 initial elements
+new-vectors.json	435	FAIL	Stack size must be exactly one after execution	FAIL	Stack size must be exactly one after execution	yes	FAIL	Stack size must be exactly one after execution	yes	limits/two true elements left
+new-vectors.json	436	FAIL	Stack size must be exactly one after execution	FAIL	Stack size must be exactly one after execution	yes	FAIL	Stack size must be exactly one after execution	yes	limits/no element left
+new-vectors.json	437	FAIL	Stack size must be exactly one after execution	FAIL	Stack size must be exactly one after execution	yes	FAIL	Stack size must be exactly one after execution	yes	limits/empty script, empty stack
+new-vectors.json	438	OK	No error	OK	No error	yes	OK	No error	yes	limits/empty script, one true element
+new-vectors.json	439	OK	No error	OK	No error	yes	OK	No error	yes	limits/empty script, one 6000-byte element 00..00 80 00
+new-vectors.json	440	OK	No error	OK	No error	yes	OK	No error	yes	limits/an element on the altstack at the end does not count
+new-vectors.json	441	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x4f after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	442	OK	No error	OK	No error	yes	OK	No error	yes	success/0x50 after OP_RETURN: OP_SUCCESS80
+new-vectors.json	443	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x51 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	444	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x52 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	445	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x53 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	446	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x54 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	447	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x55 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	448	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x56 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	449	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x57 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	450	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x58 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	451	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x59 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	452	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x5a after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	453	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x5b after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	454	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x5c after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	455	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x5d after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	456	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x5e after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	457	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x5f after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	458	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x60 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	459	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x61 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	460	OK	No error	OK	No error	yes	OK	No error	yes	success/0x62 after OP_RETURN: OP_SUCCESS98
+new-vectors.json	461	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x63 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	462	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x64 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	463	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x65 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	464	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x66 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	465	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x67 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	466	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x68 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	467	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x69 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	468	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x6a after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	469	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x6b after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	470	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x6c after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	471	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x6d after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	472	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x6e after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	473	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x6f after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	474	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x70 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	475	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x71 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	476	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x72 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	477	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x73 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	478	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x74 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	479	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x75 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	480	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x76 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	481	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x77 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	482	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x78 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	483	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x79 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	484	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x7a after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	485	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x7b after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	486	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x7c after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	487	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x7d after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	488	OK	No error	OK	No error	yes	OK	No error	yes	success/0x7e after OP_RETURN: OP_SUCCESS126
+new-vectors.json	489	OK	No error	OK	No error	yes	OK	No error	yes	success/0x7f after OP_RETURN: OP_SUCCESS127
+new-vectors.json	490	OK	No error	OK	No error	yes	OK	No error	yes	success/0x80 after OP_RETURN: OP_SUCCESS128
+new-vectors.json	491	OK	No error	OK	No error	yes	OK	No error	yes	success/0x81 after OP_RETURN: OP_SUCCESS129
+new-vectors.json	492	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x82 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	493	OK	No error	OK	No error	yes	OK	No error	yes	success/0x83 after OP_RETURN: OP_SUCCESS131
+new-vectors.json	494	OK	No error	OK	No error	yes	OK	No error	yes	success/0x84 after OP_RETURN: OP_SUCCESS132
+new-vectors.json	495	OK	No error	OK	No error	yes	OK	No error	yes	success/0x85 after OP_RETURN: OP_SUCCESS133
+new-vectors.json	496	OK	No error	OK	No error	yes	OK	No error	yes	success/0x86 after OP_RETURN: OP_SUCCESS134
+new-vectors.json	497	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x87 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	498	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x88 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	499	OK	No error	OK	No error	yes	OK	No error	yes	success/0x89 after OP_RETURN: OP_SUCCESS137
+new-vectors.json	500	OK	No error	OK	No error	yes	OK	No error	yes	success/0x8a after OP_RETURN: OP_SUCCESS138
+new-vectors.json	501	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x8b after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	502	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x8c after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	503	OK	No error	OK	No error	yes	OK	No error	yes	success/0x8d after OP_RETURN: OP_SUCCESS141
+new-vectors.json	504	OK	No error	OK	No error	yes	OK	No error	yes	success/0x8e after OP_RETURN: OP_SUCCESS142
+new-vectors.json	505	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x8f after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	506	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x90 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	507	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x91 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	508	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x92 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	509	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x93 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	510	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x94 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	511	OK	No error	OK	No error	yes	OK	No error	yes	success/0x95 after OP_RETURN: OP_SUCCESS149
+new-vectors.json	512	OK	No error	OK	No error	yes	OK	No error	yes	success/0x96 after OP_RETURN: OP_SUCCESS150
+new-vectors.json	513	OK	No error	OK	No error	yes	OK	No error	yes	success/0x97 after OP_RETURN: OP_SUCCESS151
+new-vectors.json	514	OK	No error	OK	No error	yes	OK	No error	yes	success/0x98 after OP_RETURN: OP_SUCCESS152
+new-vectors.json	515	OK	No error	OK	No error	yes	OK	No error	yes	success/0x99 after OP_RETURN: OP_SUCCESS153
+new-vectors.json	516	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x9a after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	517	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x9b after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	518	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x9c after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	519	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x9d after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	520	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x9e after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	521	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0x9f after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	522	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0xa0 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	523	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0xa1 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	524	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0xa2 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	525	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0xa3 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	526	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0xa4 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	527	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0xa5 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	528	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0xa6 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	529	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0xa7 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	530	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0xa8 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	531	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0xa9 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	532	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0xaa after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	533	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0xab after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	534	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0xac after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	535	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0xad after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	536	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0xae after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	537	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0xaf after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	538	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0xb0 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	539	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0xb1 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	540	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0xb2 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	541	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0xb3 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	542	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0xb4 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	543	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0xb5 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	544	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0xb6 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	545	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0xb7 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	546	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0xb8 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	547	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0xb9 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	548	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0xba after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	549	OK	No error	OK	No error	yes	OK	No error	yes	success/0xbb after OP_RETURN: OP_SUCCESS187
+new-vectors.json	550	OK	No error	OK	No error	yes	OK	No error	yes	success/0xbc after OP_RETURN: OP_SUCCESS188
+new-vectors.json	551	OK	No error	OK	No error	yes	OK	No error	yes	success/0xbd after OP_RETURN: OP_SUCCESS189
+new-vectors.json	552	OK	No error	OK	No error	yes	OK	No error	yes	success/0xbe after OP_RETURN: OP_SUCCESS190
+new-vectors.json	553	OK	No error	OK	No error	yes	OK	No error	yes	success/0xbf after OP_RETURN: OP_SUCCESS191
+new-vectors.json	554	OK	No error	OK	No error	yes	OK	No error	yes	success/0xc0 after OP_RETURN: OP_SUCCESS192
+new-vectors.json	555	OK	No error	OK	No error	yes	OK	No error	yes	success/0xc1 after OP_RETURN: OP_SUCCESS193
+new-vectors.json	556	OK	No error	OK	No error	yes	OK	No error	yes	success/0xc2 after OP_RETURN: OP_SUCCESS194
+new-vectors.json	557	OK	No error	OK	No error	yes	OK	No error	yes	success/0xc3 after OP_RETURN: OP_SUCCESS195
+new-vectors.json	558	OK	No error	OK	No error	yes	OK	No error	yes	success/0xc4 after OP_RETURN: OP_SUCCESS196
+new-vectors.json	559	OK	No error	OK	No error	yes	OK	No error	yes	success/0xc5 after OP_RETURN: OP_SUCCESS197
+new-vectors.json	560	OK	No error	OK	No error	yes	OK	No error	yes	success/0xc6 after OP_RETURN: OP_SUCCESS198
+new-vectors.json	561	OK	No error	OK	No error	yes	OK	No error	yes	success/0xc7 after OP_RETURN: OP_SUCCESS199
+new-vectors.json	562	OK	No error	OK	No error	yes	OK	No error	yes	success/0xc8 after OP_RETURN: OP_SUCCESS200
+new-vectors.json	563	OK	No error	OK	No error	yes	OK	No error	yes	success/0xc9 after OP_RETURN: OP_SUCCESS201
+new-vectors.json	564	OK	No error	OK	No error	yes	OK	No error	yes	success/0xca after OP_RETURN: OP_SUCCESS202
+new-vectors.json	565	OK	No error	OK	No error	yes	OK	No error	yes	success/0xcb after OP_RETURN: OP_SUCCESS203
+new-vectors.json	566	OK	No error	OK	No error	yes	OK	No error	yes	success/0xcc after OP_RETURN: OP_SUCCESS204
+new-vectors.json	567	OK	No error	OK	No error	yes	OK	No error	yes	success/0xcd after OP_RETURN: OP_SUCCESS205
+new-vectors.json	568	OK	No error	OK	No error	yes	OK	No error	yes	success/0xce after OP_RETURN: OP_SUCCESS206
+new-vectors.json	569	OK	No error	OK	No error	yes	OK	No error	yes	success/0xcf after OP_RETURN: OP_SUCCESS207
+new-vectors.json	570	OK	No error	OK	No error	yes	OK	No error	yes	success/0xd0 after OP_RETURN: OP_SUCCESS208
+new-vectors.json	571	OK	No error	OK	No error	yes	OK	No error	yes	success/0xd1 after OP_RETURN: OP_SUCCESS209
+new-vectors.json	572	OK	No error	OK	No error	yes	OK	No error	yes	success/0xd2 after OP_RETURN: OP_SUCCESS210
+new-vectors.json	573	OK	No error	OK	No error	yes	OK	No error	yes	success/0xd3 after OP_RETURN: OP_SUCCESS211
+new-vectors.json	574	OK	No error	OK	No error	yes	OK	No error	yes	success/0xd4 after OP_RETURN: OP_SUCCESS212
+new-vectors.json	575	OK	No error	OK	No error	yes	OK	No error	yes	success/0xd5 after OP_RETURN: OP_SUCCESS213
+new-vectors.json	576	OK	No error	OK	No error	yes	OK	No error	yes	success/0xd6 after OP_RETURN: OP_SUCCESS214
+new-vectors.json	577	OK	No error	OK	No error	yes	OK	No error	yes	success/0xd7 after OP_RETURN: OP_SUCCESS215
+new-vectors.json	578	OK	No error	OK	No error	yes	OK	No error	yes	success/0xd8 after OP_RETURN: OP_SUCCESS216
+new-vectors.json	579	OK	No error	OK	No error	yes	OK	No error	yes	success/0xd9 after OP_RETURN: OP_SUCCESS217
+new-vectors.json	580	OK	No error	OK	No error	yes	OK	No error	yes	success/0xda after OP_RETURN: OP_SUCCESS218
+new-vectors.json	581	OK	No error	OK	No error	yes	OK	No error	yes	success/0xdb after OP_RETURN: OP_SUCCESS219
+new-vectors.json	582	OK	No error	OK	No error	yes	OK	No error	yes	success/0xdc after OP_RETURN: OP_SUCCESS220
+new-vectors.json	583	OK	No error	OK	No error	yes	OK	No error	yes	success/0xdd after OP_RETURN: OP_SUCCESS221
+new-vectors.json	584	OK	No error	OK	No error	yes	OK	No error	yes	success/0xde after OP_RETURN: OP_SUCCESS222
+new-vectors.json	585	OK	No error	OK	No error	yes	OK	No error	yes	success/0xdf after OP_RETURN: OP_SUCCESS223
+new-vectors.json	586	OK	No error	OK	No error	yes	OK	No error	yes	success/0xe0 after OP_RETURN: OP_SUCCESS224
+new-vectors.json	587	OK	No error	OK	No error	yes	OK	No error	yes	success/0xe1 after OP_RETURN: OP_SUCCESS225
+new-vectors.json	588	OK	No error	OK	No error	yes	OK	No error	yes	success/0xe2 after OP_RETURN: OP_SUCCESS226
+new-vectors.json	589	OK	No error	OK	No error	yes	OK	No error	yes	success/0xe3 after OP_RETURN: OP_SUCCESS227
+new-vectors.json	590	OK	No error	OK	No error	yes	OK	No error	yes	success/0xe4 after OP_RETURN: OP_SUCCESS228
+new-vectors.json	591	OK	No error	OK	No error	yes	OK	No error	yes	success/0xe5 after OP_RETURN: OP_SUCCESS229
+new-vectors.json	592	OK	No error	OK	No error	yes	OK	No error	yes	success/0xe6 after OP_RETURN: OP_SUCCESS230
+new-vectors.json	593	OK	No error	OK	No error	yes	OK	No error	yes	success/0xe7 after OP_RETURN: OP_SUCCESS231
+new-vectors.json	594	OK	No error	OK	No error	yes	OK	No error	yes	success/0xe8 after OP_RETURN: OP_SUCCESS232
+new-vectors.json	595	OK	No error	OK	No error	yes	OK	No error	yes	success/0xe9 after OP_RETURN: OP_SUCCESS233
+new-vectors.json	596	OK	No error	OK	No error	yes	OK	No error	yes	success/0xea after OP_RETURN: OP_SUCCESS234
+new-vectors.json	597	OK	No error	OK	No error	yes	OK	No error	yes	success/0xeb after OP_RETURN: OP_SUCCESS235
+new-vectors.json	598	OK	No error	OK	No error	yes	OK	No error	yes	success/0xec after OP_RETURN: OP_SUCCESS236
+new-vectors.json	599	OK	No error	OK	No error	yes	OK	No error	yes	success/0xed after OP_RETURN: OP_SUCCESS237
+new-vectors.json	600	OK	No error	OK	No error	yes	OK	No error	yes	success/0xee after OP_RETURN: OP_SUCCESS238
+new-vectors.json	601	OK	No error	OK	No error	yes	OK	No error	yes	success/0xef after OP_RETURN: OP_SUCCESS239
+new-vectors.json	602	OK	No error	OK	No error	yes	OK	No error	yes	success/0xf0 after OP_RETURN: OP_SUCCESS240
+new-vectors.json	603	OK	No error	OK	No error	yes	OK	No error	yes	success/0xf1 after OP_RETURN: OP_SUCCESS241
+new-vectors.json	604	OK	No error	OK	No error	yes	OK	No error	yes	success/0xf2 after OP_RETURN: OP_SUCCESS242
+new-vectors.json	605	OK	No error	OK	No error	yes	OK	No error	yes	success/0xf3 after OP_RETURN: OP_SUCCESS243
+new-vectors.json	606	OK	No error	OK	No error	yes	OK	No error	yes	success/0xf4 after OP_RETURN: OP_SUCCESS244
+new-vectors.json	607	OK	No error	OK	No error	yes	OK	No error	yes	success/0xf5 after OP_RETURN: OP_SUCCESS245
+new-vectors.json	608	OK	No error	OK	No error	yes	OK	No error	yes	success/0xf6 after OP_RETURN: OP_SUCCESS246
+new-vectors.json	609	OK	No error	OK	No error	yes	OK	No error	yes	success/0xf7 after OP_RETURN: OP_SUCCESS247
+new-vectors.json	610	OK	No error	OK	No error	yes	OK	No error	yes	success/0xf8 after OP_RETURN: OP_SUCCESS248
+new-vectors.json	611	OK	No error	OK	No error	yes	OK	No error	yes	success/0xf9 after OP_RETURN: OP_SUCCESS249
+new-vectors.json	612	OK	No error	OK	No error	yes	OK	No error	yes	success/0xfa after OP_RETURN: OP_SUCCESS250
+new-vectors.json	613	OK	No error	OK	No error	yes	OK	No error	yes	success/0xfb after OP_RETURN: OP_SUCCESS251
+new-vectors.json	614	OK	No error	OK	No error	yes	OK	No error	yes	success/0xfc after OP_RETURN: OP_SUCCESS252
+new-vectors.json	615	OK	No error	OK	No error	yes	OK	No error	yes	success/0xfd after OP_RETURN: OP_SUCCESS253
+new-vectors.json	616	OK	No error	OK	No error	yes	OK	No error	yes	success/0xfe after OP_RETURN: OP_SUCCESS254
+new-vectors.json	617	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/0xff after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	618	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/P2MR: 0x4f after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	619	OK	No error	OK	No error	yes	OK	No error	yes	success/P2MR: 0x50 after OP_RETURN: OP_SUCCESS80
+new-vectors.json	620	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/P2MR: 0x51 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	621	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/P2MR: 0x61 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	622	OK	No error	OK	No error	yes	OK	No error	yes	success/P2MR: 0x62 after OP_RETURN: OP_SUCCESS98
+new-vectors.json	623	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/P2MR: 0x63 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	624	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/P2MR: 0x7d after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	625	OK	No error	OK	No error	yes	OK	No error	yes	success/P2MR: 0x7e after OP_RETURN: OP_SUCCESS126
+new-vectors.json	626	OK	No error	OK	No error	yes	OK	No error	yes	success/P2MR: 0x81 after OP_RETURN: OP_SUCCESS129
+new-vectors.json	627	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/P2MR: 0x82 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	628	OK	No error	OK	No error	yes	OK	No error	yes	success/P2MR: 0x83 after OP_RETURN: OP_SUCCESS131
+new-vectors.json	629	OK	No error	OK	No error	yes	OK	No error	yes	success/P2MR: 0x86 after OP_RETURN: OP_SUCCESS134
+new-vectors.json	630	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/P2MR: 0x87 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	631	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/P2MR: 0x88 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	632	OK	No error	OK	No error	yes	OK	No error	yes	success/P2MR: 0x89 after OP_RETURN: OP_SUCCESS137
+new-vectors.json	633	OK	No error	OK	No error	yes	OK	No error	yes	success/P2MR: 0x8a after OP_RETURN: OP_SUCCESS138
+new-vectors.json	634	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/P2MR: 0x8b after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	635	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/P2MR: 0x8c after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	636	OK	No error	OK	No error	yes	OK	No error	yes	success/P2MR: 0x8d after OP_RETURN: OP_SUCCESS141
+new-vectors.json	637	OK	No error	OK	No error	yes	OK	No error	yes	success/P2MR: 0x8e after OP_RETURN: OP_SUCCESS142
+new-vectors.json	638	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/P2MR: 0x8f after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	639	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/P2MR: 0x94 after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	640	OK	No error	OK	No error	yes	OK	No error	yes	success/P2MR: 0x95 after OP_RETURN: OP_SUCCESS149
+new-vectors.json	641	OK	No error	OK	No error	yes	OK	No error	yes	success/P2MR: 0x99 after OP_RETURN: OP_SUCCESS153
+new-vectors.json	642	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/P2MR: 0x9a after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	643	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/P2MR: 0xba after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	644	OK	No error	OK	No error	yes	OK	No error	yes	success/P2MR: 0xbb after OP_RETURN: OP_SUCCESS187
+new-vectors.json	645	OK	No error	OK	No error	yes	OK	No error	yes	success/P2MR: 0xfe after OP_RETURN: OP_SUCCESS254
+new-vectors.json	646	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/P2MR: 0xff after OP_RETURN: not an OP_SUCCESSx
+new-vectors.json	647	OK	No error	OK	No error	yes	OK	No error	yes	success/p2tr: OP_SUCCESS80 in an unexecuted branch
+new-vectors.json	648	OK	No error	OK	No error	yes	OK	No error	yes	success/p2tr: OP_SUCCESS80, then a push that extends past the end
+new-vectors.json	649	FAIL	Opcode missing or not understood	FAIL	Opcode missing or not understood	yes	FAIL	Opcode missing or not understood	yes	success/p2tr: a push that extends past the end, containing 0x50
+new-vectors.json	650	FAIL	Opcode missing or not understood	FAIL	Opcode missing or not understood	yes	FAIL	Opcode missing or not understood	yes	success/p2tr: a truncated OP_PUSHDATA2 length, then nothing
+new-vectors.json	651	FAIL	Opcode missing or not understood	FAIL	Opcode missing or not understood	yes	FAIL	Opcode missing or not understood	yes	success/p2tr: a truncated push in an unexecuted branch
+new-vectors.json	652	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/p2tr: 0x50 as push data, then OP_RETURN
+new-vectors.json	653	OK	No error	OK	No error	yes	OK	No error	yes	success/p2tr: OP_SUCCESS254 after a 6001-byte push
+new-vectors.json	654	OK	No error	OK	No error	yes	OK	No error	yes	success/p2tr: OP_SUCCESS254 with a 6001-byte element, 1001 elements and an unbalanced OP_IF
+new-vectors.json	655	OK	No error	OK	No error	yes	OK	No error	yes	success/p2tr: OP_SUCCESS80 with an annex
+new-vectors.json	656	FAIL	Witness program hash mismatch	FAIL	Witness program hash mismatch	yes	FAIL	Witness program hash mismatch	yes	success/p2tr: OP_SUCCESS80 does not excuse a wrong Merkle path
+new-vectors.json	657	OK	No error	OK	No error	yes	OK	No error	yes	success/p2tr: leaf version 0xc0: OP_SUCCESS80 with a 6001-byte element
+new-vectors.json	658	FAIL	Opcode missing or not understood	FAIL	Opcode missing or not understood	yes	FAIL	Opcode missing or not understood	yes	success/p2tr: OP_VERIF in an unexecuted branch
+new-vectors.json	659	OK	No error	OK	No error	yes	OK	No error	yes	success/p2tr: 0xff in an unexecuted branch
+new-vectors.json	660	FAIL	Opcode missing or not understood	FAIL	Opcode missing or not understood	yes	FAIL	Opcode missing or not understood	yes	success/p2tr: 0xff executed
+new-vectors.json	661	FAIL	OP_CHECKMULTISIG(VERIFY) is not available in tapscript	FAIL	OP_CHECKMULTISIG(VERIFY) is not available in tapscript	yes	FAIL	OP_CHECKMULTISIG(VERIFY) is not available in tapscript	yes	success/p2tr: OP_CHECKMULTISIG executed
+new-vectors.json	662	FAIL	OP_CHECKMULTISIG(VERIFY) is not available in tapscript	FAIL	OP_CHECKMULTISIG(VERIFY) is not available in tapscript	yes	FAIL	OP_CHECKMULTISIG(VERIFY) is not available in tapscript	yes	success/p2tr: OP_CHECKMULTISIGVERIFY executed
+new-vectors.json	663	OK	No error	OK	No error	yes	OK	No error	yes	success/p2tr: OP_CHECKMULTISIG in an unexecuted branch
+new-vectors.json	664	OK	No error	OK	No error	yes	OK	No error	yes	success/p2mr: OP_SUCCESS80 in an unexecuted branch
+new-vectors.json	665	OK	No error	OK	No error	yes	OK	No error	yes	success/p2mr: OP_SUCCESS80, then a push that extends past the end
+new-vectors.json	666	FAIL	Opcode missing or not understood	FAIL	Opcode missing or not understood	yes	FAIL	Opcode missing or not understood	yes	success/p2mr: a push that extends past the end, containing 0x50
+new-vectors.json	667	FAIL	Opcode missing or not understood	FAIL	Opcode missing or not understood	yes	FAIL	Opcode missing or not understood	yes	success/p2mr: a truncated OP_PUSHDATA2 length, then nothing
+new-vectors.json	668	FAIL	Opcode missing or not understood	FAIL	Opcode missing or not understood	yes	FAIL	Opcode missing or not understood	yes	success/p2mr: a truncated push in an unexecuted branch
+new-vectors.json	669	FAIL	OP_RETURN was encountered	FAIL	OP_RETURN was encountered	yes	FAIL	OP_RETURN was encountered	yes	success/p2mr: 0x50 as push data, then OP_RETURN
+new-vectors.json	670	OK	No error	OK	No error	yes	OK	No error	yes	success/p2mr: OP_SUCCESS254 after a 6001-byte push
+new-vectors.json	671	OK	No error	OK	No error	yes	OK	No error	yes	success/p2mr: OP_SUCCESS254 with a 6001-byte element, 1001 elements and an unbalanced OP_IF
+new-vectors.json	672	OK	No error	OK	No error	yes	OK	No error	yes	success/p2mr: OP_SUCCESS80 with an annex
+new-vectors.json	673	FAIL	Witness program hash mismatch	FAIL	Witness program hash mismatch	yes	FAIL	Witness program hash mismatch	yes	success/p2mr: OP_SUCCESS80 does not excuse a wrong Merkle path
+new-vectors.json	674	OK	No error	OK	No error	yes	OK	No error	yes	success/p2mr: leaf version 0xc0: OP_SUCCESS80 with a 6001-byte element
+new-vectors.json	675	FAIL	Opcode missing or not understood	FAIL	Opcode missing or not understood	yes	FAIL	Opcode missing or not understood	yes	success/p2mr: OP_VERIF in an unexecuted branch
+new-vectors.json	676	OK	No error	OK	No error	yes	OK	No error	yes	success/p2mr: 0xff in an unexecuted branch
+new-vectors.json	677	FAIL	Opcode missing or not understood	FAIL	Opcode missing or not understood	yes	FAIL	Opcode missing or not understood	yes	success/p2mr: 0xff executed
+new-vectors.json	678	FAIL	OP_CHECKMULTISIG(VERIFY) is not available in tapscript	FAIL	OP_CHECKMULTISIG(VERIFY) is not available in tapscript	yes	FAIL	OP_CHECKMULTISIG(VERIFY) is not available in tapscript	yes	success/p2mr: OP_CHECKMULTISIG executed
+new-vectors.json	679	FAIL	OP_CHECKMULTISIG(VERIFY) is not available in tapscript	FAIL	OP_CHECKMULTISIG(VERIFY) is not available in tapscript	yes	FAIL	OP_CHECKMULTISIG(VERIFY) is not available in tapscript	yes	success/p2mr: OP_CHECKMULTISIGVERIFY executed
+new-vectors.json	680	OK	No error	OK	No error	yes	OK	No error	yes	success/p2mr: OP_CHECKMULTISIG in an unexecuted branch
+new-vectors.json	681	OK	No error	OK	No error	yes	OK	No error	yes	structure/p2tr: Merkle path of 1 node
+new-vectors.json	682	OK	No error	OK	No error	yes	OK	No error	yes	structure/p2tr: Merkle path of 128 nodes
+new-vectors.json	683	FAIL	Invalid Taproot control block size	FAIL	Invalid Taproot control block size	yes	FAIL	Invalid Taproot control block size	yes	structure/p2tr: Merkle path of 129 nodes
+new-vectors.json	684	FAIL	Invalid Taproot control block size	FAIL	Invalid Taproot control block size	yes	FAIL	Invalid Taproot control block size	yes	structure/p2tr: control block of 32 bytes
+new-vectors.json	685	FAIL	Invalid Taproot control block size	FAIL	Invalid Taproot control block size	yes	FAIL	Invalid Taproot control block size	yes	structure/p2tr: control block of 34 bytes
+new-vectors.json	686	FAIL	Invalid Taproot control block size	FAIL	Invalid Taproot control block size	yes	FAIL	Invalid Taproot control block size	yes	structure/p2tr: control block of 64 bytes
+new-vectors.json	687	FAIL	Invalid Taproot control block size	FAIL	Invalid Taproot control block size	yes	FAIL	Invalid Taproot control block size	yes	structure/p2tr: control block of 1 byte (the P2MR form)
+new-vectors.json	688	FAIL	Witness program hash mismatch	FAIL	Witness program hash mismatch	yes	FAIL	Witness program hash mismatch	yes	structure/p2tr: wrong Merkle path
+new-vectors.json	689	FAIL	Witness program hash mismatch	FAIL	Witness program hash mismatch	yes	FAIL	Witness program hash mismatch	yes	structure/p2tr: leaf revealed as 0xc0, committed as 0xc2: garbage signature
+new-vectors.json	690	FAIL	Witness program hash mismatch	FAIL	Witness program hash mismatch	yes	FAIL	Witness program hash mismatch	yes	structure/p2tr: leaf revealed as 0xc4, committed as 0xc2: no signature
+new-vectors.json	691	FAIL	Invalid Schnorr signature size	FAIL	Invalid Schnorr signature size	yes	FAIL	Invalid Schnorr signature size	yes	structure/p2tr: one witness element that is not a signature (key path)
+new-vectors.json	692	FAIL	Witness program was passed an empty witness	FAIL	Witness program was passed an empty witness	yes	FAIL	Witness program was passed an empty witness	yes	structure/p2tr: empty witness
+new-vectors.json	693	FAIL	Witness requires empty scriptSig	FAIL	Witness requires empty scriptSig	yes	FAIL	Witness requires empty scriptSig	yes	structure/p2tr: non-empty scriptSig
+new-vectors.json	694	OK	No error	OK	No error	yes	OK	No error	yes	structure/p2mr: Merkle path of 1 node
+new-vectors.json	695	OK	No error	OK	No error	yes	OK	No error	yes	structure/p2mr: Merkle path of 128 nodes
+new-vectors.json	696	FAIL	Invalid Taproot control block size	FAIL	Invalid Taproot control block size	yes	FAIL	Invalid Taproot control block size	yes	structure/p2mr: Merkle path of 129 nodes
+new-vectors.json	697	FAIL	Invalid Taproot control block size	FAIL	Invalid Taproot control block size	yes	FAIL	Invalid Taproot control block size	yes	structure/p2mr: empty control block
+new-vectors.json	698	FAIL	Invalid Taproot control block size	FAIL	Invalid Taproot control block size	yes	FAIL	Invalid Taproot control block size	yes	structure/p2mr: control block of 2 bytes
+new-vectors.json	699	FAIL	Invalid Taproot control block size	FAIL	Invalid Taproot control block size	yes	FAIL	Invalid Taproot control block size	yes	structure/p2mr: control block of 32 bytes
+new-vectors.json	700	FAIL	Invalid Taproot control block size	FAIL	Invalid Taproot control block size	yes	FAIL	Invalid Taproot control block size	yes	structure/p2mr: control block of 34 bytes
+new-vectors.json	701	FAIL	Witness program hash mismatch	FAIL	Witness program hash mismatch	yes	FAIL	Witness program hash mismatch	yes	structure/p2mr: control block with a Taproot internal key (33 bytes, tree of one leaf)
+new-vectors.json	702	FAIL	Witness program hash mismatch	FAIL	Witness program hash mismatch	yes	FAIL	Witness program hash mismatch	yes	structure/p2mr: wrong Merkle path
+new-vectors.json	703	FAIL	The lowest bit of the first byte of a P2MR control block must be set	FAIL	The lowest bit of the first byte of a P2MR control block must be set	yes	FAIL	The lowest bit of the first byte of a P2MR control block must be set	yes	structure/p2mr: control byte 0xc2 (lowest bit unset)
+new-vectors.json	704	FAIL	The lowest bit of the first byte of a P2MR control block must be set	FAIL	The lowest bit of the first byte of a P2MR control block must be set	yes	FAIL	The lowest bit of the first byte of a P2MR control block must be set	yes	structure/p2mr: control byte 0xc2 (lowest bit unset), script OP_1
+new-vectors.json	705	FAIL	The lowest bit of the first byte of a P2MR control block must be set	FAIL	The lowest bit of the first byte of a P2MR control block must be set	yes	FAIL	The lowest bit of the first byte of a P2MR control block must be set	yes	structure/p2mr: control byte 0xc2 (lowest bit unset), OP_SUCCESS80
+new-vectors.json	706	FAIL	The lowest bit of the first byte of a P2MR control block must be set	FAIL	The lowest bit of the first byte of a P2MR control block must be set	yes	FAIL	The lowest bit of the first byte of a P2MR control block must be set	yes	structure/p2mr: control byte 0xc0 (lowest bit unset), leaf version 0xc0
+new-vectors.json	707	FAIL	The lowest bit of the first byte of a P2MR control block must be set	FAIL	The lowest bit of the first byte of a P2MR control block must be set	yes	FAIL	The lowest bit of the first byte of a P2MR control block must be set	yes	structure/p2mr: control byte 0xc4 (lowest bit unset), undefined leaf version
+new-vectors.json	708	OK	No error	OK	No error	yes	OK	No error	yes	structure/p2mr: control byte 0xc5, undefined leaf version 0xc4: valid unexecuted
+new-vectors.json	709	FAIL	Witness program hash mismatch	FAIL	Witness program hash mismatch	yes	FAIL	Witness program hash mismatch	yes	structure/p2mr: leaf revealed as 0xc0, committed as 0xc2: garbage signature
+new-vectors.json	710	FAIL	Witness program hash mismatch	FAIL	Witness program hash mismatch	yes	FAIL	Witness program hash mismatch	yes	structure/p2mr: leaf revealed as 0xc4, committed as 0xc2: no signature
+new-vectors.json	711	FAIL	Witness program was passed an empty witness	FAIL	Witness program was passed an empty witness	yes	FAIL	Witness program was passed an empty witness	yes	structure/p2mr: empty witness
+new-vectors.json	712	FAIL	Witness program hash mismatch	FAIL	Witness program hash mismatch	yes	FAIL	Witness program hash mismatch	yes	structure/p2mr: one witness element (the control block)
+new-vectors.json	713	FAIL	Witness program hash mismatch	FAIL	Witness program hash mismatch	yes	FAIL	Witness program hash mismatch	yes	structure/p2mr: one witness element (a 64-byte string): there is no key path
+new-vectors.json	714	FAIL	Witness requires empty scriptSig	FAIL	Witness requires empty scriptSig	yes	FAIL	Witness requires empty scriptSig	yes	structure/p2mr: non-empty scriptSig
+new-vectors.json	715	OK	No error	OK	No error	yes	OK	No error	yes	structure/p2mr: script and control block, then an annex: three elements
+new-vectors.json	716	FAIL	Witness program hash mismatch	FAIL	Witness program hash mismatch	yes	FAIL	Witness program hash mismatch	yes	structure/p2mr: script and an annex in place of the control block: two elements
+new-vectors.json	717	FAIL	Witness program hash mismatch	FAIL	Witness program hash mismatch	yes	FAIL	Witness program hash mismatch	yes	structure/p2mr: control block and an annex, no script: two elements
+new-vectors.json	718	FAIL	Invalid Taproot control block size	FAIL	Invalid Taproot control block size	yes	FAIL	Invalid Taproot control block size	yes	structure/p2mr: last element empty: not an annex, and not a control block
+new-vectors.json	719	FAIL	The lowest bit of the first byte of a P2MR control block must be set	FAIL	The lowest bit of the first byte of a P2MR control block must be set	yes	FAIL	The lowest bit of the first byte of a P2MR control block must be set	yes	structure/p2mr: two annexes: only the last is removed, and the first (50) is taken as the control block
+new-vectors.json	720	OK	No error	OK	No error	yes	OK	No error	yes	structure/p2mr: an element starting with 0x50 below the script is an ordinary element
+new-vectors.json	721	OK	No error	OK	No error	yes	OK	No error	yes	structure/p2mr: secp256k1 key, annex signed over
+new-vectors.json	722	FAIL	Invalid Schnorr signature	FAIL	Invalid Schnorr signature	yes	FAIL	Invalid Schnorr signature	yes	structure/p2mr: secp256k1 key, annex not signed over
+new-vectors.json	723	OK	No error	OK	No error	yes	OK	No error	yes	structure/p2mr: P-521 key, annex signed over
+new-vectors.json	724	FAIL	Invalid SHRINCS signature	FAIL	Invalid SHRINCS signature	yes	FAIL	Invalid SHRINCS signature	yes	structure/p2mr: SHRINCS key, annex not signed over
+new-vectors.json	725	FAIL	Invalid Taproot control block size	FAIL	Invalid Taproot control block size	yes	FAIL	Invalid Taproot control block size	yes	structure/p2tr: last element empty: not an annex, and not a control block
+new-vectors.json	726	FAIL	Invalid Taproot control block size	FAIL	Invalid Taproot control block size	yes	FAIL	Invalid Taproot control block size	yes	structure/p2tr: two annexes: only the last is removed
+new-vectors.json	727	OK	No error	OK	No error	yes	OK	No error	yes	structure/p2tr: leaf version 0x00: valid unexecuted
+new-vectors.json	728	OK	No error	OK	No error	yes	OK	No error	yes	structure/p2mr: leaf version 0x00: valid unexecuted
+new-vectors.json	729	OK	No error	OK	No error	yes	OK	No error	yes	structure/p2tr: leaf version 0x02: valid unexecuted
+new-vectors.json	730	OK	No error	OK	No error	yes	OK	No error	yes	structure/p2mr: leaf version 0x02: valid unexecuted
+new-vectors.json	731	OK	No error	OK	No error	yes	OK	No error	yes	structure/p2tr: leaf version 0x66: valid unexecuted
+new-vectors.json	732	OK	No error	OK	No error	yes	OK	No error	yes	structure/p2mr: leaf version 0x66: valid unexecuted
+new-vectors.json	733	OK	No error	OK	No error	yes	OK	No error	yes	structure/p2tr: leaf version 0x7e: valid unexecuted
+new-vectors.json	734	OK	No error	OK	No error	yes	OK	No error	yes	structure/p2mr: leaf version 0x7e: valid unexecuted
+new-vectors.json	735	OK	No error	OK	No error	yes	OK	No error	yes	structure/p2tr: leaf version 0x80: valid unexecuted
+new-vectors.json	736	OK	No error	OK	No error	yes	OK	No error	yes	structure/p2mr: leaf version 0x80: valid unexecuted
+new-vectors.json	737	OK	No error	OK	No error	yes	OK	No error	yes	structure/p2tr: leaf version 0x84: valid unexecuted
+new-vectors.json	738	OK	No error	OK	No error	yes	OK	No error	yes	structure/p2mr: leaf version 0x84: valid unexecuted
+new-vectors.json	739	OK	No error	OK	No error	yes	OK	No error	yes	structure/p2tr: leaf version 0x96: valid unexecuted
+new-vectors.json	740	OK	No error	OK	No error	yes	OK	No error	yes	structure/p2mr: leaf version 0x96: valid unexecuted
+new-vectors.json	741	OK	No error	OK	No error	yes	OK	No error	yes	structure/p2tr: leaf version 0x98: valid unexecuted
+new-vectors.json	742	OK	No error	OK	No error	yes	OK	No error	yes	structure/p2mr: leaf version 0x98: valid unexecuted
+new-vectors.json	743	OK	No error	OK	No error	yes	OK	No error	yes	structure/p2tr: leaf version 0xba: valid unexecuted
+new-vectors.json	744	OK	No error	OK	No error	yes	OK	No error	yes	structure/p2mr: leaf version 0xba: valid unexecuted
+new-vectors.json	745	OK	No error	OK	No error	yes	OK	No error	yes	structure/p2tr: leaf version 0xbc: valid unexecuted
+new-vectors.json	746	OK	No error	OK	No error	yes	OK	No error	yes	structure/p2mr: leaf version 0xbc: valid unexecuted
+new-vectors.json	747	OK	No error	OK	No error	yes	OK	No error	yes	structure/p2tr: leaf version 0xbe: valid unexecuted
+new-vectors.json	748	OK	No error	OK	No error	yes	OK	No error	yes	structure/p2mr: leaf version 0xbe: valid unexecuted
+new-vectors.json	749	OK	No error	OK	No error	yes	OK	No error	yes	structure/p2tr: leaf version 0xc4: valid unexecuted
+new-vectors.json	750	OK	No error	OK	No error	yes	OK	No error	yes	structure/p2mr: leaf version 0xc4: valid unexecuted
+new-vectors.json	751	OK	No error	OK	No error	yes	OK	No error	yes	structure/p2tr: leaf version 0xc6: valid unexecuted
+new-vectors.json	752	OK	No error	OK	No error	yes	OK	No error	yes	structure/p2mr: leaf version 0xc6: valid unexecuted
+new-vectors.json	753	OK	No error	OK	No error	yes	OK	No error	yes	structure/p2tr: leaf version 0xfe: valid unexecuted
+new-vectors.json	754	OK	No error	OK	No error	yes	OK	No error	yes	structure/p2mr: leaf version 0xfe: valid unexecuted
+new-vectors.json	755	FAIL	Invalid SHRINCS signature	FAIL	Invalid SHRINCS signature	yes	FAIL	Invalid SHRINCS signature	yes	structure/p2tr: even output key (control byte 0xc2), invalid SHRINCS signature
+new-vectors.json	756	OK	No error	OK	No error	yes	OK	No error	yes	structure/p2tr: even output key (control byte 0xc2), valid SHRINCS signature
+new-vectors.json	757	FAIL	Invalid SHRINCS signature	FAIL	Invalid SHRINCS signature	yes	FAIL	Invalid SHRINCS signature	yes	structure/p2tr: odd output key (control byte 0xc3), invalid SHRINCS signature
+new-vectors.json	758	OK	No error	OK	No error	yes	OK	No error	yes	structure/p2tr: odd output key (control byte 0xc3), valid SHRINCS signature
+new-vectors.json	759	OK	No error	OK	No error	yes	OK	No error	yes	structure/flags: P2MR without TAPSCRIPT_C2: 0xc2 leaf is valid unexecuted
+new-vectors.json	760	FAIL	The lowest bit of the first byte of a P2MR control block must be set	FAIL	The lowest bit of the first byte of a P2MR control block must be set	yes	FAIL	The lowest bit of the first byte of a P2MR control block must be set	yes	structure/flags: P2MR without TAPSCRIPT_C2: control byte 0xc2 (lowest bit unset)
+new-vectors.json	761	FAIL	Witness program hash mismatch	FAIL	Witness program hash mismatch	yes	FAIL	Witness program hash mismatch	yes	structure/flags: P2MR without TAPSCRIPT_C2: wrong Merkle path
+new-vectors.json	762	FAIL	Invalid Schnorr signature	FAIL	Invalid Schnorr signature	yes	FAIL	Invalid Schnorr signature	yes	structure/flags: P2MR without TAPSCRIPT_C2: 0xc0 leaf, invalid signature
+new-vectors.json	763	OK	No error	OK	No error	yes	OK	No error	yes	structure/flags: P2MR without TAPSCRIPT_C2: 0xc0 leaf, valid signature
+new-vectors.json	764	FAIL	Push value size limit exceeded	FAIL	Push value size limit exceeded	yes	FAIL	Push value size limit exceeded	yes	structure/flags: P2MR without TAPSCRIPT_C2: 0xc0 leaf, 521-byte element
+new-vectors.json	765	OK	No error	OK	No error	yes	OK	No error	yes	structure/flags: TAPSCRIPT_C2 without P2MR: any P2MR spend is valid, here with an invalid signature
+new-vectors.json	766	OK	No error	OK	No error	yes	OK	No error	yes	structure/flags: TAPSCRIPT_C2 without P2MR: P2MR with an empty witness
+new-vectors.json	767	FAIL	Invalid Schnorr signature	FAIL	Invalid Schnorr signature	yes	FAIL	Invalid Schnorr signature	yes	structure/flags: TAPSCRIPT_C2 without P2MR: P2TR 0xc2 leaf, invalid signature
+new-vectors.json	768	OK	No error	OK	No error	yes	OK	No error	yes	structure/flags: TAPSCRIPT_C2 without P2MR: P2TR 0xc2 leaf, valid P-521 signature
+new-vectors.json	769	OK	No error	OK	No error	yes	OK	No error	yes	structure/flags: neither: P2TR 0xc2 leaf, invalid P-521 signature
+new-vectors.json	770	OK	No error	OK	No error	yes	OK	No error	yes	structure/flags: neither: P2TR 0xc0 leaf with a 66-byte key, invalid signature: unknown type
+new-vectors.json	771	OK	No error	OK	No error	yes	OK	No error	yes	structure/flags: neither: P2MR with control byte 0xc2
+new-vectors.json	772	OK	No error	OK	No error	yes	OK	No error	yes	structure/c0: p2tr: 48-byte key, 1-byte signature: unknown type
+new-vectors.json	773	OK	No error	OK	No error	yes	OK	No error	yes	structure/c0: p2tr: 66-byte key, 1-byte signature: unknown type
+new-vectors.json	774	OK	No error	OK	No error	yes	OK	No error	yes	structure/c0: p2tr: 32-byte key, signature over key_version 0 and leaf version 0xc0
+new-vectors.json	775	FAIL	Invalid Schnorr signature	FAIL	Invalid Schnorr signature	yes	FAIL	Invalid Schnorr signature	yes	structure/c0: p2tr: 32-byte key, signature over leaf version 0xc2 in the tapleaf hash
+new-vectors.json	776	OK	No error	OK	No error	yes	OK	No error	yes	structure/c0: p2mr: 48-byte key, 1-byte signature: unknown type
+new-vectors.json	777	OK	No error	OK	No error	yes	OK	No error	yes	structure/c0: p2mr: 66-byte key, 1-byte signature: unknown type
+new-vectors.json	778	OK	No error	OK	No error	yes	OK	No error	yes	structure/c0: p2mr: 32-byte key, signature over key_version 0 and leaf version 0xc0
+new-vectors.json	779	FAIL	Invalid Schnorr signature	FAIL	Invalid Schnorr signature	yes	FAIL	Invalid Schnorr signature	yes	structure/c0: p2mr: 32-byte key, signature over leaf version 0xc2 in the tapleaf hash

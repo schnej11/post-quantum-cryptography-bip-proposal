@@ -1,0 +1,171 @@
+survived     cost_secp256k1_49                            
+survived     cost_secp256k1_51                            
+killed       cost_stateful_249                            test-vectors.json #38 c2/mix_stateful: checks of an unknown key then one of a SHRINCS key: budget of 1599 does not
+killed       cost_stateful_251                            test-vectors.json #37 c2/mix_stateful: checks of an unknown key then one of a SHRINCS key: budget of exactly 1600 suffices
+killed       cost_stateless_999                           test-vectors.json #40 c2/mix_stateless: checks of an unknown key then one of a SHRINCS key: budget of 6649 does not
+killed       cost_stateless_1001                          test-vectors.json #39 c2/mix_stateless: checks of an unknown key then one of a SHRINCS key: budget of exactly 6650 suffices
+killed       cost_p521_200                                test-vectors.json #134 p521/tapscript: one witness byte fewer leaves -1
+killed       cost_p521_202                                test-vectors.json #133 p521/tapscript: 3 checks at weight 201 leave a budget of exactly 0
+killed       cost_unknown_49                              test-vectors.json #38 c2/mix_stateful: checks of an unknown key then one of a SHRINCS key: budget of 1599 does not
+killed       cost_unknown_51                              test-vectors.json #37 c2/mix_stateful: checks of an unknown key then one of a SHRINCS key: budget of exactly 1600 suffices
+survived     cost_c0_49                                   
+survived     cost_c0_51                                   
+killed       cost_shrincs_always_stateful                 test-vectors.json #40 c2/mix_stateless: checks of an unknown key then one of a SHRINCS key: budget of 6649 does not
+killed       cost_shrincs_always_stateless                test-vectors.json #0 c2/single: stateful signature, SIGHASH_DEFAULT
+error only   cost_shrincs_by_size                         test-vectors.json #36 c2/single: stateless indicator: charged 1000 before verification
+killed       cost_unknown_free                            test-vectors.json #38 c2/mix_stateful: checks of an unknown key then one of a SHRINCS key: budget of 1599 does not
+killed       cost_after_size_check                        test-vectors.json #38 c2/mix_stateful: checks of an unknown key then one of a SHRINCS key: budget of 1599 does not
+killed       budget_fail_at_zero                          test-vectors.json #37 c2/mix_stateful: checks of an unknown key then one of a SHRINCS key: budget of exactly 1600 suffices
+killed       budget_fail_below_minus_one                  test-vectors.json #38 c2/mix_stateful: checks of an unknown key then one of a SHRINCS key: budget of 1599 does not
+killed       budget_base_49                               test-vectors.json #37 c2/mix_stateful: checks of an unknown key then one of a SHRINCS key: budget of exactly 1600 suffices
+killed       budget_base_51                               test-vectors.json #38 c2/mix_stateful: checks of an unknown key then one of a SHRINCS key: budget of 1599 does not
+killed       budget_without_annex                         test-vectors.json #136 p521/tapscript: an annex's serialized bytes bring the budget to exactly 0
+killed       budget_without_count                         test-vectors.json #37 c2/mix_stateful: checks of an unknown key then one of a SHRINCS key: budget of exactly 1600 suffices
+killed       budget_without_script_and_control            test-vectors.json #37 c2/mix_stateful: checks of an unknown key then one of a SHRINCS key: budget of exactly 1600 suffices
+killed       empty_sig_charged_c2                         test-vectors.json #135 p521/tapscript: an empty signature costs nothing with a budget of exactly 0 left
+error only   empty_pk_after_empty_sig_c2                  test-vectors.json #30 c2/empty_key: empty key, empty signature: fails
+killed       empty_pk_is_unknown_c2                       test-vectors.json #31 c2/empty_key: empty key, signature: fails
+killed       unknown_key_unsatisfied                      test-vectors.json #26 c2/unknown: 49-byte key, an unknown type: any signature passes
+killed       unknown_key_fails                            test-vectors.json #26 c2/unknown: 49-byte key, an unknown type: any signature passes
+killed       key_33_is_secp256k1                          test-vectors.json #37 c2/mix_stateful: checks of an unknown key then one of a SHRINCS key: budget of exactly 1600 suffices
+killed       key_49_is_shrincs                            test-vectors.json #26 c2/unknown: 49-byte key, an unknown type: any signature passes
+survived     key_47_is_shrincs                            
+killed       key_67_is_p521                               test-vectors.json #147 p521/sec1_67: 67-byte compressed SEC1 P-521 key, an unknown type: any signature passes
+survived     key_65_is_p521                               
+survived     key_64_is_unknown_fail                       
+survived     key_1_fails                                  
+survived     key_over_520_fails                           
+killed       c0_key_66_is_p521                            test-vectors.json #114 p521/tapscript: 66-byte key in leaf version 0xc0: an unknown type
+killed       c0_key_48_is_shrincs                         test-vectors.json #78 c2/c0_single: 48-byte key in leaf version 0xc0: an unknown type
+killed       key_version_secp256k1_1                      test-vectors.json #32 c2/xonly: 32-byte key, BIP340 signature
+killed       key_version_shrincs_0                        test-vectors.json #0 c2/single: stateful signature, SIGHASH_DEFAULT
+killed       key_version_shrincs_2                        test-vectors.json #0 c2/single: stateful signature, SIGHASH_DEFAULT
+killed       key_version_shrincs_4                        test-vectors.json #0 c2/single: stateful signature, SIGHASH_DEFAULT
+killed       key_version_p521_0                           test-vectors.json #92 p2mr/p521: P-521 key, valid signature
+killed       key_version_p521_3                           test-vectors.json #92 p2mr/p521: P-521 key, valid signature
+killed       key_version_p521_1                           test-vectors.json #92 p2mr/p521: P-521 key, valid signature
+killed       shrincs_ctx_empty                            test-vectors.json #0 c2/single: stateful signature, SIGHASH_DEFAULT
+killed       shrincs_ctx_other                            test-vectors.json #0 c2/single: stateful signature, SIGHASH_DEFAULT
+killed       size_secp256k1_c2_65                         test-vectors.json #32 c2/xonly: 32-byte key, BIP340 signature
+killed       size_p521_133                                test-vectors.json #92 p2mr/p521: P-521 key, valid signature
+killed       size_stateless_5776                          test-vectors.json #12 c2/single: stateless signature (5777 bytes)
+killed       size_stateless_5778                          test-vectors.json #12 c2/single: stateless signature (5777 bytes)
+killed       size_stateful_index_cap_24                   test-vectors.json #9 c2/deep: stateful signature at depth 255 (4615 bytes)
+killed       size_stateful_index_cap_40                   test-vectors.json #9 c2/deep: stateful signature at depth 255 (4615 bytes)
+killed       size_stateful_index_4_bytes                  test-vectors.json #0 c2/single: stateful signature, SIGHASH_DEFAULT
+killed       size_stateful_index_floor                    test-vectors.json #9 c2/deep: stateful signature at depth 255 (4615 bytes)
+equivalent   size_stateful_depth_0_ok                     
+error only   size_plus_2_accepted                         test-vectors.json #6 c2/single: S + 2 bytes
+error only   size_any_longer_accepted                     test-vectors.json #6 c2/single: S + 2 bytes
+equivalent   hash_type_last_byte                          
+killed       explicit_hash_type_0_accepted_c2             test-vectors.json #4 c2/single: explicit hash type 0x00
+killed       explicit_hash_type_1_is_default_msg          test-vectors.json #1 c2/single: explicit SIGHASH_ALL (S + 1 bytes)
+error only   hash_type_0x80_valid                         test-vectors.json #105 p521/tapscript: undefined hash type 0x80
+error only   hash_type_0x04_valid                         test-vectors.json #5 c2/single: explicit hash type 0x04
+error only   hash_type_0x84_valid                         test-vectors.json #185 c2/single: explicit hash type 0x84
+survived     hash_type_0x41_valid                         
+killed       hash_type_0x83_invalid                       test-vectors.json #103 p521/tapscript: hash type 0x83
+killed       hash_type_0x02_invalid                       test-vectors.json #99 p521/tapscript: hash type 0x02
+error only   single_without_output_signs_zeros            test-vectors.json #3 c2/single: SIGHASH_SINGLE without an output at its index
+killed       invalid_sig_unsatisfied                      test-vectors.json #116 p521/tapscript: invalid non-empty signature fails the script
+survived     invalid_sig_satisfied_secp256k1_c2           
+killed       invalid_sig_satisfied_p521                   test-vectors.json #93 p2mr/p521: P-521 key, invalid signature
+killed       invalid_sig_satisfied_shrincs                test-vectors.json #11 c2/deep: stateful signature at depth 255, last byte altered
+survived     invalid_sig_satisfied_stateless              
+killed       msg_leaf_version_c0                          test-vectors.json #0 c2/single: stateful signature, SIGHASH_DEFAULT
+killed       msg_no_key_version                           test-vectors.json #0 c2/single: stateful signature, SIGHASH_DEFAULT
+killed       msg_codesep_ignored                          test-vectors.json #19 c2/codesep: signature with codeseparator position 0
+survived     msg_codesep_byte_position                    
+survived     msg_codesep_first_not_last                   
+killed       msg_codesep_plus_one                         test-vectors.json #19 c2/codesep: signature with codeseparator position 0
+survived     msg_codesep_unexecuted_counts                
+killed       msg_annex_ignored                            test-vectors.json #136 p521/tapscript: an annex's serialized bytes bring the budget to exactly 0
+killed       msg_annex_flag_ignored                       test-vectors.json #136 p521/tapscript: an annex's serialized bytes bring the budget to exactly 0
+killed       msg_annex_without_length                     test-vectors.json #136 p521/tapscript: an annex's serialized bytes bring the budget to exactly 0
+killed       msg_ext_flag_0                               test-vectors.json #0 c2/single: stateful signature, SIGHASH_DEFAULT
+killed       msg_no_amounts                               test-vectors.json #0 c2/single: stateful signature, SIGHASH_DEFAULT
+killed       msg_no_scriptpubkeys                         test-vectors.json #0 c2/single: stateful signature, SIGHASH_DEFAULT
+killed       msg_acp_no_sequence                          test-vectors.json #101 p521/tapscript: hash type 0x81
+killed       msg_none_commits_outputs                     test-vectors.json #99 p521/tapscript: hash type 0x02
+survived     msg_input_index_zero                         
+killed       element_c2_5999                              test-vectors.json #65 c2/dup: dup of a 6000-byte element
+killed       element_c2_6001                              test-vectors.json #67 c2/drop: a 6001-byte witness element
+killed       element_c0_519                               test-vectors.json #79 c2/c0_drop: a 520-byte witness element in leaf version 0xc0
+killed       element_c0_521                               test-vectors.json #80 c2/c0_drop: a 521-byte witness element in leaf version 0xc0
+killed       element_c0_6000                              test-vectors.json #81 c2/c0_push: a 600-byte push in leaf version 0xc0
+killed       element_initial_c0_6000                      test-vectors.json #80 c2/c0_drop: a 521-byte witness element in leaf version 0xc0
+killed       push_c2_limit_520                            test-vectors.json #68 c2/push_max: a 6000-byte push
+killed       push_limit_only_executed                     test-vectors.json #150 c2/unexec_over: a 6001-byte push in an unexecuted branch
+killed       push_limit_none                              test-vectors.json #69 c2/push_over: a 6001-byte push
+killed       initial_element_limit_none                   test-vectors.json #67 c2/drop: a 6001-byte witness element
+killed       initial_element_limit_all_but_first          test-vectors.json #67 c2/drop: a 6001-byte witness element
+survived     initial_stack_999                            
+survived     initial_stack_1001                           
+survived     initial_stack_limit_none                     
+survived     stack_999                                    
+survived     stack_1001                                   
+survived     stack_without_altstack                       
+killed       large_hash_fails                             test-vectors.json #47 c2/hash: hash with a 600-byte element
+killed       large_equal_fails                            test-vectors.json #57 c2/dup: dup with a 600-byte element
+killed       large_dup_fails                              test-vectors.json #57 c2/dup: dup with a 600-byte element
+killed       large_bool_true                              test-vectors.json #167 c2/verify: OP_VERIFY, 6000 zero bytes: false
+killed       negative_zero_true                           test-vectors.json #168 c2/verify: OP_VERIFY, 5999 zero bytes then 0x80 (negative zero): false
+survived     large_sig_fails_c2                           
+killed       num_operand_5_bytes                          test-vectors.json #25 c2/add_num: OP_CHECKSIGADD with a 5-byte number
+survived     locktime_operand_4_bytes                     
+survived     sequence_operand_4_bytes                     
+survived     success_without_80                           
+survived     success_without_98                           
+survived     success_without_126                          
+survived     success_without_134                          
+survived     success_without_137_138                      
+survived     success_without_153                          
+killed       success_without_187                          test-vectors.json #73 c2/success_wins: OP_SUCCESS187 precedes the element limit
+survived     success_without_254                          
+survived     success_with_255                             
+killed       success_with_186                             test-vectors.json #23 c2/under_add: OP_CHECKSIGADD with two stack items
+survived     success_with_130                             
+killed       success_with_135                             test-vectors.json #157 c2/sha256: sha256 of another 6000-byte element
+survived     success_with_101                             
+survived     success_after_truncated_push_only_if_decodable 
+killed       success_after_stack_limits                   test-vectors.json #73 c2/success_wins: OP_SUCCESS187 precedes the element limit
+survived     truncated_push_ok_unexecuted                 
+survived     verif_ok_unexecuted                          
+survived     cleanstack_none                              
+equivalent   final_uses_bottom                            
+killed       minimalif_none                               test-vectors.json #76 c2/minimalif: OP_IF takes a minimal argument
+error only   checkmultisig_nop                            test-vectors.json #75 c2/multisig: OP_CHECKMULTISIG is disabled
+killed       checksigverify_unsatisfied_ok                test-vectors.json #42 c2/verify: OP_CHECKSIGVERIFY, empty signature
+error only   checksig_needs_1                             test-vectors.json #21 c2/under: OP_CHECKSIG with one stack item
+killed       checksigadd_needs_2                          test-vectors.json #23 c2/under_add: OP_CHECKSIGADD with two stack items
+killed       checksigadd_n_5_bytes                        test-vectors.json #25 c2/add_num: OP_CHECKSIGADD with a 5-byte number
+error only   checksigadd_n_after_check                    
+killed       checksigadd_adds_2                           test-vectors.json #29 c2/unknownadd: 49-byte key, OP_CHECKSIGADD: adds 1
+killed       checksigadd_unsatisfied_subtracts            test-vectors.json #190 c2/design: 2-of-3 of secp256k1, P-521 and SHRINCS keys: signatures by secp256k1 and p521
+killed       checksigadd_sig_n_swapped                    test-vectors.json #24 c2/add_num: OP_CHECKSIGADD, empty signature, a 4-byte number
+killed       checksig_pk_sig_swapped                      test-vectors.json #3 c2/single: SIGHASH_SINGLE without an output at its index
+killed       p2tr_parity_ignored                          test-vectors.json #145 c2/parity: output key of odd parity, control byte 0xc2
+survived     p2tr_leaf_version_unmasked_dispatch          
+survived     p2tr_path_127                                
+survived     p2tr_path_129                                
+survived     p2tr_annex_alone                             
+killed       annex_tag_0x51                               test-vectors.json #136 p521/tapscript: an annex's serialized bytes bring the budget to exactly 0
+survived     p2mr_bit_ignored                             
+killed       p2mr_bit_must_be_0                           test-vectors.json #86 p2mr/shrincs: SHRINCS key, stateful signature
+killed       p2mr_leaf_version_unmasked_dispatch          test-vectors.json #88 p2mr/shrincs: SHRINCS key, invalid signature
+survived     p2mr_path_127                                
+survived     p2mr_path_129                                
+equivalent   p2mr_control_with_internal_key               
+error only   p2mr_two_elements_annex_ok                   
+equivalent   p2mr_annex_with_two_elements                 
+survived     p2mr_annex_not_removed                       
+killed       p2mr_c2_rules_inactive                       test-vectors.json #88 p2mr/shrincs: SHRINCS key, invalid signature
+killed       p2tr_c2_rules_inactive                       test-vectors.json #3 c2/single: SIGHASH_SINGLE without an output at its index
+killed       c2_without_flag                              test-vectors.json #84 c2/single: inactive: an invalid signature
+killed       c2_without_flag_is_c0                        test-vectors.json #85 c2/drop: inactive: a 6001-byte witness element
+killed       c4_is_c2                                     test-vectors.json #83 c2/c4: leaf version 0xc4 succeeds unexecuted
+killed       c0_is_c2                                     test-vectors.json #78 c2/c0_single: 48-byte key in leaf version 0xc0: an unknown type
+survived     p2mr_without_flag                            
+survived     p2mr_needs_c2_flag                           
+survived     script_sig_allowed                           
+mutants: 170; killed 103; survived 50; differ in the error string only 12; equivalent 5

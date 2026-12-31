@@ -5,12 +5,13 @@ BitcoinWaystone/bips PR 1 at `4e627ca`, PR 2 at `e656aab`, PR 3 at `32ad551`;
 bitcoin-hashstone/bips PR 5 at `811d34e`. If a pull request has moved since, re-check the
 quoted sentences before posting.
 
-Suggested order: H1, then W1 and W2, then W3 a few days later, then the forum reply in
+Suggested order: H2, then H1, then W1 and W2, then W3 a few days later, then the forum reply in
 [`../rescue-claims/discussion-post.md`](../rescue-claims/discussion-post.md) about a week in.
 
 | Text | Where |
 |:--|:--|
 | [H1](#h1) | New issue on bitcoin-hashstone/bips |
+| [H2](#h2) | New issue on bitcoin-hashstone/bips |
 | [W1](#w1) | Review comment on BitcoinWaystone/bips PR 2 (bip-waystone) |
 | [W2](#w2) | Review comment on BitcoinWaystone/bips PR 1 (bip-wayscript) |
 | [W3](#w3) | New issue on BitcoinWaystone/bips |
@@ -45,6 +46,37 @@ I did not run the Core, rbitcoin or libbitcoin branches.
 
 Happy to send a PR against `gen_vectors.py` that adds the rows and keeps the CSV regenerating
 byte for byte, if that's wanted.
+
+## H2
+
+Title: **bip-tapscript-c2: the reference implementation commit charges 160/750 for SHRINCS, the text says 250/1,000**
+
+The Reference implementation section names `643704dc72` of `hashstone-c2-p521`. At that commit
+`src/script/script.h` has `VALIDATION_WEIGHT_SHRINCS_STATEFUL{160}` and
+`VALIDATION_WEIGHT_SHRINCS_STATELESS{750}`. The text (step 3 of the signature check, since
+`1b9d8fa`) says 250 and 1,000.
+
+The effect: I built a small `VerifyScript` harness on that commit and ran the 200 published
+vectors. 198 agree. #38 and #40 are accepted, and the file says they fail. With the two
+constants changed to 250 and 1,000 all 200 agree. A minimal case is one 548-byte stateful
+signature checked four times with a budget of 999.
+
+I couldn't find a public branch with the new charges, so I assume the vectors were made with a
+newer tree than the one named. If so this only needs the commit id in the BIP updated (and the
+branch pushed).
+
+While at it I wrote a Python implementation from the text and 780 more vectors in the same JSON
+format, aimed at rules the 200 don't pin (most of the OP_SUCCESS set, the 1,000-element limits,
+CODESEPARATOR positions, the secp256k1 and 0xc0 charges, P2MR control-block rules). With the
+constants patched, Core agrees with all 980 on validity. One error string differs: for an empty
+key with the budget exactly used up, the text fails on the empty key (step 1) and Core fails on
+the budget, because it charges first. Validity is the same.
+
+Everything, including the harness and the two-line patch:
+https://github.com/schnej11/post-quantum-cryptography-bip-proposal/tree/main/tapscript-c2-vectors
+
+Limits: the harness calls `VerifyScript` directly, so no policy, block validation or activation
+logic is exercised, and I didn't run the branch's own test suite.
 
 ## W1
 

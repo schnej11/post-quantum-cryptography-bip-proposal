@@ -35,6 +35,7 @@ pass. There is no node implementation and no external review.
 | [`census/`](census/) | Scan of all transactions to block 982,413: address counts, exposed balances and proof sizes, with the scripts |
 | [`outreach/`](outreach/) | Draft texts for upstream issues and review comments; not yet posted |
 | [`wayscript-vectors/`](wayscript-vectors/) | Independent Python implementation of the Waystone P2MR and Wayscript drafts, with 556 test vectors, a second implementation that cross-checks them, and notes on the spec text |
+| [`tapscript-c2-vectors/`](tapscript-c2-vectors/) | Independent Python implementation of the Hashstone tapscript-c2 draft, 780 new test vectors, and a harness that runs vectors through the draft's Bitcoin Core branch |
 | [`waystone-hashstone-comparison/`](waystone-hashstone-comparison/) | Side-by-side comparison of the Waystone and Hashstone drafts, a differential test of their P-521 Schnorr references, and candidate vectors |
 
 ## Running the tests
