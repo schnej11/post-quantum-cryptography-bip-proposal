@@ -1,107 +1,128 @@
-# Outreach drafts
+# Texts for upstream
 
-These are drafts. None has been posted.
+Final texts, not yet posted. Checked against the upstream pull requests on 2026-12-31:
+BitcoinWaystone/bips PR 1 at `4e627ca`, PR 2 at `e656aab`, PR 3 at `32ad551`;
+bitcoin-hashstone/bips PR 5 at `811d34e`. If a pull request has moved since, re-check the
+quoted sentences before posting.
 
-- Rewrite each text in the poster's own words before posting.
-- Re-check every link, commit id and line reference against the upstream pull requests on the
-  day of posting. The drafts were written against the commits they name, and the upstream text
-  is still moving.
-- Replace each `[link]` with a link to the file it refers to.
+Suggested order: H1, then W1 and W2, then W3 a few days later, then the forum reply in
+[`../rescue-claims/discussion-post.md`](../rescue-claims/discussion-post.md) about a week in.
 
-| Draft | Where | Status |
-|:--|:--|:--|
-| [H1](#h1-issue-on-bitcoin-hashstonebips) | Issue on bitcoin-hashstone/bips | Draft. C library checked: it rejects all 19 rows |
-| [W1](#w1-review-comment-on-bitcoinwaystonebips-pr-2) | Review comment on BitcoinWaystone/bips PR 2 | Draft |
-| [W2](#w2-review-comment-on-bitcoinwaystonebips-pr-1) | Review comment on BitcoinWaystone/bips PR 1 | Draft |
-| [W3](#w3-issue-on-bitcoinwaystonebips) | Issue on BitcoinWaystone/bips | Draft |
+| Text | Where |
+|:--|:--|
+| [H1](#h1) | New issue on bitcoin-hashstone/bips |
+| [W1](#w1) | Review comment on BitcoinWaystone/bips PR 2 (bip-waystone) |
+| [W2](#w2) | Review comment on BitcoinWaystone/bips PR 1 (bip-wayscript) |
+| [W3](#w3) | New issue on BitcoinWaystone/bips |
 
-## H1. Issue on bitcoin-hashstone/bips
+## H1
 
-The 19 rows were run against libsecp521r1 at `0b8f672835`; it rejects all of them. This is a
-report that the vectors are incomplete, not a report of a bug.
+Title: **bip-p521-schnorr: test vectors don't pin rejection of reserved point bits or the high bits of s**
 
-> **bip-p521-schnorr: vectors do not detect a verifier that ignores reserved point bits or bits 521–527 of s**
->
-> Tested at `811d34e` (PR 5): `bip-p521-schnorr/reference.py` and `test-vectors.csv`.
->
-> I modified `reference.py` in two ways and re-ran the 27 vectors.
->
-> 1. `decode_point` ignores reserved bits 1–6 of byte 0: 27 of 27 still pass.
-> 2. `s` is read as its low 521 bits: 27 of 27 still pass, and a valid signature with `s + 2^521` or
->    `s + 2^527` is accepted.
->
-> Rows #6 and #11 (reserved bit set) do not catch (1) because the challenge hashes the raw `r` and `pk`
-> bytes. The relaxed verifier computes a different `e` and rejects anyway. A row that catches it has to
-> be signed over the non-canonical bytes.
->
-> Attached: 19 rows in the CSV's format (reserved bits 1–6 of the public key, the same for R, and
-> `s + 2^b` for b = 521..527). The unmodified reference rejects all 19. The relaxed verifier accepts
-> all 19. Scripts: [link]
->
-> libsecp521r1 at `0b8f672835` rejects all 19, and agrees with `reference.py` on 20,088 random
-> cases that include such encodings. Not tested: the Core, rbitcoin and libbitcoin branches. I have
-> not found an implementation that accepts these.
->
-> If useful I can send a PR against `gen_vectors.py` so that the CSV still regenerates byte for byte.
+Looked at PR 5 at `811d34e` (`bip-p521-schnorr/reference.py` and `test-vectors.csv`).
 
-## W1. Review comment on BitcoinWaystone/bips PR 2
+I changed `reference.py` in two ways and re-ran the 27 vectors:
 
-> **bip-waystone: is control byte 0x50 invalid, or only never assigned?**
->
-> At `e656aab` the rationale says a leaf version "still cannot be 0x50, which would be ambiguous with
-> the annex." The Specification has no rule that rejects it.
->
-> As specified, an output can commit to a leaf with version 0x50, and then:
->
-> - witness `<script> <control block>`: the control block is taken as the annex and the spend fails;
-> - witness `<script> <control block> <annex>`: only the last element is removed, 0x50 is an undefined
->   leaf version, and the spend succeeds.
->
-> If the sentence is a constraint on which versions later soft forks may define, saying so would settle
-> it. If 0x50 is meant to be invalid, the Specification needs the rule.
->
-> Two vectors that differ between the readings (`leaf_version_50`, `leaf_version_50_with_annex`): [link]
+1. `decode_point` ignores reserved bits 1–6 of byte 0. All 27 still pass.
+2. `s` is read as its low 521 bits. All 27 still pass, and a valid signature with `2^521` or
+   `2^527` added to `s` is then accepted.
 
-## W2. Review comment on BitcoinWaystone/bips PR 1
+Rows 6 and 11 (reserved bit set) don't catch the first change, because the challenge hashes the
+raw `r` and `pk` bytes: the relaxed verifier computes a different `e` and rejects anyway. A row
+that catches it has to be signed over the non-canonical bytes.
 
-> **bip-wayscript: SHRINCS component cost for a short signature; scope of the 6,000-byte limit**
->
-> At `411ae09`.
->
-> 1. "A SHRINCS component costs the size of its component signature, which is what remains of *sig*
->    after the hash type byte and the other components' signatures." When *sig* is shorter than the hash
->    type byte plus the fixed-size components, nothing remains. The footnote mentions a cost that is
->    "zero or negative". Is the cost the signed difference, so that the total can be negative and raise
->    the budget, or is it floored at 0? Validity is the same, since such a signature fails in step 3,
->    but the failing rule and the budget differ. With key type 0x43 and a 1-byte signature the first
->    reading gives cost −14 and failure on the *key_data* size; the second gives 181 and failure on the
->    budget. Writing the formula in step 2 would settle it.
->
-> 2. The abstract says the document "allows witness elements of up to 6,000 bytes". The rule limits
->    only elements of the initial stack. The script, control block and annex are not limited, so a
->    7,001-byte annex is valid. Suggest "stack elements" in the abstract.
->
-> Vectors for both (`key_data_43_short_nonempty_sig`, `annex_7001_bytes`): [link]
+Here are 19 rows in the CSV's format that do: reserved bits 1–6 of the public key, the same for
+R, and `s + 2^b` for b = 521..527. The unmodified reference rejects all 19 and each relaxed
+verifier accepts the ones aimed at it.
 
-## W3. Issue on BitcoinWaystone/bips
+- Rows: https://github.com/schnej11/post-quantum-cryptography-bip-proposal/blob/main/waystone-hashstone-comparison/results/out_p521_hs_candidate_vectors.csv
+- Script that makes them: https://github.com/schnej11/post-quantum-cryptography-bip-proposal/blob/main/waystone-hashstone-comparison/scripts/p521_hs_missing_vectors.py
 
-> **Independent Python implementation of P2MR/Wayscript validation with 220 vectors, offered for cross-checking**
->
-> Both drafts list test vectors as to be done. I wrote a Python implementation from the Specification
-> sections (`411ae09`, `e656aab`, `32ad551`; BIP363 at `19e3902`) and 220 vectors (107 valid, 113
-> invalid) covering each item under "Test vectors must include" in bip-wayscript: [link]
->
-> Limits:
->
-> - They have not been run against any other implementation. A misreading of the text would be in both
->   the code and the vectors.
-> - No conditionals, CLTV or CSV. Scripts that use them are refused, not judged.
-> - The SHRINCS vectors depend on `shrincs.py` at the commit above.
->
-> What would help me most: if someone runs them against the Core branch, I would like to know every
-> disagreement. Each vector has the transaction, the prevouts, the expected result and intermediate
-> values (leaf hash, root, per-check cost, message fields, per-component result), so a mismatch can be
-> located.
->
-> I am not asking for these to be merged. If another format (for example Core's
-> `script_assets_test.json`) or licence is easier to use, I can convert. The files are CC0-1.0.
+To be clear, this is not a bug report. libsecp521r1 at `0b8f672835` rejects all 19, and agrees
+with `reference.py` on 20,088 random cases that include these encodings
+(https://github.com/schnej11/post-quantum-cryptography-bip-proposal/tree/main/waystone-hashstone-comparison/c-check).
+I did not run the Core, rbitcoin or libbitcoin branches.
+
+Happy to send a PR against `gen_vectors.py` that adds the rows and keeps the CSV regenerating
+byte for byte, if that's wanted.
+
+## W1
+
+**Is leaf version 0x50 invalid, or just never assigned?**
+
+At `e656aab` the rationale says of the leaf version: "It still cannot be 0x50, which would be
+ambiguous with the annex." I can't find a rule in the Specification that rejects it.
+
+As written, an output can commit to a leaf with version 0x50, and then:
+
+- witness `<script> <control block>`: the control block is taken as the annex, and the spend
+  fails;
+- witness `<script> <control block> <annex>`: only the last element is removed, 0x50 is an
+  undefined leaf version, and the spend succeeds.
+
+If the sentence is meant as a constraint on which versions a later soft fork may define, saying
+so would settle it. If 0x50 is meant to be invalid, the Specification needs the rule.
+
+Two vectors that come out differently under the two readings (`leaf_version_50`,
+`leaf_version_50_with_annex`):
+https://github.com/schnej11/post-quantum-cryptography-bip-proposal/blob/main/wayscript-vectors/test-vectors.json
+
+## W2
+
+**Three small questions on the text: SHRINCS cost for a short signature, the 6,000-byte limit, pushes in unexecuted branches**
+
+At `4e627ca`.
+
+1. "A SHRINCS component costs the size of its component signature, which is what remains of
+   *sig* after the hash type byte and the other components' signatures." When *sig* is shorter
+   than the hash type byte plus the fixed-size components, nothing remains, and the footnote
+   mentions a cost that is "zero or negative". Is the cost the signed difference, or floored at
+   0? Validity is the same either way, since such a signature fails later, but the rule that
+   fails and the budget differ. With key type 0x43 and a 1-byte signature I get cost −14 and a
+   failure on the *key_data* size under the first reading, and cost 181 and a budget failure
+   under the second. Writing the formula into step 2 would settle it.
+
+2. The abstract says the document "allows witness elements of up to 6,000 bytes". The rule
+   limits elements of the initial stack only. The script, control block and annex aren't
+   limited, so a 7,001-byte annex is valid. Maybe "stack elements" in the abstract.
+
+3. "The 520-byte limit on pushes in the script is unchanged" doesn't say whether a push in an
+   unexecuted branch counts. Bitcoin Core applies the limit there too, and I assumed the same,
+   but a reader working from the text alone could go the other way, and the two readings give
+   different validity.
+
+Vectors for each (`key_data_43_short_nonempty_sig`, `annex_7001_bytes`,
+`cond_unexecuted_push_521`):
+https://github.com/schnej11/post-quantum-cryptography-bip-proposal/blob/main/wayscript-vectors/test-vectors.json
+
+## W3
+
+Title: **Python implementation of P2MR/Wayscript validation with 556 test vectors, for cross-checking**
+
+Both drafts list test vectors as still to do. I wrote a Python implementation from the
+Specification sections (bip-wayscript at `411ae09`, bip-waystone at `e656aab`, the secp521r1
+draft at `32ad551`, BIP 363 at `19e3902`) and 556 vectors, 255 valid and 301 invalid, covering
+each item under "Test vectors must include" in bip-wayscript and the BIP 342 opcodes:
+
+https://github.com/schnej11/post-quantum-cryptography-bip-proposal/tree/main/wayscript-vectors
+
+I checked the diff from `411ae09` to the current `4e627ca` and saw only rationale changes, so I
+believe the vectors still apply.
+
+What they are worth:
+
+- A second implementation written separately agrees on all 556, including every signature
+  message. Of 252 deliberate one-rule changes to it, the vectors catch 241; the README lists
+  the other 11 and why no vector can tell them apart.
+- Neither implementation has been run against the Core branch. Both use your secp521r1
+  reference and `shrincs.py` for signature checks, so a mistake there would not show up.
+- Where the text was silent I followed Bitcoin Core's P2WSH behaviour. The README lists those
+  places.
+
+What would help most: if someone runs them against the Core branch, I'd like to hear about
+every disagreement. Each vector carries the transaction, the prevouts, the expected result and
+intermediate values (leaf hash, root, cost per check, message fields, result per component), so
+a mismatch should be easy to place.
+
+I'm not asking for these to be merged. If another format (Core's `script_assets_test.json`,
+say) is easier to use, I can convert. The files are CC0-1.0.
