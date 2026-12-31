@@ -6,9 +6,7 @@ WARNING: This implementation is for demonstration purposes only and must not
 be used in production. It is slow and not constant time.
 
 It follows the "Specification" sections of the two documents step by step.
-Only part of the BIP342 opcode set is implemented (see IMPLEMENTED_OPCODES).
-A script that contains any other opcode raises NotImplementedError: such a
-script is never reported as valid or invalid.
+Every opcode of BIP342 is implemented.
 
 The secp521r1 and SHRINCS schemes are the unmodified upstream reference
 implementations in upstream/. BIP340 is implemented here.
@@ -43,6 +41,71 @@ def sha256(b: bytes) -> bytes:
 def tagged_hash(tag: str, msg: bytes) -> bytes:
     tag_hash = sha256(tag.encode())
     return sha256(tag_hash + tag_hash + msg)
+
+
+# RIPEMD-160, for OP_RIPEMD160 and OP_HASH160. hashlib provides it only if the
+# underlying library does, so it is implemented here.
+_RMD_WORD_L = [
+    0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
+    7, 4, 13, 1, 10, 6, 15, 3, 12, 0, 9, 5, 2, 14, 11, 8,
+    3, 10, 14, 4, 9, 15, 8, 1, 2, 7, 0, 6, 13, 11, 5, 12,
+    1, 9, 11, 10, 0, 8, 12, 4, 13, 3, 7, 15, 14, 5, 6, 2,
+    4, 0, 5, 9, 7, 12, 2, 10, 14, 1, 3, 8, 11, 6, 15, 13]
+_RMD_WORD_R = [
+    5, 14, 7, 0, 9, 2, 11, 4, 13, 6, 15, 8, 1, 10, 3, 12,
+    6, 11, 3, 7, 0, 13, 5, 10, 14, 15, 8, 12, 4, 9, 1, 2,
+    15, 5, 1, 3, 7, 14, 6, 9, 11, 8, 12, 2, 10, 0, 4, 13,
+    8, 6, 4, 1, 3, 11, 15, 0, 5, 12, 2, 13, 9, 7, 10, 14,
+    12, 15, 10, 4, 1, 5, 8, 7, 6, 2, 13, 14, 0, 3, 9, 11]
+_RMD_ROT_L = [
+    11, 14, 15, 12, 5, 8, 7, 9, 11, 13, 14, 15, 6, 7, 9, 8,
+    7, 6, 8, 13, 11, 9, 7, 15, 7, 12, 15, 9, 11, 7, 13, 12,
+    11, 13, 6, 7, 14, 9, 13, 15, 14, 8, 13, 6, 5, 12, 7, 5,
+    11, 12, 14, 15, 14, 15, 9, 8, 9, 14, 5, 6, 8, 6, 5, 12,
+    9, 15, 5, 11, 6, 8, 13, 12, 5, 12, 13, 14, 11, 8, 5, 6]
+_RMD_ROT_R = [
+    8, 9, 9, 11, 13, 15, 15, 5, 7, 7, 8, 11, 14, 14, 12, 6,
+    9, 13, 15, 7, 12, 8, 9, 11, 7, 7, 12, 7, 6, 15, 13, 11,
+    9, 7, 15, 11, 8, 6, 6, 14, 12, 13, 5, 14, 13, 13, 7, 5,
+    15, 5, 8, 11, 14, 14, 6, 14, 6, 9, 12, 9, 12, 5, 15, 8,
+    8, 5, 12, 9, 12, 5, 14, 6, 8, 13, 6, 5, 15, 13, 11, 11]
+_RMD_K_L = [0x00000000, 0x5a827999, 0x6ed9eba1, 0x8f1bbcdc, 0xa953fd4e]
+_RMD_K_R = [0x50a28be6, 0x5c4dd124, 0x6d703ef3, 0x7a6d76e9, 0x00000000]
+
+
+def _rmd_f(rnd: int, x: int, y: int, z: int) -> int:
+    if rnd == 0:
+        return x ^ y ^ z
+    if rnd == 1:
+        return (x & y) | (~x & z)
+    if rnd == 2:
+        return (x | ~y) ^ z
+    if rnd == 3:
+        return (x & z) | (y & ~z)
+    return x ^ (y | ~z)
+
+
+def _rol32(x: int, n: int) -> int:
+    x &= 0xffffffff
+    return ((x << n) | (x >> (32 - n))) & 0xffffffff
+
+
+def ripemd160(b: bytes) -> bytes:
+    h = [0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476, 0xc3d2e1f0]
+    padded = b + b"\x80" + bytes((55 - len(b)) % 64) + (8 * len(b)).to_bytes(8, "little")
+    for off in range(0, len(padded), 64):
+        x = [int.from_bytes(padded[off + 4 * i:off + 4 * i + 4], "little") for i in range(16)]
+        al, bl, cl, dl, el = h
+        ar, br, cr, dr, er = h
+        for j in range(80):
+            rnd = j // 16
+            t = _rol32(al + _rmd_f(rnd, bl, cl, dl) + x[_RMD_WORD_L[j]] + _RMD_K_L[rnd], _RMD_ROT_L[j]) + el
+            al, el, dl, cl, bl = el, dl, _rol32(cl, 10), bl, t & 0xffffffff
+            t = _rol32(ar + _rmd_f(4 - rnd, br, cr, dr) + x[_RMD_WORD_R[j]] + _RMD_K_R[rnd], _RMD_ROT_R[j]) + er
+            ar, er, dr, cr, br = er, dr, _rol32(cr, 10), br, t & 0xffffffff
+        h = [(h[1] + cl + dr) & 0xffffffff, (h[2] + dl + er) & 0xffffffff, (h[3] + el + ar) & 0xffffffff,
+             (h[4] + al + br) & 0xffffffff, (h[0] + bl + cr) & 0xffffffff]
+    return b"".join(v.to_bytes(4, "little") for v in h)
 
 
 def compact_size(n: int) -> bytes:
@@ -475,10 +538,23 @@ OP_1NEGATE = 0x4f
 OP_1 = 0x51
 OP_16 = 0x60
 OP_NOP = 0x61
+OP_IF = 0x63
+OP_NOTIF = 0x64
+OP_VERIF = 0x65
+OP_VERNOTIF = 0x66
+OP_ELSE = 0x67
+OP_ENDIF = 0x68
 OP_VERIFY = 0x69
+OP_RETURN = 0x6a
 OP_TOALTSTACK = 0x6b
 OP_FROMALTSTACK = 0x6c
 OP_2DROP = 0x6d
+OP_2DUP = 0x6e
+OP_3DUP = 0x6f
+OP_2OVER = 0x70
+OP_2ROT = 0x71
+OP_2SWAP = 0x72
+OP_IFDUP = 0x73
 OP_DEPTH = 0x74
 OP_DROP = 0x75
 OP_DUP = 0x76
@@ -492,23 +568,50 @@ OP_TUCK = 0x7d
 OP_SIZE = 0x82
 OP_EQUAL = 0x87
 OP_EQUALVERIFY = 0x88
+OP_1ADD = 0x8b
+OP_1SUB = 0x8c
+OP_NEGATE = 0x8f
+OP_ABS = 0x90
+OP_NOT = 0x91
+OP_0NOTEQUAL = 0x92
+OP_ADD = 0x93
+OP_SUB = 0x94
+OP_BOOLAND = 0x9a
+OP_BOOLOR = 0x9b
 OP_NUMEQUAL = 0x9c
 OP_NUMEQUALVERIFY = 0x9d
+OP_NUMNOTEQUAL = 0x9e
+OP_LESSTHAN = 0x9f
+OP_GREATERTHAN = 0xa0
+OP_LESSTHANOREQUAL = 0xa1
+OP_GREATERTHANOREQUAL = 0xa2
+OP_MIN = 0xa3
+OP_MAX = 0xa4
+OP_WITHIN = 0xa5
+OP_RIPEMD160 = 0xa6
+OP_SHA1 = 0xa7
+OP_SHA256 = 0xa8
+OP_HASH160 = 0xa9
+OP_HASH256 = 0xaa
 OP_CODESEPARATOR = 0xab
 OP_CHECKSIG = 0xac
 OP_CHECKSIGVERIFY = 0xad
 OP_CHECKMULTISIG = 0xae
 OP_CHECKMULTISIGVERIFY = 0xaf
+OP_NOP1 = 0xb0
+OP_CHECKLOCKTIMEVERIFY = 0xb1
+OP_CHECKSEQUENCEVERIFY = 0xb2
+OP_NOP4 = 0xb3
+OP_NOP5 = 0xb4
+OP_NOP6 = 0xb5
+OP_NOP7 = 0xb6
+OP_NOP8 = 0xb7
+OP_NOP9 = 0xb8
+OP_NOP10 = 0xb9
 OP_CHECKSIGADD = 0xba
+OP_INVALIDOPCODE = 0xff
 
 OPCODE_NAMES = {v: k for k, v in list(globals().items()) if k.startswith("OP_") and isinstance(v, int)}
-
-IMPLEMENTED_OPCODES = (
-    set(range(0x00, 0x4f + 1)) | set(range(OP_1, OP_16 + 1)) |
-    {OP_NOP, OP_VERIFY, OP_TOALTSTACK, OP_FROMALTSTACK, OP_2DROP, OP_DEPTH, OP_DROP, OP_DUP, OP_NIP,
-     OP_OVER, OP_PICK, OP_ROLL, OP_ROT, OP_SWAP, OP_TUCK, OP_SIZE, OP_EQUAL, OP_EQUALVERIFY,
-     OP_NUMEQUAL, OP_NUMEQUALVERIFY, OP_CODESEPARATOR, OP_CHECKSIG, OP_CHECKSIGVERIFY,
-     OP_CHECKMULTISIG, OP_CHECKMULTISIGVERIFY, OP_CHECKSIGADD})
 
 # BIP342: 80, 98, 126-129, 131-134, 137-138, 141-142, 149-153, 187-254.
 OP_SUCCESS = ({80, 98} | set(range(126, 130)) | set(range(131, 135)) | {137, 138, 141, 142} |
@@ -517,6 +620,48 @@ OP_SUCCESS = ({80, 98} | set(range(126, 130)) | set(range(131, 135)) | {137, 138
 MAX_PUSH_SIZE = 520           # also the threshold above which an element is a large element
 MAX_INITIAL_ELEMENT_SIZE = 6000
 MAX_STACK_SIZE = 1000
+
+# Every byte value is a push, an OP_SUCCESSx or one of the named opcodes.
+assert set(range(OP_PUSHDATA4 + 1)) | set(range(OP_1, OP_16 + 1)) | OP_SUCCESS | set(OPCODE_NAMES) == set(range(256))
+assert not OP_SUCCESS & set(OPCODE_NAMES)
+
+UNARY_NUMERIC = {
+    OP_1ADD: lambda a: a + 1,
+    OP_1SUB: lambda a: a - 1,
+    OP_NEGATE: lambda a: -a,
+    OP_ABS: lambda a: abs(a),
+    OP_NOT: lambda a: int(a == 0),
+    OP_0NOTEQUAL: lambda a: int(a != 0),
+}
+# a is the second element from the top, b the top element.
+BINARY_NUMERIC = {
+    OP_ADD: lambda a, b: a + b,
+    OP_SUB: lambda a, b: a - b,
+    OP_BOOLAND: lambda a, b: int(a != 0 and b != 0),
+    OP_BOOLOR: lambda a, b: int(a != 0 or b != 0),
+    OP_NUMEQUAL: lambda a, b: int(a == b),
+    OP_NUMEQUALVERIFY: lambda a, b: int(a == b),
+    OP_NUMNOTEQUAL: lambda a, b: int(a != b),
+    OP_LESSTHAN: lambda a, b: int(a < b),
+    OP_GREATERTHAN: lambda a, b: int(a > b),
+    OP_LESSTHANOREQUAL: lambda a, b: int(a <= b),
+    OP_GREATERTHANOREQUAL: lambda a, b: int(a >= b),
+    OP_MIN: lambda a, b: min(a, b),
+    OP_MAX: lambda a, b: max(a, b),
+}
+HASH_OPCODES = {
+    OP_RIPEMD160: ripemd160,
+    OP_SHA1: lambda b: hashlib.sha1(b).digest(),
+    OP_SHA256: sha256,
+    OP_HASH160: lambda b: ripemd160(sha256(b)),
+    OP_HASH256: lambda b: sha256(sha256(b)),
+}
+
+LOCKTIME_THRESHOLD = 500000000              # BIP65
+SEQUENCE_FINAL = 0xffffffff
+SEQUENCE_LOCKTIME_DISABLE_FLAG = 1 << 31    # BIP68, BIP112
+SEQUENCE_LOCKTIME_TYPE_FLAG = 1 << 22
+SEQUENCE_LOCKTIME_MASK = 0x0000ffff
 
 
 def push_data(data: bytes) -> bytes:
@@ -547,10 +692,10 @@ def scriptnum_encode(n: int) -> bytes:
     return bytes(out)
 
 
-def scriptnum_decode(b: bytes) -> int:
-    """CScriptNum of at most 4 bytes. Minimal encoding is not required at
-    consensus (MINIMALDATA is a policy rule)."""
-    if len(b) > 4:
+def scriptnum_decode(b: bytes, max_size: int = 4) -> int:
+    """CScriptNum of at most max_size bytes. Minimal encoding is not required
+    at consensus (MINIMALDATA is a policy rule)."""
+    if len(b) > max_size:
         raise ScriptFailure("NUM_OVERFLOW")
     if not b:
         return 0
@@ -710,26 +855,83 @@ class _Interpreter:
         entry["result"] = "successful check" if sig else "failed check"
         return bool(sig)
 
+    def check_lock_time(self, lock_time: int) -> bool:
+        """BIP65."""
+        tx_lock_time = self.tx.locktime
+        if (tx_lock_time < LOCKTIME_THRESHOLD) != (lock_time < LOCKTIME_THRESHOLD):
+            return False
+        if lock_time > tx_lock_time:
+            return False
+        return self.tx.vin[self.index].sequence != SEQUENCE_FINAL
+
+    def check_sequence(self, sequence: int) -> bool:
+        """BIP112. sequence does not have the disable flag set."""
+        tx_sequence = self.tx.vin[self.index].sequence
+        if self.tx.version < 2:
+            return False
+        if tx_sequence & SEQUENCE_LOCKTIME_DISABLE_FLAG:
+            return False
+        mask = SEQUENCE_LOCKTIME_TYPE_FLAG | SEQUENCE_LOCKTIME_MASK
+        if (tx_sequence & mask < SEQUENCE_LOCKTIME_TYPE_FLAG) != (sequence & mask < SEQUENCE_LOCKTIME_TYPE_FLAG):
+            return False
+        return sequence & mask <= tx_sequence & mask
+
     def run(self, ops):
         st = self.stack
+        # One entry per open OP_IF/OP_NOTIF: whether its current branch is
+        # selected. An opcode is executed if every entry is True.
+        cond = []
         for pos, (op, data) in enumerate(ops):
             name = OPCODE_NAMES.get(op, "0x%02x" % op)
-            if data is not None:
-                if len(data) > MAX_PUSH_SIZE:
-                    raise ScriptFailure("PUSH_SIZE")
+            executed = all(cond)
+            # Rules that apply to every decoded opcode, executed or not.
+            if data is not None and len(data) > MAX_PUSH_SIZE:
+                raise ScriptFailure("PUSH_SIZE")
+            if op in (OP_VERIF, OP_VERNOTIF):
+                raise ScriptFailure("BAD_OPCODE")
+            # Conditionals.
+            if op in (OP_IF, OP_NOTIF):
+                selected = False
+                if executed:
+                    if not st:
+                        raise ScriptFailure("UNBALANCED_CONDITIONAL")
+                    self.no_large(st[-1])
+                    # BIP342: the argument must be exactly the empty vector or 0x01.
+                    if st[-1] not in (b"", b"\x01"):
+                        raise ScriptFailure("MINIMALIF")
+                    selected = (st.pop() == b"\x01") == (op == OP_IF)
+                cond.append(selected)
+            elif op == OP_ELSE:
+                if not cond:
+                    raise ScriptFailure("UNBALANCED_CONDITIONAL")
+                cond[-1] = not cond[-1]
+            elif op == OP_ENDIF:
+                if not cond:
+                    raise ScriptFailure("UNBALANCED_CONDITIONAL")
+                cond.pop()
+            elif not executed:
+                pass
+            # Pushes.
+            elif data is not None:
                 st.append(data)
             elif op == OP_1NEGATE:
                 st.append(scriptnum_encode(-1))
             elif OP_1 <= op <= OP_16:
                 st.append(scriptnum_encode(op - OP_1 + 1))
-            elif op == OP_NOP:
+            # Opcodes without operands.
+            elif op in (OP_NOP, OP_NOP1, OP_NOP4, OP_NOP5, OP_NOP6, OP_NOP7, OP_NOP8, OP_NOP9, OP_NOP10):
                 pass
-            elif op == OP_VERIFY:
-                self.need(1)
-                self.no_large(st[-1])
-                if not cast_to_bool(st[-1]):
-                    raise ScriptFailure("VERIFY")
-                st.pop()
+            elif op == OP_RETURN:
+                raise ScriptFailure("OP_RETURN")
+            elif op == OP_INVALIDOPCODE:
+                raise ScriptFailure("BAD_OPCODE")
+            elif op in (OP_CHECKMULTISIG, OP_CHECKMULTISIGVERIFY):
+                raise ScriptFailure("DISABLED_OPCODE")
+            elif op == OP_CODESEPARATOR:
+                self.codesep_pos = pos
+            elif op == OP_DEPTH:
+                st.append(scriptnum_encode(len(st)))
+            # Stack opcodes. Large-element table: "none".
             elif op == OP_TOALTSTACK:
                 self.need(1)
                 self.alt.append(st.pop())
@@ -737,26 +939,44 @@ class _Interpreter:
                 if not self.alt:
                     raise ScriptFailure("STACK_UNDERFLOW")
                 st.append(self.alt.pop())
+            elif op == OP_DROP:
+                self.need(1)
+                st.pop()
             elif op == OP_2DROP:
                 self.need(2)
                 st.pop()
                 st.pop()
-            elif op == OP_DEPTH:
-                st.append(scriptnum_encode(len(st)))
-            elif op == OP_DROP:
-                self.need(1)
-                st.pop()
-            elif op == OP_DUP:
-                self.need(1)
-                self.no_large(st[-1])
-                st.append(st[-1])
             elif op == OP_NIP:
                 self.need(2)
                 del st[-2]
+            elif op == OP_SWAP:
+                self.need(2)
+                st[-1], st[-2] = st[-2], st[-1]
+            elif op == OP_ROT:
+                self.need(3)
+                st.append(st.pop(-3))
+            elif op == OP_2SWAP:
+                # x1 x2 x3 x4 -> x3 x4 x1 x2
+                self.need(4)
+                st[-4:] = st[-2:] + st[-4:-2]
+            elif op == OP_2ROT:
+                # x1 x2 x3 x4 x5 x6 -> x3 x4 x5 x6 x1 x2
+                self.need(6)
+                st[-6:] = st[-4:] + st[-6:-4]
+            # Stack opcodes that copy.
+            elif op == OP_TUCK:
+                self.need(2)
+                self.no_large(st[-1])
+                st.insert(-2, st[-1])
             elif op == OP_OVER:
                 self.need(2)
                 self.no_large(st[-2])
                 st.append(st[-2])
+            elif op == OP_2OVER:
+                # x1 x2 x3 x4 -> x1 x2 x3 x4 x1 x2
+                self.need(4)
+                self.no_large(st[-3], st[-4])
+                st.extend(st[-4:-2])
             elif op in (OP_PICK, OP_ROLL):
                 self.need(2)
                 self.no_large(st[-1])
@@ -768,17 +988,32 @@ class _Interpreter:
                     st.append(st[-1 - n])
                 else:
                     st.append(st.pop(-1 - n))
-            elif op == OP_ROT:
-                self.need(3)
-                st.append(st.pop(-3))
-            elif op == OP_SWAP:
-                self.need(2)
-                st[-1], st[-2] = st[-2], st[-1]
-            elif op == OP_TUCK:
-                self.need(2)
+            # Any other opcode: any operand.
+            elif op == OP_DUP:
+                self.need(1)
                 self.no_large(st[-1])
-                st.insert(-2, st[-1])
+                st.append(st[-1])
+            elif op == OP_2DUP:
+                self.need(2)
+                self.no_large(st[-1], st[-2])
+                st.extend(st[-2:])
+            elif op == OP_3DUP:
+                self.need(3)
+                self.no_large(st[-1], st[-2], st[-3])
+                st.extend(st[-3:])
+            elif op == OP_IFDUP:
+                self.need(1)
+                self.no_large(st[-1])
+                if cast_to_bool(st[-1]):
+                    st.append(st[-1])
+            elif op == OP_VERIFY:
+                self.need(1)
+                self.no_large(st[-1])
+                if not cast_to_bool(st[-1]):
+                    raise ScriptFailure("VERIFY")
+                st.pop()
             elif op == OP_SIZE:
+                # Exempt from the large-element rule.
                 self.need(1)
                 st.append(scriptnum_encode(len(st[-1])))
             elif op in (OP_EQUAL, OP_EQUALVERIFY):
@@ -790,21 +1025,56 @@ class _Interpreter:
                     st.append(b"\x01" if a == b else b"")
                 elif a != b:
                     raise ScriptFailure("EQUALVERIFY")
-            elif op in (OP_NUMEQUAL, OP_NUMEQUALVERIFY):
+            elif op in UNARY_NUMERIC:
+                self.need(1)
+                self.no_large(st[-1])
+                a = scriptnum_decode(st[-1])
+                st.pop()
+                st.append(scriptnum_encode(UNARY_NUMERIC[op](a)))
+            elif op in BINARY_NUMERIC:
                 self.need(2)
                 self.no_large(st[-1], st[-2])
-                b = scriptnum_decode(st[-1])
                 a = scriptnum_decode(st[-2])
+                b = scriptnum_decode(st[-1])
                 st.pop()
                 st.pop()
-                if op == OP_NUMEQUAL:
-                    st.append(b"\x01" if a == b else b"")
-                elif a != b:
+                result = BINARY_NUMERIC[op](a, b)
+                if op != OP_NUMEQUALVERIFY:
+                    st.append(scriptnum_encode(result))
+                elif not result:
                     raise ScriptFailure("NUMEQUALVERIFY")
-            elif op == OP_CODESEPARATOR:
-                self.codesep_pos = pos
-            elif op in (OP_CHECKMULTISIG, OP_CHECKMULTISIGVERIFY):
-                raise ScriptFailure("DISABLED_OPCODE")
+            elif op == OP_WITHIN:
+                # x min max -> min <= x < max
+                self.need(3)
+                self.no_large(st[-1], st[-2], st[-3])
+                x = scriptnum_decode(st[-3])
+                lo = scriptnum_decode(st[-2])
+                hi = scriptnum_decode(st[-1])
+                del st[-3:]
+                st.append(b"\x01" if lo <= x < hi else b"")
+            elif op in HASH_OPCODES:
+                self.need(1)
+                self.no_large(st[-1])
+                st.append(HASH_OPCODES[op](st.pop()))
+            elif op == OP_CHECKLOCKTIMEVERIFY:
+                # BIP65: the operand is a number of up to 5 bytes and stays on the stack.
+                self.need(1)
+                self.no_large(st[-1])
+                lock_time = scriptnum_decode(st[-1], 5)
+                if lock_time < 0:
+                    raise ScriptFailure("NEGATIVE_LOCKTIME")
+                if not self.check_lock_time(lock_time):
+                    raise ScriptFailure("UNSATISFIED_LOCKTIME")
+            elif op == OP_CHECKSEQUENCEVERIFY:
+                # BIP112: as above; an operand with the disable flag set makes the opcode a NOP.
+                self.need(1)
+                self.no_large(st[-1])
+                sequence = scriptnum_decode(st[-1], 5)
+                if sequence < 0:
+                    raise ScriptFailure("NEGATIVE_LOCKTIME")
+                if not sequence & SEQUENCE_LOCKTIME_DISABLE_FLAG and not self.check_sequence(sequence):
+                    raise ScriptFailure("UNSATISFIED_LOCKTIME")
+            # Signature opcodes: exempt from the large-element rule.
             elif op in (OP_CHECKSIG, OP_CHECKSIGVERIFY):
                 self.need(2)
                 pubkey = st.pop()
@@ -827,6 +1097,8 @@ class _Interpreter:
                 raise AssertionError("unreachable")
             if len(st) + len(self.alt) > MAX_STACK_SIZE:
                 raise ScriptFailure("STACK_SIZE")
+        if cond:
+            raise ScriptFailure("UNBALANCED_CONDITIONAL")
 
 
 def execute_wayscript(tx, spent_outputs, index, script, k0, merkle_path, initial_stack, trace):
@@ -834,9 +1106,6 @@ def execute_wayscript(tx, spent_outputs, index, script, k0, merkle_path, initial
     Raises ScriptFailure on failure and _Success on OP_SUCCESSx."""
     # BIP342 step 2: decode; OP_SUCCESSx succeeds before any later rule.
     ops = decode_script(script)
-    for op, _ in ops:
-        if op not in IMPLEMENTED_OPCODES:
-            raise NotImplementedError("opcode 0x%02x is not implemented" % op)
     # BIP342 step 3, with 6000 bytes in place of the 520-byte element limit.
     if len(initial_stack) > MAX_STACK_SIZE:
         raise ScriptFailure("STACK_SIZE")
@@ -918,6 +1187,25 @@ def _selftest() -> bool:
     import io
 
     ok = True
+
+    # RIPEMD-160: vectors of the RIPEMD-160 publication, and hashlib where it has the function.
+    rmd = [(b"", "9c1185a5c5e9fc54612808977ee8f548b2258d31"),
+           (b"a", "0bdc9d2d256b3ee9daae347be6f4dc835a467ffe"),
+           (b"abc", "8eb208f7e05d987a9b044a8e98c6b087f15a0bfc"),
+           (b"message digest", "5d0689ef49d2fae572b881b123a85ffa21595f36"),
+           (b"abcdefghijklmnopqrstuvwxyz", "f71c27109c692c1b56bbdceb5b9d2865b3708dbc"),
+           (b"abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq", "12a053384a9c0c88e405a06c27dcf49ada62eb2b"),
+           (b"1234567890" * 8, "9b752e45573d4b39f4dbd3323cab82bf63326bfb")]
+    good = all(ripemd160(msg).hex() == digest for msg, digest in rmd)
+    try:
+        for n in (0, 1, 55, 56, 63, 64, 65, 119, 120, 520):
+            msg = bytes(i % 251 for i in range(n))
+            good = good and hashlib.new("ripemd160", msg).digest() == ripemd160(msg)
+        note = ", compared with hashlib"
+    except ValueError:
+        note = ""
+    print("RIPEMD-160: %d vectors %s%s" % (len(rmd), "passed" if good else "FAILED", note))
+    ok = ok and good
 
     # BIP340: official test vectors.
     n = 0
