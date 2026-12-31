@@ -1,0 +1,47 @@
+0   file=True ref=1 C=1  ok  secret key 3, zero aux, 32-byte zero message
+1   file=True ref=1 C=1  ok  random key, 32-byte message
+2   file=True ref=1 C=1  ok  secret key n-1, empty message
+3   file=True ref=1 C=1  ok  1-byte message
+4   file=True ref=1 C=1  ok  100-byte message
+5   file=False ref=0 C=0  ok  public key parity bit flipped
+6   file=False ref=0 C=0  ok  public key reserved bit set
+7   file=False ref=0 C=0  ok  public key x = p (not a field element)
+8   file=False ref=0 C=0  ok  public key x not on curve
+9   file=False ref=0 C=0  ok  message altered
+10  file=False ref=0 C=0  ok  R parity bit flipped
+11  file=False ref=0 C=0  ok  R reserved bit set
+12  file=False ref=0 C=0  ok  R x not on curve
+13  file=False ref=0 C=0  ok  R x = p
+14  file=False ref=0 C=0  ok  s + n (same s mod n)
+15  file=False ref=0 C=0  ok  s = n
+16  file=False ref=0 C=0  ok  signature one byte short
+17  file=False ref=0 C=0  ok  public key x = 0 (a curve point), signature by another key
+18  file=False ref=0 C=0  ok  R with x = 0, s = e*d
+19  file=False ref=0 C=0  ok  public key in 67-byte compressed SEC1 encoding
+20  file=False ref=0 C=0  ok  signature one byte too long
+21  file=False ref=0 C=0  ok  public key x = p with the parity bit set
+22  file=False ref=0 C=0  ok  s = 0
+23  file=True ref=1 C=1  ok  libp521 packed66 example: secret key 3, aux 4
+24  file=False ref=0 C=0  ok  s = 2^521 - 1
+25  file=False ref=0 C=0  ok  R x = p with the parity bit set
+26  file=False ref=0 C=0  ok  public key x = 0 with the parity bit set (a curve point), signature by another key
+27  file=False ref=0 C=0  ok  public key reserved bit 1 set
+28  file=False ref=0 C=0  ok  public key reserved bit 2 set
+29  file=False ref=0 C=0  ok  public key reserved bit 3 set
+30  file=False ref=0 C=0  ok  public key reserved bit 4 set
+31  file=False ref=0 C=0  ok  public key reserved bit 5 set
+32  file=False ref=0 C=0  ok  public key reserved bit 6 set
+33  file=False ref=0 C=0  ok  R reserved bit 1 set
+34  file=False ref=0 C=0  ok  R reserved bit 2 set
+35  file=False ref=0 C=0  ok  R reserved bit 3 set
+36  file=False ref=0 C=0  ok  R reserved bit 4 set
+37  file=False ref=0 C=0  ok  R reserved bit 5 set
+38  file=False ref=0 C=0  ok  R reserved bit 6 set
+39  file=False ref=0 C=0  ok  s + 2^521 (s unchanged in its low 521 bits)
+40  file=False ref=0 C=0  ok  s + 2^522 (s unchanged in its low 521 bits)
+41  file=False ref=0 C=0  ok  s + 2^523 (s unchanged in its low 521 bits)
+42  file=False ref=0 C=0  ok  s + 2^524 (s unchanged in its low 521 bits)
+43  file=False ref=0 C=0  ok  s + 2^525 (s unchanged in its low 521 bits)
+44  file=False ref=0 C=0  ok  s + 2^526 (s unchanged in its low 521 bits)
+45  file=False ref=0 C=0  ok  s + 2^527 (s unchanged in its low 521 bits)
+rows with a mismatch: 0

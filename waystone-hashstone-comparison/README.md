@@ -1,5 +1,8 @@
 # Waystone/Wayscript vs Hashstone (tapscript-c2): technical comparison and P-521 Schnorr differential
 
+Licence: CC0-1.0 for the text, scripts and results in this directory. Files fetched by
+`fetch_sources.sh` keep the licences their authors gave them and are not redistributed here.
+
 All results below were produced from the following revisions, read with `git show <ref>:<path>` and
 copied into this directory before anything was run.
 
@@ -19,7 +22,7 @@ identical in `pr/4` and `pr/5`. Both proposals pin BIP363 to the same commit, `1
 Contents: [A. Parameter table](#a-consensus-parameters-side-by-side) ·
 [B. P-521 differential](#b-p-521-schnorr-differential) ·
 [C. Edge cases](#c-edge-case-probing-of-the-two-p-521-reference-verifiers) ·
-[D. Hashstone vectors under Wayscript](#d-hashstone-tapscript-c2-vectors-under-the-wayscript-rules) ·
+[D. Hashstone vectors under Wayscript](#d-hashstone-vectors-under-the-wayscript-rules) ·
 [E. Findings](#e-findings-worth-reporting) ·
 [F. Reproduction](#f-reproduction)
 
@@ -309,54 +312,19 @@ challenge; `s + k·n` and random s, never `s + j·2^521`).
 (`out_p521_hs_candidate_vectors.csv`): reserved bits 1–6 of the public key, reserved bits 1–6 of R
 (each with the challenge computed over those bytes), and `s + 2^b` for b = 521..527. All 19 are
 rejected by the unmodified `reference.py` and accepted by a relaxed verifier that passes all 27
-published vectors (`out_p521_hs_candidate_vectors.log`). Whether libsecp521r1 is strict on these
-was not tested here (no C build).
+published vectors (`out_p521_hs_candidate_vectors.log`). libsecp521r1 at commit `0b8f672835`, the commit the BIP cites, rejects all 19 and agrees with
+`reference.py` on all 27 published rows (`c-check/out_vectors.txt`). The checks are at
+`p521/src/eckey_impl.h:29` (reserved bits) and `p521/src/modules/schnorrsig/main_impl.h:118`
+(scalar overflow). So this is a gap in the vectors only; no implementation examined accepts these
+encodings.
 
 ---
 
-## D. Hashstone tapscript-c2 vectors under the Wayscript rules
+## D. Hashstone vectors under the Wayscript rules
 
-Two readings (`c2_under_wayscript.py`, output `out_c2_under_wayscript.txt`; structure dump in
-`c2_vectors_dump.txt`).
-
-### D.1 As serialized: 84 of 200 vectors change outcome
-
-| Vectors | Hashstone | Waystone | Reason |
-|---|---|---|---|
-| **73** P2TR vectors with a 0xc2 leaf and `failure` (#3–7, 11, 14–17, 20–23, 25, 30, 31, 33–36, 38, 40, 42, 44, 45, 67, 69, 75–77, 98, 104–113, 116, 118, 120, 122, 124, 126, 127, 129, 131, 132, 134, 137, 139, 140, 150, 157, 160, 162–164, 166–168, 173, 176, 178, 179, 184, 185, 193, 194) | invalid | **valid** | Wayscript applies "only to script path spends of P2MR outputs". Leaf version 0xc2 in P2TR stays undefined, and BIP341 makes such a spend valid without running the script. |
-| **11** P2MR vectors with `success` (#86, 87, 89, 90, 92, 95, 96, 195–198) | valid | **invalid** | Control byte 0xc3. Waystone: "Let *v = c[0]*" → leaf hash over 0xc3, while the output commits to `hash_TapLeaf(0xc2 ‖ …)` (BIP360: "*v = c[0] & 0xfe*") → "If *k_m* ≠ *r*, fail." Recomputed for all 16 `p2mr/` vectors: root matches with v = 0xc2, not with v = 0xc3. |
-| 5 P2MR `failure` vectors (#88, 91, 93, 94, 199) | invalid | invalid | same Merkle failure (a different reason than Hashstone's) |
-| 103 P2TR `success` vectors with leaf 0xc2/0xc4 | valid | valid | undefined leaf version in P2TR |
-| 6 P2TR leaf 0xc0 vectors (#78–82, 114) | 4 valid, 2 invalid | same | BIP342, untouched by both |
-| 2 P2TR parity vectors (#145, 146) | invalid | invalid | BIP341 output-key commitment fails |
-
-Conversely, a Waystone P2MR spend (control byte 0xc2) is invalid under BIP360, whose rule is "the
-last bit of c[0] is unused and must be 1". The two proposals claim the same witness version and
-produce the same scriptPubKey for the same tree, but no P2MR script-path spend is valid under both.
-
-### D.2 Same leaf script and stack, moved into a Waystone P2MR 0xc2 leaf: 79 of 194 change outcome
-
-This is the outcome a wallet would get by reusing a Hashstone script unchanged. 6 vectors are not
-comparable (4 pre-activation, 2 P2TR parity). The structural interpreter never needed to verify a
-signature: in every vector, each check with a non-empty signature is decided by the key's first
-byte alone.
-
-| Count | Direction | Wayscript rule |
-|---|---|---|
-| 39 | invalid → **valid** | First key byte is an **unknown key type**, so any non-empty signature passes at cost 0. Wayscript: "Without the prefix, the first byte of the 32-byte key becomes *t*. If *t* is unknown, any non-empty signature passes the check." Hit by 48-byte SHRINCS keys starting 0x3c/0x3a/0xb7/0x9e, packed66 P-521 keys starting 0x80/0x00, and a 32-byte key starting 0x10: all invalid-signature, bad-hash-type, wrong-length and over-budget vectors (#3–7, 11, 14–17, 20, 33–36, 45, 88, 93, 94, 98, 104–113, 127, 129, 132, 134, 137, 139, 140, 184, 185). |
-| 8 | valid → **invalid** | First key byte is a **defined key type with the wrong key_data length**: "If the byte length of *key_data* does not equal the expected *key_data* size for *t*, fail." #26, 27, 29 (49-byte key starting 0x01), #130 (packed66 key starting 0x01), #37, 39 (33-byte key starting 0x02), #147, 198 (SEC1 key starting 0x03 = secp256k1+secp521r1 hybrid, 66 bytes where 98 are expected). |
-| 26 | valid → **invalid** | **Large-element rule**: hash opcodes (#47, 152–156), `OP_DUP` (#57, 65, 158, 159, 197), `OP_2DUP`/`OP_3DUP` (#58, 59), `OP_OVER`/`OP_2OVER`/`OP_PICK`/`OP_TUCK` (#60–63), `OP_IFDUP` (#64, 171, 172, 174, 175), `OP_EQUAL(VERIFY)` (#161, 165), `OP_VERIFY` (#169, 170) on an element larger than 520 bytes. |
-| 4 | valid → **invalid** | **Push limit stays 520** (#68, 70, 72, and #151 in an unexecuted branch). |
-| 2 | invalid → **valid** | Leaf version 0xc0 is undefined in Waystone P2MR (#80, 81): no execution. |
-| 115 | same | The valid-signature vectors that stay valid do so only because the key's first byte is an unknown type under Wayscript, not because a signature was checked. |
-
-Moves, drops and `OP_SIZE` on large elements (#48–56, 66), a large element left as the final result
-(#71, 177–179), the 6,000/6,001-byte witness limits (#66, 67), 1,001 elements (#77) and
-`OP_SUCCESSx` (#73, 74) come out the same under both rule sets.
-
-Not exercised by any Hashstone vector, so not compared: the +50 budget difference, per-scheme
-costs, the mandatory hash-type byte, the epoch-1 message, and hybrid keys — all sit behind a
-defined key type with correct key_data, which no Hashstone key encoding produces.
+The 200 tapscript-c2 vectors were also read under the Waystone and Wayscript rules, to show where
+the two rule sets differ in effect. The tables are in
+[appendix-vectors-under-other-rules.md](appendix-vectors-under-other-rules.md).
 
 ---
 
@@ -383,7 +351,8 @@ ignores all six reserved bits of a packed66 point, or one that ignores bits 521�
 27 vectors. The second accepts 127 extra encodings of every valid signature (third-party
 malleability and a consensus split against strict implementations). Vectors #6 and #11 cannot
 detect the first because the challenge is over the raw bytes and they reuse a canonical-bytes
-signature. `differential.py` has the same blind spot. 19 candidate rows are in
+signature. `differential.py` does not generate such cases either. libsecp521r1 at `0b8f672835` rejects all
+of them (`c-check/`), so no implementation examined is affected. 19 candidate rows are in
 `out_p521_hs_candidate_vectors.csv`. [Mutants in `p521_mutants.py` with one key; candidates in
 `p521_hs_missing_vectors.py` with another key, each asserted rejected by the reference and accepted
 by the relaxed verifier.]
@@ -403,9 +372,9 @@ with the quoted 4.65–5.95× verification ratio and a charge of 201 the figures
 ### For the Waystone authors
 
 **E.6 Nothing to compare against at script level.** Wayscript's "Reference Implementation" and
-"Test Vectors" sections are "TK". Part D shows the Hashstone vectors exercise none of Wayscript's
+"Test Vectors" sections are "TK". The appendix shows the Hashstone vectors exercise none of Wayscript's
 signature paths; the cases listed in Wayscript's own "Test vectors must include" are the ones that
-matter and do not exist yet.
+matter. A set written against that list is in [`../wayscript-vectors/`](../wayscript-vectors/).
 
 **E.7 (minor) Wrong-length behaviour of *Verify* is outside the P-521 text.** The algorithm types
 its inputs as 66- and 131-byte arrays and has no failure rule for other lengths; the reference
@@ -431,39 +400,31 @@ SHRINCS length formula against BIP363 (548 … 4,615, 5,777), and the vector cou
 
 ## F. Reproduction
 
-Everything runs with the system Python 3 (3.13 used), standard library only. Run from any
-directory; `-I` keeps the interpreter from importing anything out of the working directory.
+Everything except `c-check/` runs with Python 3 and its standard library (3.13 used). `-I` keeps
+the interpreter from importing anything out of the working directory. From this directory:
 
 ```sh
-W=$PWD/work
-S=$PWD/src
-
-# extraction (already done; files are in $W/way, $W/hash, $W/shrincs)
-git -C $S/BitcoinWaystone_bips show pr/3:bip-schnorr-secp521r1/reference.py    > $W/way/reference.py
-git -C $S/BitcoinWaystone_bips show pr/3:bip-schnorr-secp521r1/test-vectors.csv > $W/way/test-vectors.csv
-git -C $S/bitcoin-hashstone_bips show pr/5:bip-p521-schnorr/reference.py        > $W/hash/reference.py
-git -C $S/bitcoin-hashstone_bips show pr/5:bip-p521-schnorr/test-vectors.csv    > $W/hash/test-vectors.csv
-git -C $S/bitcoin-hashstone_bips show pr/5:bip-tapscript-c2/test-vectors.json   > $W/hash/tapscript-c2-test-vectors.json
-# (and the .md files, point-test-vectors.csv, gen_vectors.py, differential.py likewise)
+./fetch_sources.sh                               # fetches the drafts at the commits above into way/ and hash/
 
 # Part B
-python3 -I $W/scripts/p521_differential.py      # ~3 min  -> out_p521_differential.txt
-python3 -I $W/scripts/p521_aux_checks.py        # seconds -> out_p521_aux_checks.txt
-(cd $W/way  && python3 reference.py)            # the Waystone file's own self-test -> out_way_reference_selftest.txt
-(cd $W/hash && python3 gen_vectors.py | diff - test-vectors.csv)
+python3 -I scripts/p521_differential.py          # ~3 min  -> results/out_p521_differential.txt
+python3 -I scripts/p521_aux_checks.py            # seconds -> results/out_p521_aux_checks.txt
+(cd way  && python3 reference.py)                # the Waystone file's own self-test -> results/out_way_reference_selftest.txt
+(cd hash && python3 gen_vectors.py | diff - test-vectors.csv)
 
 # Part C
-python3 -I $W/scripts/p521_edge_cases.py        # ~1 min  -> out_p521_edge_cases.txt
-python3 -I $W/scripts/p521_mutants.py           # ~3 min  -> out_p521_mutants.txt
-python3 -I $W/scripts/p521_hs_missing_vectors.py > out.csv 2> out.log
-                                                # ~1 min  -> out_p521_hs_candidate_vectors.{csv,log}
+python3 -I scripts/p521_edge_cases.py            # ~1 min  -> results/out_p521_edge_cases.txt
+python3 -I scripts/p521_mutants.py               # ~3 min  -> results/out_p521_mutants.txt
+python3 -I scripts/p521_hs_missing_vectors.py > out.csv 2> out.log
+                                                 # ~1 min  -> results/out_p521_hs_candidate_vectors.{csv,log}
+c-check/run.sh                                   # builds libsecp521r1 (git, make, cc); ~30 min -> c-check/out_*.txt
 
-# Part D
-python3 -I $W/scripts/dump_c2_vectors.py    $W/hash/tapscript-c2-test-vectors.json   # -> c2_vectors_dump.txt
-python3 -I $W/scripts/c2_under_wayscript.py $W/hash/tapscript-c2-test-vectors.json   # -> out_c2_under_wayscript.txt
+# Appendix
+python3 -I scripts/dump_c2_vectors.py    hash/tapscript-c2-test-vectors.json
+python3 -I scripts/c2_under_wayscript.py hash/tapscript-c2-test-vectors.json   # -> results/out_c2_under_wayscript.txt
 ```
 
-Scripts (`$W/scripts/`):
+Scripts (`scripts/`):
 
 | File | Purpose |
 |---|---|
@@ -476,8 +437,8 @@ Scripts (`$W/scripts/`):
 | `dump_c2_vectors.py` | D: structure of the 200 tapscript-c2 vectors |
 | `c2_under_wayscript.py` | D: as-is and transplanted readings under Waystone/Wayscript |
 
-Limits of this work: no C code was built (libsecp521r1 and the Bitcoin Core branches were not
-run); BIP363 verification was not executed (no SHRINCS signature was checked); the Wayscript
-reading in Part D is a structural interpreter written from the text, valid for these vectors
+Limits of this work: the only C code built is libsecp521r1 with Hashstone's verifier harness; the
+Bitcoin Core branches were not run; BIP363 verification was not executed (no SHRINCS signature was checked); the Wayscript
+reading in the appendix is a structural interpreter written from the text, valid for these vectors
 because none reaches a cryptographic check; Lean/Rocq specifications of the Waystone P-521 scheme
 were not built.
