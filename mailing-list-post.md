@@ -1,59 +1,78 @@
-Subject: [BIP Draft] Anchored Rescue: a concrete rescue protocol for BIP 361
+Subject: A stateless "known-key distinguisher" for commit/reveal rescue, and a written-out spec
 
 Hi all,
 
-BIP 361 says legacy spends should eventually require a "quantum-safe rescue protocol" and leaves
-the protocol open. I've written a draft that tries to fill that gap with something small enough
-to review. I'd like to know where it breaks before asking for a number.
+This is about rescue of unmigrated coins, not about the output type or the signature scheme.
 
-Draft, reference code and test vectors: https://github.com/schnej11/post-quantum-cryptography-bip-proposal
+Lifejacket's write-up says its hardest implementation problem is the known-key distinguisher:
+nodes have to know whether a public key has already been seen, so that a hashed-address rescue
+(where the secret is the public key) is refused for reused addresses. The options listed there
+are an address index, a filter, or an accumulator. The rate-limit thread on Delving reached the
+same wall from another direction: an exposed-key index cannot be rebuilt from the UTXO set, so
+pruned nodes would need a committed snapshot.
 
-The short version:
+I'd like to put forward a different answer and get it attacked: don't have nodes know. Let
+anyone prove it.
 
-* A holder publishes an "anchor": a witness v3 output carrying a hash commitment to a secret, to
-  the legacy outpoints being rescued and to the outputs of the rescue transaction. After the
-  anchor has aged, the holder spends it alongside the legacy outputs and reveals the secret.
-  Someone who learns the secret from the reveal has no anchor old enough to use it.
+* The hashed-address commitment is an unspent output that names its target (a 20-byte tag of the
+  scriptPubKey) in the clear and must be worth at least a fixed bond to be used.
+* Until it matures, anyone can spend that output, and keep the bond, by supplying the public key
+  and an SPV-style proof against headers that the key's 32-byte x-coordinate appears somewhere in
+  a confirmed transaction: scriptPubKey, scriptSig, witness or OP_RETURN, any encoding. The proof
+  always includes the coinbase and its branch, which pins the tree depth (CVE-2017-12842).
+* Exposure has to be buried 100 blocks and has to predate the commitment's maturity, so an
+  honest reveal copied out of the mempool cannot be used to cancel the commitment that authorized
+  it.
 
-* Anchors are plain UTXOs. Their age is the coin height nodes already store. There is no new
-  index and no new cryptography: validation is SHA-256, HASH160, HMAC-SHA512 and point
-  multiplication.
+Nodes need headers and nothing else. Matching the x-coordinate means the cross-format cases
+(P2PKH that looks hash-only but whose key was shown through P2WPKH, P2TR or P2PK) are caught by
+the same rule. Keys shown only on a fork can be brought in by anyone: publish them in an
+OP_RETURN, then veto.
 
-* Two kinds of secret:
+To check that this holds together I wrote the whole thing out as consensus rules with a Python
+reference and test vectors:
 
-  - Preimage: the public key behind a single-key hashed output (P2PKH, P2WPKH, P2SH-P2WPKH). The
-    anchor names its target and carries a bond. Anyone can cancel it, and take the bond, by
-    showing SPV-style against headers that the key's x-coordinate was on chain before the anchor
-    matured. That is
-    how reused addresses are kept out without an index of every key ever revealed.
+https://github.com/schnej11/post-quantum-cryptography-bip-proposal
 
-  - Ancestry: a BIP 32 parent private key above a hardened step, revealed in the clear. This
-    works for scripts, P2TR and reused addresses, and keeps m-of-n policies intact since every
-    signature check needs its own claim. The cost is that the holder has to sweep everything
-    under that parent within the delay window, since the parent becomes public. It is only
-    valid from Phase B onward.
+The rest of the design is deliberately not new, and I'd rather be told where I've misread the
+prior work than be credited for it:
 
-* It also writes down exact consensus rules for BIP 361's Phase A and Phase B, since the rescue
-  rule has to hang off something precise.
+* The security model is DropKick's: no ordering of commitments, a long consensus delay, and
+  DropKick's fee argument against censorship. So it inherits DropKick's weakness against
+  sustained miner censorship and eclipse, which Lifeboat does not have.
+* Commitments are UTXOs (the "UTXOs" option in the DropKick article) and are not aggregated,
+  because the veto needs each one to be visible and spendable. That costs DropKick's aggregators.
+* The commitment fixes the legacy outpoints and the outputs instead of certifying a PQ key. Less
+  flexible than DropKick, but it needs only hashing and does not depend on which signature
+  scheme is chosen.
+* The second rescue kind is Lifejacket's BIP 32 pre-key in its plainest form: the parent private
+  key above a hardened step, in the clear, valid only once EC spending is restricted, with a
+  one-week delay against a four-week delay for the hashed-address kind. The hashed-address
+  commitment names its target, so a holder who has the seed can see a hostile claim made with a
+  leaked xpub and overtake it. That is meant to give the "essential before accidental" ordering
+  of the recovery-eras idea without a fixed era.
+* Script outputs are only rescuable through the BIP 32 kind, one claim per signature check, so
+  m-of-n stays m-of-n.
 
-What it does not do: it cannot rescue exposed keys with no hardened BIP 32 ancestry (early P2PK,
-reused non-HD addresses), scripts with non-HD keys, or aggregated keys (MuSig2/FROST). Those stay
-frozen after Phase B under this draft, and the document says so. It takes no position on
-Hourglass or on what should happen to those coins.
+It also writes down rules for BIP 361's two phases, because the rescue rule has to attach to
+something exact. I'm not arguing for or against a freeze here. If there is never a restriction
+on EC spending, none of this is needed.
 
-Things I'm least sure about and would most like feedback on:
+Where I most expect it to be wrong:
 
-1. The delays (1008 blocks for ancestry, 4032 for preimage) and the 100,000 sat bond.
-2. Whether revealing the parent xpriv is acceptable given the sweep requirement, versus waiting
-   for a ZK proof of derivation.
-3. Keys that are known off chain (leaked xpubs, signed messages), where the veto cannot help.
-   This is described in the Security section.
-4. Using witness v3 for anchors.
-5. Anything in the commit/reveal threads on this list or on Delving that already covers this
-   ground. I've cited what I know of; if I've missed prior work, please point me at it.
+1. The bond (100,000 sat). It pays for a veto whose exposing transaction is small. A key that
+   appears only inside a very large transaction is expensive to veto; a midstate-based proof
+   would fix that and I haven't specified one.
+2. The 20-byte target tag. A multi-target quantum search for a colliding tag is around 2^66. It
+   yields a cancelled commitment, not coins, but it's the thinnest margin in the design.
+3. Griefing: someone who knows a holder's key off chain can publish it and cancel their
+   commitments without having a quantum computer. The holder loses the hashed-address path, not
+   the coins, and keeps the BIP 32 path if they have one.
+4. Whether clear-text xpriv reveal is acceptable at all, given the sweep-everything requirement,
+   compared with the ZK derivation proofs that are now down to tens of kilobytes.
+5. Whether anything here conflicts with where the output-type design is heading.
 
-I'm not proposing activation parameters. The draft only becomes relevant if a post-quantum
-signature scheme and something like BIP 361 move forward.
+I have not requested a BIP number and don't intend to until this has been through discussion.
 
 Thanks,
 Jake

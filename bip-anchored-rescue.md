@@ -7,7 +7,7 @@
   Type: Specification
   Assigned: ?
   License: BSD-3-Clause
-  Version: 0.1.0
+  Version: 0.2.0
   Requires: 32, 141, 341, 360
 ```
 
@@ -41,7 +41,8 @@ rescue transactions.
 
 [BIP 360](bip-0360.mediawiki) gives Bitcoin an output type without an exposed key.
 [BIP 363](https://github.com/bitcoin/bips/pull/2407) specifies a hash-based signature scheme, and
-proposals to make it available in script are under active discussion. Together these let holders
+the Waystone and Hashstone drafts published in December 2026 make it available in P2MR script.
+Together these let holders
 *move* to quantum-resistant outputs. They do nothing for coins that have not moved by the time a
 cryptographically relevant quantum computer (CRQC) exists.
 
@@ -53,8 +54,14 @@ Informational BIP. It states the requirement and leaves the protocol open:
 > turned into a rescue protocol.
 
 Without a concrete rescue protocol the restriction in BIP 361 is a freeze, and the debate about it
-cannot be settled on technical grounds. This document supplies the protocol so that the trade-off
+cannot be settled on technical grounds. This document supplies a protocol so that the trade-off
 can be evaluated: which coins can be rescued, by whom, at what cost, and under which assumptions.
+
+Whether legacy spending should ever be restricted is contested, and the authors of the output-type
+proposals have said that question is outside their work. This document does not argue that it
+should be. It specifies what a restriction with a rescue path would look like, so that the option
+is defined before it is needed and so that its coverage and its failures are known. If legacy
+spending is never restricted, nothing here is used.
 
 The design goals are:
 
@@ -78,9 +85,13 @@ go back in time. If spending requires showing that a secret was *committed to* a
 ago, then learning the secret when it is revealed is too late: the attacker's own commitment would
 be `T` blocks younger than the holder's, and the holder's transaction confirms first.
 
-The idea is old. It was proposed for Bitcoin in 2018 and has been refined since (see
-[Related work](#related-work)). What this document adds is a complete consensus specification, a
-treatment of exposed keys and reused addresses, and an answer to the bootstrapping problem.
+None of this is new. Commit-reveal spending goes back to Fawkescoin (2014), was proposed for
+Bitcoin's quantum transition in 2018, and has been developed in detail in Lifeboat and DropKick
+(see [Related work](#related-work)). This document takes one point in that design space, the
+delayed reveal of DropKick with commitments held as unspent outputs, and writes it down as
+consensus rules with test vectors. The part that is not taken from earlier work is the
+[veto](#veto-mode): a way to keep exposed keys out of the hashed-address path without a consensus
+index of every key ever published.
 
 ### The flow
 
@@ -120,6 +131,27 @@ some Electrum seed types.
 
 "Frozen" outputs cannot be spent at all after Phase B. Their holders must move them before then.
 See [Outputs that cannot be rescued](#outputs-that-cannot-be-rescued).
+
+### How much is in each row
+
+The figures below are from published censuses of the UTXO set, not from this document, and are
+quoted to give a sense of scale. They move by hundreds of thousands of BTC between snapshots as
+large holders migrate.[^census]
+
+| Class | BTC | Source |
+|:--|--:|:--|
+| Hashed outputs with no key or script found on chain | about 12.9 million | block 975,019 |
+| Hashed outputs with key or script on chain | about 5.2 million | block 975,019 |
+| P2PK | about 1.7 million | block 975,019 |
+| P2TR | about 0.2 million | block 975,019 |
+| P2PKH and P2WPKH with the key shown only on a fork of Bitcoin | about 0.12 million | block 980,869 |
+
+The first row is the upper bound for preimage rescue; it includes script outputs, which are not
+eligible, and keys disclosed off chain, which are not safe. How much of the other rows ancestry
+rescue can reach depends on how many of those keys were derived through a hardened BIP 32 step.
+That cannot be read from the chain and nobody has measured it. About 1.8 million BTC of the
+exposed value sits on scripts first used before BIP 32 existed, almost all of it P2PK, and is out
+of reach of ancestry rescue.
 
 ## Specification
 
@@ -399,19 +431,53 @@ Phase B. This document does not depend on those numbers.
 
 ### Why anchors are outputs and not a new index
 
-A commitment could instead be recorded in an `OP_RETURN` output and tracked in a new consensus
-database keyed by commitment. That would allow many holders to share one on-chain commitment
-through a Merkle tree. It would also add permanent consensus state that every node, including
-pruned nodes, must retain or expire by rule, and a second mechanism for ageing.
+Earlier designs take one of two routes. Lifeboat records commitments in `OP_RETURN` outputs and
+has nodes keep them in a new commitment set, so that the earliest valid commitment for a coin can
+be found; its author has since described the resource-exhaustion problem this creates and
+proposed Shrinc-ray to bound it. DropKick keeps no state at all: the reveal carries an SPV-style
+proof that the commitment is in an old block, which also lets many holders share one on-chain
+commitment through a Merkle tree. DropKick's write-up lists commitments-as-outputs as a third
+option and notes that it moves the storage question into the UTXO set without removing it.
 
-An anchor that is a UTXO needs neither. Its age is the height nodes already store with every
-coin, it is removed when spent, and it cannot be used twice. The cost is one output and one input
-per anchor: about 104 vbytes for an ancestry anchor proving one key, 3.5 vbytes for each further
-key under the same parent, and about 93 vbytes for a preimage anchor.
+This document takes that third option, for these reasons.
+
+An anchor that is a UTXO needs no new database and no proof of age. Its age is the height nodes
+already store with every coin, it is removed when spent, and it cannot be used twice. Creating one
+costs what any output costs, so the growth it can cause is the growth any output can cause. The
+veto needs commitments that are individually visible and individually spendable, which a
+commitment buried in a Merkle tree is not. The cost is one output and one input per anchor: about
+104 vbytes for an ancestry anchor proving one key, 3.5 vbytes for each further key under the same
+parent, and about 93 vbytes for a preimage anchor.
+
+What is given up is aggregation. A holder cannot share an anchor with strangers, and someone has
+to pay for each one. See [Rescue without quantum-resistant funds](#rescue-without-quantum-resistant-funds).
+
+### Why there is no first-commitment-wins rule
+
+Lifeboat lets only the earliest valid commitment for a coin spend it. That makes a confirmed
+commitment final, removes the long delay, and removes any dependence on miners including the
+reveal promptly. It requires every commitment to be published in the clear and indexed by coin,
+and the index has to cope with junk commitments placed in front of the real one.
+
+This document follows DropKick instead: any commitment of sufficient age can spend, and safety
+comes from the delay being much longer than the time an honest reveal needs to confirm. The
+price is the assumption in [Censorship and stalled rescues](#censorship-and-stalled-rescues). A
+junk anchor here blocks nothing, because no anchor has priority over another.
+
+### Why the commitment fixes the outputs instead of certifying a key
+
+DropKick commits to a post-quantum public key and has that key sign the reveal, so the holder
+can change the transaction, including its fee, after committing. That is more flexible. It also
+makes the rescue rules depend on a particular signature scheme and on how that scheme is verified
+outside script. The schemes are not final. Fixing the outputs needs only hashing, leaves the
+choice of scheme to the P2MR leaves the outputs pay to, and still allows the fee to be raised by
+an added input or a child transaction.
 
 ### Why two kinds of secret
 
-Neither kind covers everything.
+Neither kind covers everything. In the terms of Dryja's recovery framework, the first uses an
+*accidental* secret, something that was never meant to be secret and often is not, and the second
+an *essential* one.
 
 Preimage rescue needs nothing but the public key the holder already has, so it works for paper
 wallets and wallets that predate BIP 32. It is only as strong as the secrecy of that key, which
@@ -427,6 +493,10 @@ Without it, preimage rescue would let anyone with a CRQC take coins from reused 
 the key is on chain and the attacker can anchor it as easily as the holder. Preventing that by
 rule would require consensus to know whether a key has ever appeared on chain, which means an
 index over the entire history.
+
+Lifejacket calls this the known-key distinguisher and describes it as likely its hardest implementation
+problem; later proposals that separate exposed from unexposed keys by rule have run into the same
+need for a committed index that pruned nodes can check.
 
 The veto replaces the index with a proof. Showing that 32 bytes appear in a confirmed transaction
 needs only block headers, which every node has. Because a preimage anchor names its target in the
@@ -511,6 +581,11 @@ of a hierarchical wallet whose extended *public* key has leaked can be attacked 
 rescue by someone the watchers know nothing about. Since the hostile anchor names the address,
 the holder or a watchtower can see it and has three weeks either to publish the key and veto, or
 to complete an ancestry rescue first.
+
+This gives the ordering Dryja's "recovery eras" aim for, in which essential secrets are honoured
+before accidental ones, without making holders of hidden keys wait out a fixed era: a claim on an
+accidental secret is announced four weeks ahead, and a holder with the essential secret can
+overtake it in one.
 
 ### Why the ancestry proof is revealed in the clear
 
@@ -642,6 +717,17 @@ happens if the rescue transaction's fee, which is largely fixed when the anchor 
 low to confirm in that time and nobody adds a fee input. `T_ANCESTRY` is one week for this
 reason. A longer delay is safer and makes rescue slower; the constant is open to review.
 
+This is the weakness DropKick accepts and Lifeboat does not have. DropKick's analysis of it
+applies here unchanged: a miner with a small share of hash rate earns more by including a reveal
+than by joining an attempt to censor it when the reveal's fee exceeds the rescued value divided
+by the delay. For `T_ANCESTRY` that is about 0.1% of the value and for `T_PREIMAGE` about 0.025%.
+Wallets SHOULD pay at least that on rescues of significant value. A sustained majority of hash
+rate that censors is outside what this design resists.
+
+A holder whose node is eclipsed can be made to believe a reveal has propagated when it has not,
+which hands the attacker the whole delay. Wallets SHOULD confirm inclusion through more than one
+source before treating a rescue as done.
+
 ### Keys known off chain
 
 Preimage rescue treats a key as secret until it is revealed. A key can be known to others
@@ -655,6 +741,10 @@ Someone who knows such a key can do one of two things.
   The holder can: the hostile anchor names the address, and the holder has `T_PREIMAGE` blocks to
   publish the key and veto, or to complete an ancestry rescue if the wallet is hierarchical. A
   holder who is not watching loses the coins. This is the same exposure those keys have today.
+  So can anyone else who knows the key. Keys shown on a fork are public data: a watcher can put
+  them in an `OP_RETURN` output on Bitcoin, which the substring rule accepts as exposure, and
+  veto from there. Roughly 110,000 addresses holding 120,000 to 130,000 BTC are in this position
+  from Bitcoin Cash and four other chains alone.[^census]
 - **Without a CRQC, publish the key and veto the holder's anchors.** This must be done before
   the holder's anchor matures. It turns an output that could have been rescued by preimage into
   one that cannot. It does not give the griefer the coins, and it does not affect ancestry
@@ -733,24 +823,45 @@ Wallets that are not updated cannot receive after `H_A` or spend after `H_B`.
   to outputs for which a veto is possible, and its matching rules are a suitable basis for
   watcher software.
 - **BIP 363** (draft) specifies SHRINCS, a candidate signature scheme for rescue destinations.
-- **Commit-delay-reveal** for Bitcoin was described by Tim Ruffing on the bitcoin-dev list in
-  2018 and analysed by Stewart et al. in "Committing to Quantum Resistance" (2018). Tadge Dryja's
-  2025 "Lifeboat" proposal develops a soft-fork variant.
-- **Zero-knowledge seed proofs** have been proposed for Bitcoin and, by Vitalik Buterin, for
-  Ethereum. They hide the parent key at the cost of a proof system in consensus.
-- **Hourglass** rate-limits spending of exposed outputs and is orthogonal to this document.
+- **Fawkescoin** (Bonneau and Miller, 2014) is the origin of commit-reveal spending without
+  public-key cryptography. Tim Ruffing proposed it for Bitcoin's quantum transition on the
+  bitcoin-dev list in 2018, and Stewart et al. analysed it in "Committing to Quantum Resistance"
+  (2018).
+- **Lifeboat and Lifejacket** (Tadge Dryja, 2025) are a soft-fork commit-reveal design with
+  first-valid-commitment ordering. Lifeboat is the counterpart of preimage rescue. Lifejacket
+  introduces "pre-keys", including a BIP 32 pre-key that reveals private key material, and is the
+  counterpart of ancestry rescue. **Shrinc-ray** (Dryja, 2026) bounds Lifeboat's commitment
+  storage by making each claim verifiable when it is posted.
+- **DropKick** (conduition, 2026) generalizes commit-reveal to any "knowledge asymmetry", drops
+  ordering in favour of a long consensus delay, proves commitment age with SPV-style openings,
+  allows aggregated commitments with salvage fees, and certifies a post-quantum key instead of a
+  transaction. This document uses DropKick's security model and its fee analysis. It differs in
+  holding commitments as outputs, in fixing outputs instead of certifying a key, and in the veto.
+- **Layered recovery** (shinobi, 2026) argues that hierarchical proofs, timestamped proofs and
+  commit-reveal should all be accepted so that every hashed output has some path. Dryja's
+  **recovery framework** (2026) separates accidental from essential secrets and proposes
+  honouring them in successive eras.
+- **Zero-knowledge seed proofs** (`bip32-pq-zkp`, `bip32-pq-opt`, QSAVE and others) prove a
+  BIP 32 derivation without revealing the parent key, in tens to hundreds of kilobytes per proof.
+  They are the alternative to clear-text ancestry claims.
+- **Evidence-graded settlement** and **Contested Recovery** let unevidenced spends proceed into
+  an escrow that better evidence can contest. The veto here is a narrower contest: it disproves a
+  claim of secrecy and awards nothing but the bond.
+- **Hourglass** and other rate limits on exposed outputs are orthogonal to this document.
 
-The author has not found an existing proposal that combines UTXO-based anchors, a stateless
-exposure veto and clear-text hardened-ancestry claims, but discussion on these topics is
-fast-moving and corrections are welcome.
+To the author's knowledge the stateless exposure veto, with its bond, has not been proposed
+before. The rest of the design is a selection among existing ideas, and corrections on
+attribution are welcome.
 
 ## Open questions
 
 1. The values of `T_ANCESTRY`, `T_PREIMAGE`, `PREIMAGE_BOND` and `VETO_BURIAL`, and whether
    exposure proofs should carry a hash midstate so that large exposing transactions can be
    vetoed cheaply.
-2. Whether witness version 3 is the right carrier for anchors, given other proposals that may
-   want it, and whether the 20-byte target identifier should be widened by carrying it outside
+2. Whether witness version 3 is the right carrier for anchors. Several drafts and suggestions
+   claim it for new signature output types, and none has been adopted. Anchors need only a
+   recognizable output template and could move to another version or to a fixed-length version 2
+   program that P2MR does not use. Also whether the 20-byte target identifier should be widened by carrying it outside
    the witness program.
 3. Whether preimage rescue should be available at all for wallets that can use ancestry rescue,
    given the risk from keys known off chain.
@@ -759,8 +870,9 @@ fast-moving and corrections are welcome.
 5. Whether derivation schemes with no hardened step should have their own claim kinds, for
    example a proof from the wallet seed to the master key.
 6. Whether the commitment should also cover the transaction version and lock time.
-7. How much of the currently vulnerable supply each rescue kind covers. This can be measured
-   from chain data and wallet-format history and has not been done here.
+7. How much of the exposed supply ancestry rescue covers. The exposure classes are measured
+   (see [How much is in each row](#how-much-is-in-each-row)); the share that descends from a
+   hardened BIP 32 step is not, and wallet-format history is the only evidence available.
 8. Activation. Because the set of rescue kinds closes at lock-in, this BIP should not activate
    before questions 4 and 5 are settled.
 
@@ -781,8 +893,10 @@ An implementation for Bitcoin Core does not yet exist.
 
 This document builds directly on BIP 360 by Hunter Beast, Ethan Heilman and Isabel Foxen Duke,
 and on BIP 361 by Jameson Lopp, Christian Papathanasiou, Ian Smith, Joe Ross, Steve Vaile and
-Pierre-Luc Dallaire-Demers. The commit-delay-reveal construction is due to Tim Ruffing and to
-Stewart, Ilie, Zamyatin, Werner, Torshizi and Knottenbelt.
+Pierre-Luc Dallaire-Demers. The commit-reveal construction is due to Bonneau and Miller, Tim
+Ruffing, and Stewart, Ilie, Zamyatin, Werner, Torshizi and Knottenbelt. Its soft-fork form, the
+use of BIP 32 ancestry as a rescue secret, the delayed-reveal security model and the fee analysis
+are due to Tadge Dryja's Lifeboat and Lifejacket and conduition's DropKick.
 
 ## Copyright
 
@@ -824,3 +938,12 @@ This document is licensed under the 3-clause BSD license.
 
 [^phasea]: **Why is the prohibition a deny-list?** An allow-list would make future witness
     versions invalid as outputs, and re-allowing them would be a hard fork.
+
+[^census]: Exposure classes at block 975,019 are from duncan0k, "How much BTC sits behind keys
+    or scripts already on chain" (Delving Bitcoin, November 2026), which counts 6,942,209 BTC
+    with no hidden key or script outside P2TR, 222,545 BTC in P2TR and 12,941,835 BTC in hashed
+    outputs with nothing found on chain. Fork-only exposure is from shridlock's survey of keys
+    shown on Bitcoin Cash, Litecoin, Dogecoin, Dash and Zcash (Delving Bitcoin, December 2026):
+    111,152 addresses holding 123,091 BTC at block 980,869, a lower bound because other forks
+    were not read. The pre-BIP 32 figure is from Faycal, "What survives an elliptic-curve
+    break?" (Delving Bitcoin, December 2026), at block 978,959.
