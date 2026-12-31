@@ -1,6 +1,6 @@
 # Contestable rescue claims: a headers-only challenge to hashed-key rescue
 
-Version 0.4.0. Status: discussion draft. Licence: BSD-3-Clause.
+Version 0.4.1. Status: discussion draft. Licence: BSD-3-Clause.
 Author: Jake Schneider <jacobnealschneider@gmail.com>
 
 ## Summary
@@ -32,6 +32,12 @@ Main costs, detailed under [Security](#security):
 - Whoever knows only an address can post a claim that the holder cannot tell from a hostile one.
 - Part 1 alone protects no coin. It needs a rule like the one in Part 2.
 
+Measured result: a scan of the chain to block 982,413 ([`census/`](../census/README.md)) puts
+what the veto saves at 1.8 GB for a filter over every key ever shown, or 156 MB for a list of
+exposed addresses that hold coins. At those sizes I expect a list or filter to be the better
+design for keys on chain; see [What the veto replaces](#what-the-veto-replaces). The exposure
+proof and the rule for keys known off chain may still be of use.
+
 This note takes no position on whether legacy spending should be restricted. No BIP number is
 requested. There is no node code and no external review.
 
@@ -61,9 +67,10 @@ hashed outputs with no key or script on chain. This is an upper bound for preima
 includes script outputs and keys disclosed off chain. Reused P2PKH and P2WPKH outputs, whose
 safety here depends on vetoes, held about 3.3 million BTC.
 
-No chain scan has been run for this note. Tokens of the form `CENSUS:<name>` mark numbers one
-will supply, at height `CENSUS:height`. Its count of reused P2PKH and P2WPKH is
-`CENSUS:reused_btc` BTC on `CENSUS:reused_addresses` addresses.
+A scan made for this note, to block 982,413, is in [`census/`](../census/README.md). It
+counts an address as exposed only when that address itself has been spent from, so it is a
+lower bound: 2,368,837 BTC on 7,805,966 funded P2PKH and P2WPKH addresses. The published
+census also matches keys shown under other output types and finds more.
 
 ## Part 1: preimage claims, the exposure proof and the veto
 
@@ -234,16 +241,18 @@ time.[^hardfork]
 With the veto, consensus keeps no record of keys. A watcher still needs an index, to find the
 key behind a named address.
 
-The size of what consensus avoids, for `N` distinct single-key hashed addresses ever spent from:
+The size of what consensus avoids depends on what is recorded. The scan gives two counts at
+block 982,413. `N` = 1,021,315,486 P2PKH and P2WPKH addresses have ever been spent from.
+`M` = 7,805,966 of them hold coins.
 
-| Structure | Size | Per 100 million entries | At `N` = `CENSUS:spent_single_key_addresses` |
+| Structure | Size | At `N` (every key ever shown) | At `M` (funded at a snapshot) |
 |:--|:--|:--|:--|
-| Index, 20-byte entries | `20·N` bytes | 2.0 GB | `CENSUS:index_bytes_20` |
-| Index, 32-byte entries | `32·N` bytes | 3.2 GB | `CENSUS:index_bytes_32` |
-| Bloom filter, false-positive rate `p` = 1% | `N·log2(1/p)/ln 2` bits | 120 MB | `CENSUS:bloom_bytes_1pct` |
-| Bloom filter, `p` = 0.1% | same formula | 180 MB | `CENSUS:bloom_bytes_0.1pct` |
-| Xor filter,[^xor] `k`-bit fingerprints, `p` = 2<sup>-k</sup>, `k` = 7 | `1.23·k·N` bits | 108 MB | `CENSUS:xor_bytes_1pct` |
-| Xor filter, `k` = 10 | same formula | 154 MB | `CENSUS:xor_bytes_0.1pct` |
+| Index, 20-byte entries | 20 bytes each | 20.4 GB | 156 MB |
+| Index, 32-byte entries | 32 bytes each | 32.7 GB | 250 MB |
+| Bloom filter, false-positive rate `p` = 1% | `log2(1/p)/ln 2` bits each | 1.22 GB | 9.4 MB |
+| Bloom filter, `p` = 0.1% | same formula | 1.84 GB | 14.0 MB |
+| Xor filter,[^xor] `k`-bit fingerprints, `p` = 2<sup>-k</sup>, `k` = 7 | `1.23·k` bits each | 1.10 GB | 8.4 MB |
+| Xor filter, `k` = 10 | same formula | 1.57 GB | 12.0 MB |
 
 A consensus filter is the alternative to weigh. Lifejacket notes that a false positive "would
 not destroy coins, but only require what would otherwise be a lifeboat spend to instead use the
@@ -254,8 +263,15 @@ lifejacket mechanism", its BIP 32 proof. Under a filter:
   essential-secret path. A holder without a BIP 32 path then loses the output;
 - every node stores the filter.
 
-If the filter is a few hundred megabytes, I expect it to be the better design for keys on
-chain. Two things would remain of this note. One is the exposure proof format. The other is
+A snapshot list is exact and small. If spending by EC signature stops at a height, no key is
+shown by an ordinary spend after it, and the addresses that matter are the exposed ones that
+hold coins then: 156 MB as a plain list of 20-byte hashes. The list misses an exposed address
+that is empty at the snapshot and is paid later. Both counts are lower bounds, because the
+scan does not match a key shown under one output type to an address of another type.
+
+At these sizes I expect a snapshot list or a filter to be the better design for keys on chain.
+The veto adds a liveness assumption and three ways to harm an honest holder to save at most
+1.8 GB, or 156 MB. Two things remain of this note. One is the exposure proof format. The other is
 the rule for keys known off chain, a case Lifejacket leaves as a TODO: a key counts once it is
 published on chain. A filter can take that rule by adding keys published in a defined position,
 with no bond and no window.
@@ -299,10 +315,11 @@ funds: one input and a zero-value `OP_RETURN` output suffice.
 A veto's virtual size is about `86 + (len(tx) + len(coinbase) + 64·m) / 4` vbytes. With a
 250-byte coinbase and `m = 12` this is 402 vbytes for a 250-byte exposing transaction, 2,840
 for 10 kB and 25,341 for 100 kB. The floor of 100,000 sat then pays 249, 35 and 3.9 sat/vB. The
-watcher picks the smallest transaction that shows the key. Over reused addresses, that size has
-median `CENSUS:exposing_tx_median_bytes`, 90th percentile `CENSUS:exposing_tx_p90_bytes` and
-99th percentile `CENSUS:exposing_tx_p99_bytes`. The share above 10 kB is
-`CENSUS:exposing_tx_share_over_10kB` and above 100 kB `CENSUS:exposing_tx_share_over_100kB`.
+watcher picks the smallest transaction that shows the key. Over the 7,805,966 funded reused P2PKH and P2WPKH addresses in the
+[scan](../census/README.md), that size has median 225 bytes, 90th percentile 819 bytes and
+99th percentile 48.4 kB. It is above 10 kB for 4.4% of them, holding 8,537 BTC, and above
+100 kB for 0.29%, holding 96 BTC. The scan measures the smallest transaction that spends from
+the address; a key shown elsewhere can give a smaller proof.
 [Republishing the key](#keys-known-off-chain) gives a smaller proof.
 
 #### Burial and the maturity bound
@@ -644,8 +661,8 @@ attribution are welcome.
 
 ## Open questions
 
-1. How large the index or filter is in practice (the `CENSUS:` numbers), and whether the veto
-   is worth its costs against a filter with false positives.
+1. Whether anything favours the veto over a snapshot list or a filter for keys on chain, given
+   the sizes above. I have not found a reason.
 2. The constants.
 3. Whether the fee share of a vetoed bond should be capped, with the remainder burned, to
    remove the [large-bond](#large-bonds) incentive. The cost: the bribery argument then counts

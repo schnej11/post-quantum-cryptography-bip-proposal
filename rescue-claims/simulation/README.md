@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # Scenario simulator for the rescue claims note
 
-End-to-end scenarios that test whether [`rescue-claims.md`](../rescue-claims.md) (v0.4.0)
+End-to-end scenarios that test whether [`rescue-claims.md`](../rescue-claims.md) (v0.4.1)
 behaves as its text says when actors are adversarial. Every rule that
 [`reference.py`](../reference.py) implements is decided by `reference.py`, which is imported
 from the parent directory.

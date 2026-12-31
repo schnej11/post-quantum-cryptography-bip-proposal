@@ -1,0 +1,310 @@
+{
+ "types": {
+  "pubkeyhash": {
+   "addresses_ever": 609547074,
+   "addresses_spent_from_ever": 592594415,
+   "funded": 20763882,
+   "funded_btc": 4189802.65826581,
+   "funded_exposed": 3811762,
+   "funded_exposed_btc": 911792.41923584
+  },
+  "scripthash": {
+   "addresses_ever": 390585953,
+   "addresses_spent_from_ever": 385709773,
+   "funded": 5886062,
+   "funded_btc": 2828207.77821835,
+   "funded_exposed": 1009883,
+   "funded_exposed_btc": 441896.50877536
+  },
+  "witness_v0_keyhash": {
+   "addresses_ever": 448830483,
+   "addresses_spent_from_ever": 428721071,
+   "funded": 24103614,
+   "funded_btc": 9323552.04409051,
+   "funded_exposed": 3994204,
+   "funded_exposed_btc": 1457044.93848593
+  },
+  "witness_v0_scripthash": {
+   "addresses_ever": 41345736,
+   "addresses_spent_from_ever": 40186982,
+   "funded": 1256085,
+   "funded_btc": 1925159.94169684,
+   "funded_exposed": 97331,
+   "funded_exposed_btc": 770846.84756078
+  },
+  "witness_v1_taproot": {
+   "addresses_ever": 85226820,
+   "addresses_spent_from_ever": 82073256,
+   "funded": 5171242,
+   "funded_btc": 168795.51459745,
+   "funded_exposed": 2017783,
+   "funded_exposed_btc": 39554.57096737
+  },
+  "anchor": {
+   "addresses_ever": 1,
+   "addresses_spent_from_ever": 1,
+   "funded": 0,
+   "funded_btc": 0.0,
+   "funded_exposed": 0,
+   "funded_exposed_btc": 0.0
+  },
+  "witness_unknown": {
+   "addresses_ever": 97806,
+   "addresses_spent_from_ever": 97725,
+   "funded": 82,
+   "funded_btc": 0.00044772,
+   "funded_exposed": 1,
+   "funded_exposed_btc": 5.46e-06
+  }
+ },
+ "noaddr": {
+  "pubkey": {
+   "net_btc": 1694268.7249854999,
+   "events": 7116628
+  },
+  "multisig": {
+   "net_btc": 50.91117076999997,
+   "events": 3124020
+  },
+  "nulldata": {
+   "net_btc": 51.233408360000006,
+   "events": 305031338
+  },
+  "nonstandard": {
+   "net_btc": 2626.79753814,
+   "events": 784833
+  }
+ },
+ "max_height": 982413,
+ "months": 216,
+ "proof_bytes": {
+  "pubkeyhash/all": {
+   "addresses": 3811762,
+   "btc": 911792.41923584,
+   "quantiles_p10_p25_p50_p75_p90_p99_p999": [
+    192.0,
+    225.0,
+    256.0,
+    403.0,
+    941.0,
+    51346.0,
+    90594.0
+   ],
+   "share_gt_10kB": 0.04039654102223591,
+   "share_gt_100kB": 7.870375957365649e-07,
+   "btc_gt_10kB": 2956.96076348,
+   "btc_gt_100kB": 0.00068002,
+   "min": 167,
+   "max": 357201
+  },
+  "pubkeyhash/ge_100k_sat": {
+   "addresses": 1059362,
+   "btc": 911400.55380541,
+   "quantiles_p10_p25_p50_p75_p90_p99_p999": [
+    192.0,
+    224.0,
+    226.0,
+    372.0,
+    1336.0,
+    51343.0,
+    84994.11199999973
+   ],
+   "share_gt_10kB": 0.044991230570853025,
+   "share_gt_100kB": 0.0,
+   "btc_gt_10kB": 2943.36871061,
+   "btc_gt_100kB": null,
+   "min": 168,
+   "max": 99999
+  },
+  "pubkeyhash/ge_1_btc": {
+   "addresses": 33203,
+   "btc": 862639.6596875,
+   "quantiles_p10_p25_p50_p75_p90_p99_p999": [
+    193.0,
+    223.0,
+    225.0,
+    259.0,
+    797.0,
+    14791.0,
+    67373.46400000868
+   ],
+   "share_gt_10kB": 0.01307110803240671,
+   "share_gt_100kB": 0.0,
+   "btc_gt_10kB": 1931.31733617,
+   "btc_gt_100kB": null,
+   "min": 187,
+   "max": 98480
+  },
+  "witness_v0_keyhash/all": {
+   "addresses": 3994204,
+   "btc": 1457044.93848593,
+   "quantiles_p10_p25_p50_p75_p90_p99_p999": [
+    192.0,
+    222.0,
+    223.0,
+    278.0,
+    785.0,
+    40357.0,
+    174853.0
+   ],
+   "share_gt_10kB": 0.047612740861508324,
+   "share_gt_100kB": 0.005675473761480385,
+   "btc_gt_10kB": 5579.9981839,
+   "btc_gt_100kB": 96.45395541,
+   "min": 174,
+   "max": 218337
+  },
+  "witness_v0_keyhash/ge_100k_sat": {
+   "addresses": 1123551,
+   "btc": 1456626.0126239,
+   "quantiles_p10_p25_p50_p75_p90_p99_p999": [
+    192.0,
+    222.0,
+    223.0,
+    372.0,
+    2552.0,
+    42107.0,
+    189622.0
+   ],
+   "share_gt_10kB": 0.07525782096228832,
+   "share_gt_100kB": 0.00322192762055305,
+   "btc_gt_10kB": 5542.51829284,
+   "btc_gt_100kB": 91.68361359,
+   "min": 176,
+   "max": 218337
+  },
+  "witness_v0_keyhash/ge_1_btc": {
+   "addresses": 49240,
+   "btc": 1390048.99498907,
+   "quantiles_p10_p25_p50_p75_p90_p99_p999": [
+    193.0,
+    222.0,
+    223.0,
+    226.0,
+    488.0,
+    15069.0,
+    37159.0
+   ],
+   "share_gt_10kB": 0.012408610885458976,
+   "share_gt_100kB": 0.00018277822908204712,
+   "btc_gt_10kB": 4321.25476148,
+   "btc_gt_100kB": 44.04223483,
+   "min": 190,
+   "max": 201978
+  },
+  "scripthash/all": {
+   "addresses": 1009883,
+   "btc": 441896.50877536,
+   "quantiles_p10_p25_p50_p75_p90_p99_p999": [
+    138.0,
+    139.0,
+    201.0,
+    554.0,
+    4131.0,
+    57163.0,
+    84132.0
+   ],
+   "share_gt_10kB": 0.06703548826943319,
+   "share_gt_100kB": 0.0,
+   "btc_gt_10kB": 1665.70740821,
+   "btc_gt_100kB": null,
+   "min": 90,
+   "max": 99402
+  },
+  "scripthash/ge_100k_sat": {
+   "addresses": 255651,
+   "btc": 441780.74674554,
+   "quantiles_p10_p25_p50_p75_p90_p99_p999": [
+    138.0,
+    139.0,
+    193.0,
+    462.5,
+    3442.0,
+    59344.0,
+    84860.75000000003
+   ],
+   "share_gt_10kB": 0.05929176885676176,
+   "share_gt_100kB": 0.0,
+   "btc_gt_10kB": 1656.74044329,
+   "btc_gt_100kB": null,
+   "min": 95,
+   "max": 99363
+  },
+  "scripthash/ge_1_btc": {
+   "addresses": 15195,
+   "btc": 426909.90422142,
+   "quantiles_p10_p25_p50_p75_p90_p99_p999": [
+    138.0,
+    138.0,
+    139.0,
+    203.0,
+    510.0,
+    15993.0,
+    50295.0
+   ],
+   "share_gt_10kB": 0.017242513984863442,
+   "share_gt_100kB": 0.0,
+   "btc_gt_10kB": 1226.04656615,
+   "btc_gt_100kB": null,
+   "min": 105,
+   "max": 91055
+  },
+  "witness_v0_scripthash/all": {
+   "addresses": 97331,
+   "btc": 770846.84756078,
+   "quantiles_p10_p25_p50_p75_p90_p99_p999": [
+    379.0,
+    549.0,
+    1263.0,
+    5808.5,
+    44474.0,
+    88753.7,
+    116967.0
+   ],
+   "share_gt_10kB": 0.18041528392803938,
+   "share_gt_100kB": 0.0016027781487912382,
+   "btc_gt_10kB": 8828.68980372,
+   "btc_gt_100kB": 27.18644266,
+   "min": 194,
+   "max": 299175
+  },
+  "witness_v0_scripthash/ge_100k_sat": {
+   "addresses": 32139,
+   "btc": 770834.19025533,
+   "quantiles_p10_p25_p50_p75_p90_p99_p999": [
+    378.0,
+    466.0,
+    1890.0,
+    15880.0,
+    58832.0,
+    88646.0,
+    116967.0
+   ],
+   "share_gt_10kB": 0.2762687078004916,
+   "share_gt_100kB": 0.0030181399545723265,
+   "btc_gt_10kB": 8826.45554376,
+   "btc_gt_100kB": 27.16191066,
+   "min": 195,
+   "max": 268921
+  },
+  "witness_v0_scripthash/ge_1_btc": {
+   "addresses": 1237,
+   "btc": 769761.54074846,
+   "quantiles_p10_p25_p50_p75_p90_p99_p999": [
+    348.0,
+    379.0,
+    391.0,
+    587.0,
+    1824.8000000000002,
+    54132.04000000028,
+    166718.41599999592
+   ],
+   "share_gt_10kB": 0.05335489086499596,
+   "share_gt_100kB": 0.004850444624090542,
+   "btc_gt_10kB": 8497.47339062,
+   "btc_gt_100kB": 26.60540415,
+   "min": 231,
+   "max": 195190
+  }
+ }
+}

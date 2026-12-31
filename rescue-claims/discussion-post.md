@@ -20,7 +20,7 @@ What it costs:
 
 1. Safety of reused addresses becomes a liveness assumption: someone submits the proof and a
    miner includes it within four weeks. An index or filter gives it by rule. duncan0k's census
-   has about 3.3M BTC in reused P2PKH and P2WPKH.
+   has about 3.3M BTC in P2PKH and P2WPKH with the key on chain.
 2. Anyone who holds a holder's pubkey can cancel that holder's honest claim with no quantum
    computer. The holder loses the bond and the miner of that block is paid it, so a miner who
    learns the key profits. A non-HD wallet is then frozen once EC spending is restricted. I see
@@ -29,17 +29,21 @@ What it costs:
    real one.
 4. No aggregation: one output and one bond per address.
 
-Two things I could not work out:
+I then counted what the challenge would save. To block 982,413, about 1.02 billion P2PKH and
+P2WPKH addresses have been spent from at least once: 20 GB as a list of hashes, 1.8 GB as a
+Bloom filter at 0.1% false positives. Only 7.8 million of them hold coins, which is a 156 MB
+list if it is taken once at the fork, as Boris suggested. (Address-level matching only, so
+these are lower bounds.) At those sizes I think the trade above is bad for keys that are on
+chain.
 
-- How large is the index or filter really? A Bloom filter at 0.1% false positives is about
-  180 MB per 100 million keys, but I have no count of keys. If it is a few hundred MB I assume
-  the trade above is bad, and the part worth keeping is "publish the key on chain, then it
-  counts" as the way off-chain keys enter the filter.
-- Was this discussed and dropped? I found Shrinc-ray's interactive claims and Boris's one-time
-  scan.
+What may be worth keeping is the rule for your TODO: an off-chain key enters the list or
+filter when someone publishes it on chain in a defined position. Two questions:
 
-Proof format, a Python checker with vectors and a simulator (no node code, not reviewed by
-anyone):
+- Does that rule work for Lifejacket, or does a publication window reopen the problem?
+- Was a challenge like this discussed and dropped? I found Shrinc-ray's interactive claims.
+
+Proof format, a Python checker with vectors, a simulator and the scan scripts (no node code,
+not reviewed by anyone):
 https://github.com/schnej11/post-quantum-cryptography-bip-proposal/blob/main/rescue-claims/rescue-claims.md
 
 I am not proposing a BIP, and I am not arguing for or against restricting EC spending.
