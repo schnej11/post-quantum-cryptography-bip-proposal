@@ -1,6 +1,6 @@
 # Contestable rescue claims: a headers-only challenge to hashed-key rescue
 
-Version 0.4.1. Status: discussion draft. Licence: BSD-3-Clause.
+Version 0.4.2. Status: discussion draft. Licence: BSD-3-Clause.
 Author: Jake Schneider <jacobnealschneider@gmail.com>
 
 ## Summary
@@ -33,8 +33,8 @@ Main costs, detailed under [Security](#security):
 - Part 1 alone protects no coin. It needs a rule like the one in Part 2.
 
 Measured result: a scan of the chain to block 982,413 ([`census/`](../census/README.md)) puts
-what the veto saves at 1.8 GB for a filter over every key ever shown, or 156 MB for a list of
-exposed addresses that hold coins. At those sizes I expect a list or filter to be the better
+what the veto saves at 3.2 GB for a filter over every key ever shown, or 170 MB for a list of
+exposed single-key addresses that hold coins. At those sizes I expect a list or filter to be the better
 design for keys on chain; see [What the veto replaces](#what-the-veto-replaces). The exposure
 proof and the rule for keys known off chain may still be of use.
 
@@ -67,10 +67,12 @@ hashed outputs with no key or script on chain. This is an upper bound for preima
 includes script outputs and keys disclosed off chain. Reused P2PKH and P2WPKH outputs, whose
 safety here depends on vetoes, held about 3.3 million BTC.
 
-A scan made for this note, to block 982,413, is in [`census/`](../census/README.md). It
-counts an address as exposed only when that address itself has been spent from, so it is a
-lower bound: 2,368,837 BTC on 7,805,966 funded P2PKH and P2WPKH addresses. The published
-census also matches keys shown under other output types and finds more.
+A scan made for this note is in [`census/`](../census/README.md). It follows keys across
+output types. At block 975,019 it gives the published census's unspent amounts to the satoshi
+and its exposed P2PKH and P2WPKH amounts to within 111 BTC, a difference it itemises. Exposed
+balances have fallen since: at block 982,413 the scan finds 2,370,967 BTC on 7,859,039 funded
+P2PKH and P2WPKH addresses whose key is on chain, and 313,805 BTC on 645,082 P2SH-P2WPKH
+addresses.
 
 ## Part 1: preimage claims, the exposure proof and the veto
 
@@ -242,17 +244,18 @@ With the veto, consensus keeps no record of keys. A watcher still needs an index
 key behind a named address.
 
 The size of what consensus avoids depends on what is recorded. The scan gives two counts at
-block 982,413. `N` = 1,021,315,486 P2PKH and P2WPKH addresses have ever been spent from.
-`M` = 7,805,966 of them hold coins.
+block 982,413. `N` is the number of distinct public keys shown anywhere on chain, about
+1,793,555,606 (an estimate, standard error 0.025%). `M` = 8,500,499 is the number of funded
+P2PKH, P2WPKH and P2SH-P2WPKH addresses whose key is among them.
 
 | Structure | Size | At `N` (every key ever shown) | At `M` (funded at a snapshot) |
 |:--|:--|:--|:--|
-| Index, 20-byte entries | 20 bytes each | 20.4 GB | 156 MB |
-| Index, 32-byte entries | 32 bytes each | 32.7 GB | 250 MB |
-| Bloom filter, false-positive rate `p` = 1% | `log2(1/p)/ln 2` bits each | 1.22 GB | 9.4 MB |
-| Bloom filter, `p` = 0.1% | same formula | 1.84 GB | 14.0 MB |
-| Xor filter,[^xor] `k`-bit fingerprints, `p` = 2<sup>-k</sup>, `k` = 7 | `1.23·k` bits each | 1.10 GB | 8.4 MB |
-| Xor filter, `k` = 10 | same formula | 1.57 GB | 12.0 MB |
+| Index, 20-byte entries | 20 bytes each | 35.9 GB | 170 MB |
+| Index, 32-byte entries | 32 bytes each | 57.4 GB | 272 MB |
+| Bloom filter, false-positive rate `p` = 1% | `log2(1/p)/ln 2` bits each | 2.15 GB | 10.2 MB |
+| Bloom filter, `p` = 0.1% | same formula | 3.22 GB | 15.3 MB |
+| Xor filter,[^xor] `k`-bit fingerprints, `p` = 2<sup>-k</sup>, `k` = 7 | `1.23·k` bits each | 1.93 GB | 9.1 MB |
+| Xor filter, `k` = 10 | same formula | 2.76 GB | 13.1 MB |
 
 A consensus filter is the alternative to weigh. Lifejacket notes that a false positive "would
 not destroy coins, but only require what would otherwise be a lifeboat spend to instead use the
@@ -265,13 +268,13 @@ lifejacket mechanism", its BIP 32 proof. Under a filter:
 
 A snapshot list is exact and small. If spending by EC signature stops at a height, no key is
 shown by an ordinary spend after it, and the addresses that matter are the exposed ones that
-hold coins then: 156 MB as a plain list of 20-byte hashes. The list misses an exposed address
-that is empty at the snapshot and is paid later. Both counts are lower bounds, because the
-scan does not match a key shown under one output type to an address of another type.
+hold coins then: 170 MB as a plain list of 20-byte hashes. The list misses an exposed address
+that is empty at the snapshot and is paid later. `N` grows by about 317,000 keys a day. Keys
+inside scripts that have not been revealed are not counted.
 
 At these sizes I expect a snapshot list or a filter to be the better design for keys on chain.
 The veto adds a liveness assumption and three ways to harm an honest holder to save at most
-1.8 GB, or 156 MB. Two things remain of this note. One is the exposure proof format. The other is
+3.2 GB, or 170 MB. Two things remain of this note. One is the exposure proof format. The other is
 the rule for keys known off chain, a case Lifejacket leaves as a TODO: a key counts once it is
 published on chain. A filter can take that rule by adding keys published in a defined position,
 with no bond and no window.
@@ -315,11 +318,10 @@ funds: one input and a zero-value `OP_RETURN` output suffice.
 A veto's virtual size is about `86 + (len(tx) + len(coinbase) + 64·m) / 4` vbytes. With a
 250-byte coinbase and `m = 12` this is 402 vbytes for a 250-byte exposing transaction, 2,840
 for 10 kB and 25,341 for 100 kB. The floor of 100,000 sat then pays 249, 35 and 3.9 sat/vB. The
-watcher picks the smallest transaction that shows the key. Over the 7,805,966 funded reused P2PKH and P2WPKH addresses in the
-[scan](../census/README.md), that size has median 225 bytes, 90th percentile 819 bytes and
-99th percentile 48.4 kB. It is above 10 kB for 4.4% of them, holding 8,537 BTC, and above
-100 kB for 0.29%, holding 96 BTC. The scan measures the smallest transaction that spends from
-the address; a key shown elsewhere can give a smaller proof.
+watcher picks the smallest transaction that shows the key. Over the 7,859,039 funded P2PKH and P2WPKH addresses with the key on chain in the
+[scan](../census/README.md), that size has median 225 bytes, 90th percentile 818 bytes and
+99th percentile 48.1 kB. It is above 10 kB for 4.4% of them, holding 8,511 BTC, and above
+100 kB for 0.29%, holding 97 BTC.
 [Republishing the key](#keys-known-off-chain) gives a smaller proof.
 
 #### Burial and the maturity bound

@@ -7,7 +7,7 @@ Hashstone drafts.
 
 ## Contestable rescue claims
 
-A design note for discussion, version 0.4.1. It is not a BIP and no BIP number is requested. It
+A design note for discussion, version 0.4.2. It is not a BIP and no BIP number is requested. It
 takes no position on whether legacy spending should be restricted.
 
 Part 1 of the note specifies a headers-only challenge to hashed-key rescue: a claim made with a
@@ -32,7 +32,7 @@ pass. There is no node implementation and no external review.
 | [`rescue-claims/simulation/`](rescue-claims/simulation/) | Scenario simulator that runs adversarial cases against `reference.py`; [`results.md`](rescue-claims/simulation/results.md) is its output |
 | [`rescue-claims/key-registration-note.md`](rescue-claims/key-registration-note.md) | Short note: a rule for keys that are public but not on chain |
 | [`rescue-claims/discussion-post.md`](rescue-claims/discussion-post.md) | Draft reply for the recovery thread on Delving Bitcoin |
-| [`census/`](census/) | Scan of all transactions to block 982,413: address counts, exposed balances and proof sizes, with the scripts |
+| [`census/`](census/) | Scan of all transactions to block 982,413, following keys across output types: exposed balances, key counts, list and filter sizes, proof sizes, and a reconciliation with duncan0k's census at block 975,019, with the scripts |
 | [`outreach/`](outreach/) | Draft texts for upstream issues and review comments; not yet posted |
 | [`wayscript-vectors/`](wayscript-vectors/) | Independent Python implementation of the Waystone P2MR and Wayscript drafts, with 556 test vectors, a second implementation that cross-checks them, and notes on the spec text |
 | [`tapscript-c2-vectors/`](tapscript-c2-vectors/) | Independent Python implementation of the Hashstone tapscript-c2 draft, 780 new test vectors, and a harness that runs vectors through the draft's Bitcoin Core branch |

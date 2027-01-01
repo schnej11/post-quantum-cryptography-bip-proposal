@@ -15,6 +15,8 @@ It is written against these versions of the drafts:
 | `bip-0363.md`, `impl/shrincs.py` | https://github.com/bitcoin/bips (pull request 2407) | `19e39029f73ff8a1b096ec67798d8d9675955406` |
 | `bip-0340/test-vectors.csv` | https://github.com/bitcoin/bips (master) | `c050b5afcd11571f65e0d3b7cf6a6e5b735c6d79` |
 
+Pull request 1 has since moved to `4e627ca`. The diff from `411ae09` changes rationale text only, no rule.
+
 ## Files
 
 - `wayscript_ref.py`: the implementation. Python 3, standard library only. BIP340 and RIPEMD-160 are implemented in the file; secp521r1 Schnorr and SHRINCS are the unmodified upstream reference implementations in `upstream/` (see `upstream/README.md`).

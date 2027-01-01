@@ -1,0 +1,12 @@
+{
+ "note": "How the published run went, read from its logs. Not computed by the scripts.",
+ "cores": 4,
+ "processes": 2,
+ "peak_memory_gb": 5,
+ "peak_disk_gb": 45,
+ "pass1_minutes": 76,
+ "merge1_minutes": 25,
+ "pass2_minutes": 223,
+ "zero_minutes": 47,
+ "final_minutes": 4
+}

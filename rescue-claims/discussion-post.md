@@ -20,7 +20,8 @@ What it costs:
 
 1. Safety of reused addresses becomes a liveness assumption: someone submits the proof and a
    miner includes it within four weeks. An index or filter gives it by rule. duncan0k's census
-   has about 3.3M BTC in P2PKH and P2WPKH with the key on chain.
+   has about 3.3M BTC in P2PKH and P2WPKH with the key on chain at block 975,019; I get 2.37M
+   at 982,413.
 2. Anyone who holds a holder's pubkey can cancel that holder's honest claim with no quantum
    computer. The holder loses the bond and the miner of that block is paid it, so a miner who
    learns the key profits. A non-HD wallet is then frozen once EC spending is restricted. I see
@@ -29,12 +30,13 @@ What it costs:
    real one.
 4. No aggregation: one output and one bond per address.
 
-I then counted what the challenge would save. To block 982,413, about 1.02 billion P2PKH and
-P2WPKH addresses have been spent from at least once: 20 GB as a list of hashes, 1.8 GB as a
-Bloom filter at 0.1% false positives. Only 7.8 million of them hold coins, which is a 156 MB
-list if it is taken once at the fork, as Boris suggested. (Address-level matching only, so
-these are lower bounds.) At those sizes I think the trade above is bad for keys that are on
-chain.
+I then counted what the challenge would save. To block 982,413, about 1.79 billion distinct
+public keys have been shown on chain: 36 GB as a list of 20-byte hashes, 3.2 GB as a Bloom
+filter at 0.1% false positives. Only 8.5 million funded P2PKH, P2WPKH and P2SH-P2WPKH
+addresses have their key among them, which is a 170 MB list if it is taken once at the fork,
+as Boris suggested. (Keys are followed across output types; at 975,019 the scan gives
+duncan0k's unspent amounts to the satoshi.) At those sizes I think the trade above is bad for
+keys that are on chain.
 
 What may be worth keeping is the rule for your TODO: an off-chain key enters the list or
 filter when someone publishes it on chain in a defined position. Two questions:

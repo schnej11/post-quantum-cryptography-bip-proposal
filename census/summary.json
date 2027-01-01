@@ -1,310 +1,3558 @@
 {
- "types": {
-  "pubkeyhash": {
-   "addresses_ever": 609547074,
-   "addresses_spent_from_ever": 592594415,
-   "funded": 20763882,
-   "funded_btc": 4189802.65826581,
-   "funded_exposed": 3811762,
-   "funded_exposed_btc": 911792.41923584
-  },
-  "scripthash": {
-   "addresses_ever": 390585953,
-   "addresses_spent_from_ever": 385709773,
-   "funded": 5886062,
-   "funded_btc": 2828207.77821835,
-   "funded_exposed": 1009883,
-   "funded_exposed_btc": 441896.50877536
-  },
-  "witness_v0_keyhash": {
-   "addresses_ever": 448830483,
-   "addresses_spent_from_ever": 428721071,
-   "funded": 24103614,
-   "funded_btc": 9323552.04409051,
-   "funded_exposed": 3994204,
-   "funded_exposed_btc": 1457044.93848593
-  },
-  "witness_v0_scripthash": {
-   "addresses_ever": 41345736,
-   "addresses_spent_from_ever": 40186982,
-   "funded": 1256085,
-   "funded_btc": 1925159.94169684,
-   "funded_exposed": 97331,
-   "funded_exposed_btc": 770846.84756078
-  },
-  "witness_v1_taproot": {
-   "addresses_ever": 85226820,
-   "addresses_spent_from_ever": 82073256,
-   "funded": 5171242,
-   "funded_btc": 168795.51459745,
-   "funded_exposed": 2017783,
-   "funded_exposed_btc": 39554.57096737
-  },
+ "snapshot_heights": [
+  975019,
+  978760,
+  981048
+ ],
+ "tip_height": 982413,
+ "evaluated_heights": [
+  975019,
+  978760,
+  981048,
+  982413
+ ],
+ "months": 216,
+ "files": 6600,
+ "transactions": 1507261967,
+ "pass2_months": 216,
+ "net_by_dataset_type_sats": {
   "anchor": {
-   "addresses_ever": 1,
-   "addresses_spent_from_ever": 1,
-   "funded": 0,
-   "funded_btc": 0.0,
-   "funded_exposed": 0,
-   "funded_exposed_btc": 0.0
-  },
-  "witness_unknown": {
-   "addresses_ever": 97806,
-   "addresses_spent_from_ever": 97725,
-   "funded": 82,
-   "funded_btc": 0.00044772,
-   "funded_exposed": 1,
-   "funded_exposed_btc": 5.46e-06
-  }
- },
- "noaddr": {
-  "pubkey": {
-   "net_btc": 1694268.7249854999,
-   "events": 7116628
+   "975019": -56684,
+   "978760": -56684,
+   "981048": -56684,
+   "982413": -56684
   },
   "multisig": {
-   "net_btc": 50.91117076999997,
-   "events": 3124020
-  },
-  "nulldata": {
-   "net_btc": 51.233408360000006,
-   "events": 305031338
+   "975019": 5836656123,
+   "978760": 5829135707,
+   "981048": 5091461513,
+   "982413": 5091117077
   },
   "nonstandard": {
-   "net_btc": 2626.79753814,
-   "events": 784833
+   "975019": 262760700649,
+   "978760": 262679941121,
+   "981048": 262679931368,
+   "982413": 262679753814
+  },
+  "nulldata": {
+   "975019": 5117780502,
+   "978760": 5119741590,
+   "981048": 5122501125,
+   "982413": 5123340836
+  },
+  "pubkey": {
+   "975019": 171476881108232,
+   "978760": 170966879117067,
+   "981048": 169426872496550,
+   "982413": 169426872498550
+  },
+  "pubkeyhash": {
+   "975019": 450229380740877,
+   "978760": 448444068884482,
+   "981048": 420926305683566,
+   "982413": 418980259425240
+  },
+  "scripthash": {
+   "975019": 367816709519000,
+   "978760": 364839220300477,
+   "981048": 289917614494155,
+   "982413": 282820777779119
+  },
+  "witness_unknown": {
+   "975019": 53828445,
+   "978760": 54482259,
+   "981048": 75248,
+   "982413": 101456
+  },
+  "witness_v0_keyhash": {
+   "975019": 831006670596942,
+   "978760": 832152574807885,
+   "981048": 924025477737094,
+   "982413": 932355129967076
+  },
+  "witness_v0_scripthash": {
+   "975019": 167882915190045,
+   "978760": 174835895393564,
+   "981048": 191436681470306,
+   "982413": 192515994169684
+  },
+  "witness_v1_taproot": {
+   "975019": 22254528090965,
+   "978760": 20597594907628,
+   "981048": 16819070860855,
+   "982413": 16879551058928
   }
  },
- "max_height": 982413,
- "months": 216,
- "proof_bytes": {
-  "pubkeyhash/all": {
-   "addresses": 3811762,
-   "btc": 911792.41923584,
-   "quantiles_p10_p25_p50_p75_p90_p99_p999": [
-    192.0,
-    225.0,
-    256.0,
-    403.0,
-    941.0,
-    51346.0,
-    90594.0
-   ],
-   "share_gt_10kB": 0.04039654102223591,
-   "share_gt_100kB": 7.870375957365649e-07,
-   "btc_gt_10kB": 2956.96076348,
-   "btc_gt_100kB": 0.00068002,
-   "min": 167,
-   "max": 357201
+ "events_by_dataset_type": {
+  "outputs/pubkey": 3580370,
+  "inputs/pubkey": 3536258,
+  "outputs/pubkeyhash": 1436562150,
+  "inputs/pubkeyhash": 1393687654,
+  "outputs/nonstandard": 466833,
+  "inputs/nonstandard": 318000,
+  "outputs/multisig": 2782246,
+  "inputs/multisig": 341774,
+  "outputs/scripthash": 791737079,
+  "inputs/scripthash": 780546018,
+  "outputs/nulldata": 305031338,
+  "outputs/witness_v0_keyhash": 1090995174,
+  "outputs/witness_v0_scripthash": 62968836,
+  "inputs/witness_v0_keyhash": 1041202925,
+  "inputs/witness_v0_scripthash": 60098451,
+  "outputs/witness_unknown": 5093269,
+  "outputs/witness_v1_taproot": 377733250,
+  "inputs/witness_v1_taproot": 326264635,
+  "outputs/anchor": 5855271,
+  "inputs/witness_unknown": 5093180,
+  "inputs/anchor": 5855278
+ },
+ "outputs_minus_inputs_by_dataset_type": {
+  "anchor": {
+   "975019": -7,
+   "978760": -7,
+   "981048": -7,
+   "982413": -7
   },
-  "pubkeyhash/ge_100k_sat": {
-   "addresses": 1059362,
-   "btc": 911400.55380541,
-   "quantiles_p10_p25_p50_p75_p90_p99_p999": [
-    192.0,
-    224.0,
-    226.0,
-    372.0,
-    1336.0,
-    51343.0,
-    84994.11199999973
-   ],
-   "share_gt_10kB": 0.044991230570853025,
-   "share_gt_100kB": 0.0,
-   "btc_gt_10kB": 2943.36871061,
-   "btc_gt_100kB": null,
-   "min": 168,
-   "max": 99999
+  "multisig": {
+   "975019": 2442318,
+   "978760": 2441110,
+   "981048": 2440727,
+   "982413": 2440472
   },
-  "pubkeyhash/ge_1_btc": {
-   "addresses": 33203,
-   "btc": 862639.6596875,
-   "quantiles_p10_p25_p50_p75_p90_p99_p999": [
-    193.0,
-    223.0,
-    225.0,
-    259.0,
-    797.0,
-    14791.0,
-    67373.46400000868
-   ],
-   "share_gt_10kB": 0.01307110803240671,
-   "share_gt_100kB": 0.0,
-   "btc_gt_10kB": 1931.31733617,
-   "btc_gt_100kB": null,
-   "min": 187,
-   "max": 98480
+  "nonstandard": {
+   "975019": 197324,
+   "978760": 148859,
+   "981048": 148842,
+   "982413": 148833
   },
-  "witness_v0_keyhash/all": {
-   "addresses": 3994204,
-   "btc": 1457044.93848593,
-   "quantiles_p10_p25_p50_p75_p90_p99_p999": [
-    192.0,
-    222.0,
-    223.0,
-    278.0,
-    785.0,
-    40357.0,
-    174853.0
-   ],
-   "share_gt_10kB": 0.047612740861508324,
-   "share_gt_100kB": 0.005675473761480385,
-   "btc_gt_10kB": 5579.9981839,
-   "btc_gt_100kB": 96.45395541,
-   "min": 174,
-   "max": 218337
+  "nulldata": {
+   "975019": 287141507,
+   "978760": 295664719,
+   "981048": 300519362,
+   "982413": 305031338
   },
-  "witness_v0_keyhash/ge_100k_sat": {
-   "addresses": 1123551,
-   "btc": 1456626.0126239,
-   "quantiles_p10_p25_p50_p75_p90_p99_p999": [
-    192.0,
-    222.0,
-    223.0,
-    372.0,
-    2552.0,
-    42107.0,
-    189622.0
-   ],
-   "share_gt_10kB": 0.07525782096228832,
-   "share_gt_100kB": 0.00322192762055305,
-   "btc_gt_10kB": 5542.51829284,
-   "btc_gt_100kB": 91.68361359,
-   "min": 176,
-   "max": 218337
+  "pubkey": {
+   "975019": 44535,
+   "978760": 44469,
+   "981048": 44110,
+   "982413": 44112
   },
-  "witness_v0_keyhash/ge_1_btc": {
-   "addresses": 49240,
-   "btc": 1390048.99498907,
-   "quantiles_p10_p25_p50_p75_p90_p99_p999": [
-    193.0,
-    222.0,
-    223.0,
-    226.0,
-    488.0,
-    15069.0,
-    37159.0
-   ],
-   "share_gt_10kB": 0.012408610885458976,
-   "share_gt_100kB": 0.00018277822908204712,
-   "btc_gt_10kB": 4321.25476148,
-   "btc_gt_100kB": 44.04223483,
-   "min": 190,
-   "max": 201978
+  "pubkeyhash": {
+   "975019": 43720752,
+   "978760": 43031047,
+   "981048": 42880113,
+   "982413": 42874496
   },
-  "scripthash/all": {
-   "addresses": 1009883,
-   "btc": 441896.50877536,
-   "quantiles_p10_p25_p50_p75_p90_p99_p999": [
-    138.0,
-    139.0,
-    201.0,
-    554.0,
-    4131.0,
-    57163.0,
-    84132.0
-   ],
-   "share_gt_10kB": 0.06703548826943319,
-   "share_gt_100kB": 0.0,
-   "btc_gt_10kB": 1665.70740821,
-   "btc_gt_100kB": null,
-   "min": 90,
-   "max": 99402
+  "scripthash": {
+   "975019": 11715505,
+   "978760": 11408321,
+   "981048": 11210105,
+   "982413": 11191061
   },
-  "scripthash/ge_100k_sat": {
-   "addresses": 255651,
-   "btc": 441780.74674554,
-   "quantiles_p10_p25_p50_p75_p90_p99_p999": [
-    138.0,
-    139.0,
-    193.0,
-    462.5,
-    3442.0,
-    59344.0,
-    84860.75000000003
-   ],
-   "share_gt_10kB": 0.05929176885676176,
-   "share_gt_100kB": 0.0,
-   "btc_gt_10kB": 1656.74044329,
-   "btc_gt_100kB": null,
-   "min": 95,
-   "max": 99363
+  "witness_unknown": {
+   "975019": 97126,
+   "978760": 98160,
+   "981048": 41,
+   "982413": 89
   },
-  "scripthash/ge_1_btc": {
-   "addresses": 15195,
-   "btc": 426909.90422142,
-   "quantiles_p10_p25_p50_p75_p90_p99_p999": [
-    138.0,
-    138.0,
-    139.0,
-    203.0,
-    510.0,
-    15993.0,
-    50295.0
-   ],
-   "share_gt_10kB": 0.017242513984863442,
-   "share_gt_100kB": 0.0,
-   "btc_gt_10kB": 1226.04656615,
-   "btc_gt_100kB": null,
-   "min": 105,
-   "max": 91055
+  "witness_v0_keyhash": {
+   "975019": 49586772,
+   "978760": 49674119,
+   "981048": 49780804,
+   "982413": 49792249
   },
-  "witness_v0_scripthash/all": {
-   "addresses": 97331,
-   "btc": 770846.84756078,
-   "quantiles_p10_p25_p50_p75_p90_p99_p999": [
-    379.0,
-    549.0,
-    1263.0,
-    5808.5,
-    44474.0,
-    88753.7,
-    116967.0
-   ],
-   "share_gt_10kB": 0.18041528392803938,
-   "share_gt_100kB": 0.0016027781487912382,
-   "btc_gt_10kB": 8828.68980372,
-   "btc_gt_100kB": 27.18644266,
-   "min": 194,
-   "max": 299175
+  "witness_v0_scripthash": {
+   "975019": 2838697,
+   "978760": 2823371,
+   "981048": 2863178,
+   "982413": 2870385
   },
-  "witness_v0_scripthash/ge_100k_sat": {
-   "addresses": 32139,
-   "btc": 770834.19025533,
-   "quantiles_p10_p25_p50_p75_p90_p99_p999": [
-    378.0,
-    466.0,
-    1890.0,
-    15880.0,
-    58832.0,
-    88646.0,
-    116967.0
-   ],
-   "share_gt_10kB": 0.2762687078004916,
-   "share_gt_100kB": 0.0030181399545723265,
-   "btc_gt_10kB": 8826.45554376,
-   "btc_gt_100kB": 27.16191066,
-   "min": 195,
-   "max": 268921
-  },
-  "witness_v0_scripthash/ge_1_btc": {
-   "addresses": 1237,
-   "btc": 769761.54074846,
-   "quantiles_p10_p25_p50_p75_p90_p99_p999": [
-    348.0,
-    379.0,
-    391.0,
-    587.0,
-    1824.8000000000002,
-    54132.04000000028,
-    166718.41599999592
-   ],
-   "share_gt_10kB": 0.05335489086499596,
-   "share_gt_100kB": 0.004850444624090542,
-   "btc_gt_10kB": 8497.47339062,
-   "btc_gt_100kB": 26.60540415,
-   "min": 231,
-   "max": 195190
+  "witness_v1_taproot": {
+   "975019": 53016095,
+   "978760": 52304182,
+   "981048": 51639673,
+   "982413": 51468615
   }
+ },
+ "checks": {
+  "blocks_seen": 982414,
+  "blocks_expected": 982414,
+  "type_vs_pattern_mismatches": {
+   "outputs": 0,
+   "inputs": 0
+  },
+  "inputs_keyed_from_scriptsig": 4368,
+  "supply": {
+   "975019": {
+    "sum_of_all_net_values_sats": 2010940854155096,
+    "coinbase_outputs_minus_fees_sats": 2010940859667230,
+    "subsidy_schedule_sats": 2010943750000000,
+    "fees_sats": 30083400286165,
+    "coinbase_outputs_sats": 2041024259953395,
+    "unclaimed_by_miners_sats": 2890332770,
+    "subsidy_minus_sum_sats": 2895844904
+   },
+   "978760": {
+    "sum_of_all_net_values_sats": 2012109916655096,
+    "coinbase_outputs_minus_fees_sats": 2012109922167230,
+    "subsidy_schedule_sats": 2012112812500000,
+    "fees_sats": 30092080441449,
+    "coinbase_outputs_sats": 2042202002608679,
+    "unclaimed_by_miners_sats": 2890332770,
+    "subsidy_minus_sum_sats": 2895844904
+   },
+   "981048": {
+    "sum_of_all_net_values_sats": 2012824916655096,
+    "coinbase_outputs_minus_fees_sats": 2012824922167230,
+    "subsidy_schedule_sats": 2012827812500000,
+    "fees_sats": 30098240442399,
+    "coinbase_outputs_sats": 2042923162609629,
+    "unclaimed_by_miners_sats": 2890332770,
+    "subsidy_minus_sum_sats": 2895844904
+   },
+   "982413": {
+    "sum_of_all_net_values_sats": 2013251479155096,
+    "coinbase_outputs_minus_fees_sats": 2013251484667230,
+    "subsidy_schedule_sats": 2013254375000000,
+    "fees_sats": 30100910529405,
+    "coinbase_outputs_sats": 2043352395196635,
+    "unclaimed_by_miners_sats": 2890332770,
+    "subsidy_minus_sum_sats": 2895844904
+   }
+  },
+  "negative_balances": {
+   "975019": {
+    "programs": 0,
+    "sats": 0
+   },
+   "978760": {
+    "programs": 0,
+    "sats": 0
+   },
+   "981048": {
+    "programs": 0,
+    "sats": 0
+   },
+   "982413": {
+    "programs": 33,
+    "sats": -81286849
+   }
+  },
+  "funded_sats_minus_dataset_type_net": {
+   "975019": {
+    "p2pkh": 0,
+    "p2sh": 0,
+    "p2wpkh": 0,
+    "p2wsh": 0,
+    "p2tr": 0
+   },
+   "978760": {
+    "p2pkh": 0,
+    "p2sh": 0,
+    "p2wpkh": 0,
+    "p2wsh": 0,
+    "p2tr": 0
+   },
+   "981048": {
+    "p2pkh": 0,
+    "p2sh": 0,
+    "p2wpkh": 0,
+    "p2wsh": 0,
+    "p2tr": 0
+   },
+   "982413": {
+    "p2pkh": 0,
+    "p2sh": 0,
+    "p2wpkh": 0,
+    "p2wsh": 0,
+    "p2tr": 0
+   }
+  },
+  "pass2_counters": {
+   "x_per_batch": 2776734334,
+   "x_skipped_cached": 680246715,
+   "x_not_on_curve": 1035314,
+   "x_with_hits": 104534358,
+   "bad_65_byte_key": 368672,
+   "scripts": 1107286324,
+   "hit_overflow": 0
+  },
+  "pass2_transactions": 1507261967,
+  "unspendable_outputs_not_typed_nulldata": {
+   "975019": {
+    "outputs": 367,
+    "sats": 600
+   },
+   "978760": {
+    "outputs": 367,
+    "sats": 600
+   },
+   "981048": {
+    "outputs": 367,
+    "sats": 600
+   },
+   "982413": {
+    "outputs": 367,
+    "sats": 600
+   }
+  },
+  "transactions_up_to_height": {
+   "975019": 1476123483,
+   "978760": 1491366669,
+   "981048": 1500429825,
+   "982413": 1507261967
+  },
+  "hit_rows_by_class_encoding_same": [
+   [
+    0,
+    0,
+    0,
+    24384,
+    13863
+   ],
+   [
+    0,
+    0,
+    1,
+    12522413,
+    5012370
+   ],
+   [
+    0,
+    1,
+    0,
+    24463,
+    13797
+   ],
+   [
+    0,
+    1,
+    1,
+    12538977,
+    5013767
+   ],
+   [
+    0,
+    2,
+    0,
+    1221,
+    491
+   ],
+   [
+    0,
+    2,
+    1,
+    876584,
+    332556
+   ],
+   [
+    0,
+    3,
+    0,
+    1336,
+    544
+   ],
+   [
+    0,
+    3,
+    1,
+    881793,
+    333009
+   ],
+   [
+    1,
+    0,
+    0,
+    9515,
+    5288
+   ],
+   [
+    1,
+    0,
+    1,
+    1302550,
+    479928
+   ],
+   [
+    1,
+    1,
+    0,
+    8929,
+    5146
+   ],
+   [
+    1,
+    1,
+    1,
+    1301106,
+    478942
+   ],
+   [
+    1,
+    2,
+    0,
+    114,
+    3
+   ],
+   [
+    1,
+    2,
+    1,
+    107,
+    6
+   ],
+   [
+    1,
+    3,
+    0,
+    11,
+    8
+   ],
+   [
+    1,
+    3,
+    1,
+    19,
+    11
+   ],
+   [
+    2,
+    0,
+    0,
+    3898041,
+    1404725
+   ],
+   [
+    2,
+    1,
+    0,
+    747,
+    116
+   ],
+   [
+    2,
+    2,
+    0,
+    50,
+    21
+   ],
+   [
+    2,
+    3,
+    0,
+    10,
+    2
+   ],
+   [
+    3,
+    0,
+    0,
+    46,
+    19
+   ],
+   [
+    3,
+    1,
+    0,
+    384265,
+    172227
+   ],
+   [
+    3,
+    2,
+    0,
+    329,
+    205
+   ],
+   [
+    4,
+    0,
+    0,
+    49,
+    48
+   ],
+   [
+    4,
+    1,
+    0,
+    475,
+    184
+   ],
+   [
+    4,
+    2,
+    0,
+    458015,
+    251839
+   ]
+  ],
+  "spent_from_vs_hits": {
+   "p2pkh": {
+    "funded_spent_from": 4338378,
+    "no_own_hit": 0,
+    "own_hit_later_than_spend": 0,
+    "own_hit_earlier_than_spend": 5557
+   },
+   "p2sh": {
+    "funded_spent_from": 1403747,
+    "no_own_hit": 0,
+    "own_hit_later_than_spend": 0,
+    "own_hit_earlier_than_spend": 0
+   },
+   "p2wpkh": {
+    "funded_spent_from": 6305804,
+    "no_own_hit": 0,
+    "own_hit_later_than_spend": 0,
+    "own_hit_earlier_than_spend": 5668
+   },
+   "p2wsh": {
+    "funded_spent_from": 251839,
+    "no_own_hit": 0,
+    "own_hit_later_than_spend": 0,
+    "own_hit_earlier_than_spend": 0
+   }
+  },
+  "T_entries": 55388583,
+  "expected_false_hits_from_64_bit_keys": 0.07667413266834355,
+  "known": {
+   "rows": [
+    {
+     "height": 0,
+     "txid": "4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b",
+     "outputs": [
+      [
+       "pubkey",
+       5000000000
+      ]
+     ]
+    },
+    {
+     "height": 91842,
+     "txid": "d5d27987d2a3dfc724e359870c6644b40e497bdc0589a033220fe15429d88599",
+     "outputs": [
+      [
+       "pubkey",
+       5000000000
+      ]
+     ]
+    },
+    {
+     "height": 91722,
+     "txid": "e3bf3d07d4b0375638d5f1db5255fe07ba2c4cb067cd81b84ee974b6585fb468",
+     "outputs": [
+      [
+       "pubkey",
+       5000000000
+      ]
+     ]
+    },
+    {
+     "height": 91812,
+     "txid": "d5d27987d2a3dfc724e359870c6644b40e497bdc0589a033220fe15429d88599",
+     "outputs": [
+      [
+       "pubkey",
+       5000000000
+      ]
+     ]
+    },
+    {
+     "height": 91880,
+     "txid": "e3bf3d07d4b0375638d5f1db5255fe07ba2c4cb067cd81b84ee974b6585fb468",
+     "outputs": [
+      [
+       "pubkey",
+       5000000000
+      ]
+     ]
+    }
+   ],
+   "duplicate_txids": {
+    "d5d27987d2a3dfc724e359870c6644b40e497bdc0589a033220fe15429d88599": 2,
+    "e3bf3d07d4b0375638d5f1db5255fe07ba2c4cb067cd81b84ee974b6585fb468": 2
+   },
+   "sats_listed_but_not_in_utxo_set": 15000000000
+  },
+  "tip_check": {
+   "from_height": 981049,
+   "to_height": 982413,
+   "transactions": 6832142,
+   "distinct_txids": 6831099,
+   "blocks": 1365,
+   "txids_listed_twice": 1043,
+   "output_value_of_those_sats": 8338486,
+   "first_listing_by_block": [
+    [
+     982106,
+     1043
+    ]
+   ],
+   "second_listing_by_block": [
+    [
+     982113,
+     399
+    ],
+    [
+     982121,
+     644
+    ]
+   ],
+   "blocks_of_first_listing": [
+    {
+     "height": 982106,
+     "transactions": 5193,
+     "output_value_sats": 260536714595,
+     "listed_again_later": 1043
+    }
+   ]
+  },
+  "fee_check": {
+   "months": {
+    "2026-06": {
+     "net_minus_coinbase_outputs_less_fees_sats": -1763650,
+     "transactions_with_input_value_column_off": 5242,
+     "transactions_with_output_value_column_off": 0,
+     "input_value_column_minus_nested_sats": -1763650,
+     "fee_column_minus_nested_inputs_less_outputs_sats": -1763650,
+     "of_which_fee_column_zero": 5242,
+     "blocks": {
+      "955173": 5242
+     },
+     "example": {
+      "txid": "5ff8729934d0dc704140226ef6a5f66b54d3830bc117a6c55a2ff9fa59065a2c",
+      "height": 955173,
+      "fee_column_sats": 0,
+      "input_value_column_sats": 176786,
+      "nested_input_values_sats": 210417,
+      "output_value_column_sats": 176786,
+      "nested_output_values_sats": 176786
+     }
+    },
+    "2026-07": {
+     "net_minus_coinbase_outputs_less_fees_sats": -1476509,
+     "transactions_with_input_value_column_off": 5686,
+     "transactions_with_output_value_column_off": 0,
+     "input_value_column_minus_nested_sats": -1476509,
+     "fee_column_minus_nested_inputs_less_outputs_sats": -1476509,
+     "of_which_fee_column_zero": 5686,
+     "blocks": {
+      "956337": 5686
+     },
+     "example": {
+      "txid": "ee1704d6b5223c3ebc28350172fa2f14e913ac7bf56a69c769c78a06eacb1d82",
+      "height": 956337,
+      "fee_column_sats": 0,
+      "input_value_column_sats": 13755,
+      "nested_input_values_sats": 13823,
+      "output_value_column_sats": 13755,
+      "nested_output_values_sats": 13755
+     }
+    },
+    "2026-08": {
+     "net_minus_coinbase_outputs_less_fees_sats": -2271975,
+     "transactions_with_input_value_column_off": 10884,
+     "transactions_with_output_value_column_off": 0,
+     "input_value_column_minus_nested_sats": -2271975,
+     "fee_column_minus_nested_inputs_less_outputs_sats": -2271975,
+     "of_which_fee_column_zero": 10884,
+     "blocks": {
+      "962722": 4377,
+      "963853": 6507
+     },
+     "example": {
+      "txid": "6626c8d21d83ee13d71953bcbbbaf8b37a8dd86090822ade44f3f185bab2d46b",
+      "height": 962722,
+      "fee_column_sats": 0,
+      "input_value_column_sats": 5088100,
+      "nested_input_values_sats": 5144500,
+      "output_value_column_sats": 5088100,
+      "nested_output_values_sats": 5088100
+     }
+    }
+   },
+   "total_net_minus_coinbase_outputs_less_fees_sats": -5512134,
+   "total_fee_column_minus_nested_inputs_less_outputs_sats": -5512134,
+   "total_transactions_with_input_value_column_off": 21812,
+   "total_transactions_with_output_value_column_off": 0
+  },
+  "examples": {
+   "genesis": {
+    "hash160": "62e907b15cbf27d5425399ebf6f0fb50ebb88f18",
+    "rows": [
+     {
+      "form": 0,
+      "sats_at_first_snapshot": 5770717294,
+      "sats_at_tip": 5796018192,
+      "first_spent_from": null,
+      "hash_first_spent_from": null,
+      "same_serialization_first_shown": 0,
+      "any_encoding_first_shown": 0,
+      "smallest_tx_bytes": 152,
+      "source_mask": 25,
+      "shown": 0,
+      "proof_bytes": 152
+     }
+    ]
+   },
+   "block_1": {
+    "hash160": "119b098e2e980a229e139a9ed01a469e518e6f26",
+    "rows": [
+     {
+      "form": 0,
+      "sats_at_first_snapshot": 135274117,
+      "sats_at_tip": 135275617,
+      "first_spent_from": null,
+      "hash_first_spent_from": null,
+      "same_serialization_first_shown": 1,
+      "any_encoding_first_shown": 1,
+      "smallest_tx_bytes": 134,
+      "source_mask": 1,
+      "shown": 1,
+      "proof_bytes": 134
+     }
+    ]
+   }
+  }
+ },
+ "programs": {
+  "975019": {
+   "p2pkh": {
+    "ever_funded": 608915048,
+    "ever_spent_from": 591755990,
+    "funded": 21105312,
+    "funded_sats": 450229380740877,
+    "spent_from": 3946793,
+    "spent_from_sats": 116083068017381,
+    "hash_spent_from": 3950299,
+    "hash_spent_from_sats": 116122021410604,
+    "negative": 0,
+    "negative_sats": 0
+   },
+   "p2sh": {
+    "ever_funded": 389693448,
+    "ever_spent_from": 384687123,
+    "funded": 6104543,
+    "funded_sats": 367816709519000,
+    "spent_from": 1098219,
+    "spent_from_sats": 117713233931732,
+    "hash_spent_from": 1098219,
+    "hash_spent_from_sats": 117713233931732,
+    "negative": 0,
+    "negative_sats": 0
+   },
+   "p2wpkh": {
+    "ever_funded": 437595697,
+    "ever_spent_from": 417776760,
+    "funded": 23668476,
+    "funded_sats": 831006670596942,
+    "spent_from": 3849541,
+    "spent_from_sats": 213732417203237,
+    "hash_spent_from": 3854420,
+    "hash_spent_from_sats": 213773812946881,
+    "negative": 0,
+    "negative_sats": 0
+   },
+   "p2wsh": {
+    "ever_funded": 40521584,
+    "ever_spent_from": 39408837,
+    "funded": 1207164,
+    "funded_sats": 167882915190045,
+    "spent_from": 94417,
+    "spent_from_sats": 74660410308246,
+    "hash_spent_from": 94417,
+    "hash_spent_from_sats": 74660410308246,
+    "negative": 0,
+    "negative_sats": 0
+   },
+   "p2tr": {
+    "ever_funded": 83068685,
+    "ever_spent_from": 79939429,
+    "funded": 5114498,
+    "funded_sats": 22254528090965,
+    "spent_from": 1985347,
+    "spent_from_sats": 7685098130894,
+    "hash_spent_from": 1985347,
+    "hash_spent_from_sats": 7685098130894,
+    "negative": 0,
+    "negative_sats": 0
+   }
+  },
+  "978760": {
+   "p2pkh": {
+    "ever_funded": 609246118,
+    "ever_spent_from": 592238722,
+    "funded": 20844450,
+    "funded_sats": 448444068884482,
+    "spent_from": 3837593,
+    "spent_from_sats": 116061310846862,
+    "hash_spent_from": 3841121,
+    "hash_spent_from_sats": 116100542244873,
+    "negative": 0,
+    "negative_sats": 0
+   },
+   "p2sh": {
+    "ever_funded": 390153697,
+    "ever_spent_from": 385203202,
+    "funded": 5996920,
+    "funded_sats": 364839220300477,
+    "spent_from": 1046426,
+    "spent_from_sats": 115418382328441,
+    "hash_spent_from": 1046426,
+    "hash_spent_from_sats": 115418382328441,
+    "negative": 0,
+    "negative_sats": 0
+   },
+   "p2wpkh": {
+    "ever_funded": 443187972,
+    "ever_spent_from": 423217272,
+    "funded": 23911685,
+    "funded_sats": 832152574807885,
+    "spent_from": 3940987,
+    "spent_from_sats": 224888525417049,
+    "hash_spent_from": 3945869,
+    "hash_spent_from_sats": 224927989784591,
+    "negative": 0,
+    "negative_sats": 0
+   },
+   "p2wsh": {
+    "ever_funded": 40930172,
+    "ever_spent_from": 39814033,
+    "funded": 1211682,
+    "funded_sats": 174835895393564,
+    "spent_from": 95543,
+    "spent_from_sats": 79806712838004,
+    "hash_spent_from": 95543,
+    "hash_spent_from_sats": 79806712838004,
+    "negative": 0,
+    "negative_sats": 0
+   },
+   "p2tr": {
+    "ever_funded": 84185893,
+    "ever_spent_from": 81035934,
+    "funded": 5159453,
+    "funded_sats": 20597594907628,
+    "spent_from": 2009599,
+    "spent_from_sats": 5689666663938,
+    "hash_spent_from": 2009599,
+    "hash_spent_from_sats": 5689666663938,
+    "negative": 0,
+    "negative_sats": 0
+   }
+  },
+  "981048": {
+   "p2pkh": {
+    "ever_funded": 609442192,
+    "ever_spent_from": 592482273,
+    "funded": 20771169,
+    "funded_sats": 420926305683566,
+    "spent_from": 3811789,
+    "spent_from_sats": 92400535208936,
+    "hash_spent_from": 3815302,
+    "hash_spent_from_sats": 92440141828103,
+    "negative": 0,
+    "negative_sats": 0
+   },
+   "p2sh": {
+    "ever_funded": 390437582,
+    "ever_spent_from": 385551702,
+    "funded": 5896455,
+    "funded_sats": 289917614494155,
+    "spent_from": 1010576,
+    "spent_from_sats": 55523085337557,
+    "hash_spent_from": 1010576,
+    "hash_spent_from_sats": 55523085337557,
+    "negative": 0,
+    "negative_sats": 0
+   },
+   "p2wpkh": {
+    "ever_funded": 446842559,
+    "ever_spent_from": 426769455,
+    "funded": 24050234,
+    "funded_sats": 924025477737094,
+    "spent_from": 3977132,
+    "spent_from_sats": 149341143867635,
+    "hash_spent_from": 3982034,
+    "hash_spent_from_sats": 149393502417852,
+    "negative": 0,
+    "negative_sats": 0
+   },
+   "p2wsh": {
+    "ever_funded": 41215880,
+    "ever_spent_from": 40061619,
+    "funded": 1250150,
+    "funded_sats": 191436681470306,
+    "spent_from": 95889,
+    "spent_from_sats": 77565529451129,
+    "hash_spent_from": 95889,
+    "hash_spent_from_sats": 77565529451129,
+    "negative": 0,
+    "negative_sats": 0
+   },
+   "p2tr": {
+    "ever_funded": 84902185,
+    "ever_spent_from": 81749348,
+    "funded": 5166387,
+    "funded_sats": 16819070860855,
+    "spent_from": 2013655,
+    "spent_from_sats": 4090964434150,
+    "hash_spent_from": 2013655,
+    "hash_spent_from_sats": 4090964434150,
+    "negative": 0,
+    "negative_sats": 0
+   }
+  },
+  "982413": {
+   "p2pkh": {
+    "ever_funded": 609547074,
+    "ever_spent_from": 592594415,
+    "funded": 20763882,
+    "funded_sats": 418980265826581,
+    "spent_from": 3811762,
+    "spent_from_sats": 91179241923584,
+    "hash_spent_from": 3815264,
+    "hash_spent_from_sats": 91219435548428,
+    "negative": 4,
+    "negative_sats": -6401341
+   },
+   "p2sh": {
+    "ever_funded": 390585953,
+    "ever_spent_from": 385709773,
+    "funded": 5886062,
+    "funded_sats": 282820777821835,
+    "spent_from": 1009883,
+    "spent_from_sats": 44189650877536,
+    "hash_spent_from": 1009883,
+    "hash_spent_from_sats": 44189650877536,
+    "negative": 1,
+    "negative_sats": -42716
+   },
+   "p2wpkh": {
+    "ever_funded": 448830483,
+    "ever_spent_from": 428721071,
+    "funded": 24103614,
+    "funded_sats": 932355204409051,
+    "spent_from": 3994204,
+    "spent_from_sats": 145704493848593,
+    "hash_spent_from": 3999090,
+    "hash_spent_from_sats": 145751181086325,
+    "negative": 26,
+    "negative_sats": -74441975
+   },
+   "p2wsh": {
+    "ever_funded": 41345736,
+    "ever_spent_from": 40186982,
+    "funded": 1256085,
+    "funded_sats": 192515994169684,
+    "spent_from": 97331,
+    "spent_from_sats": 77084684756078,
+    "hash_spent_from": 97331,
+    "hash_spent_from_sats": 77084684756078,
+    "negative": 0,
+    "negative_sats": 0
+   },
+   "p2tr": {
+    "ever_funded": 85226820,
+    "ever_spent_from": 82073256,
+    "funded": 5171242,
+    "funded_sats": 16879551459745,
+    "spent_from": 2017783,
+    "spent_from_sats": 3955457096737,
+    "hash_spent_from": 2017783,
+    "hash_spent_from_sats": 3955457096737,
+    "negative": 2,
+    "negative_sats": -400817
+   }
+  }
+ },
+ "key_hashes_p2pkh_or_p2wpkh": {
+  "975019": {
+   "ever_funded": 1046318015,
+   "ever_spent_from": 1009351749,
+   "funded": 44766861,
+   "funded_and_spent_from": 7801136,
+   "funded_as_both_p2pkh_and_p2wpkh": 6927,
+   "sats_on_hashes_funded_as_both": 9397288842416
+  },
+  "978760": {
+   "ever_funded": 1052239900,
+   "ever_spent_from": 1015273596,
+   "funded": 44749173,
+   "funded_and_spent_from": 7783410,
+   "funded_as_both_p2pkh_and_p2wpkh": 6962,
+   "sats_on_hashes_funded_as_both": 10160845274973
+  },
+  "981048": {
+   "ever_funded": 1056089926,
+   "ever_spent_from": 1019068707,
+   "funded": 44814436,
+   "funded_and_spent_from": 7793758,
+   "funded_as_both_p2pkh_and_p2wpkh": 6967,
+   "sats_on_hashes_funded_as_both": 9974410731441
+  },
+  "982413": {
+   "ever_funded": 1058182480,
+   "ever_spent_from": 1021132173,
+   "funded": 44860539,
+   "funded_and_spent_from": 7810773,
+   "funded_as_both_p2pkh_and_p2wpkh": 6957,
+   "sats_on_hashes_funded_as_both": 9585925658792
+  }
+ },
+ "by_year_end": [
+  {
+   "year": 2009,
+   "height": 32489,
+   "p2pkh": {
+    "funded": 32,
+    "funded_sats": 11895319000000,
+    "spent_from": 5,
+    "spent_from_sats": 662002000000,
+    "hash_spent_from": 5,
+    "hash_spent_from_sats": 662002000000
+   },
+   "p2sh": {
+    "funded": 0,
+    "funded_sats": 0,
+    "spent_from": 0,
+    "spent_from_sats": 0,
+    "hash_spent_from": 0,
+    "hash_spent_from_sats": 0
+   },
+   "p2wpkh": {
+    "funded": 0,
+    "funded_sats": 0,
+    "spent_from": 0,
+    "spent_from_sats": 0,
+    "hash_spent_from": 0,
+    "hash_spent_from_sats": 0
+   },
+   "p2wsh": {
+    "funded": 0,
+    "funded_sats": 0,
+    "spent_from": 0,
+    "spent_from_sats": 0,
+    "hash_spent_from": 0,
+    "hash_spent_from_sats": 0
+   },
+   "p2tr": {
+    "funded": 0,
+    "funded_sats": 0,
+    "spent_from": 0,
+    "spent_from_sats": 0,
+    "hash_spent_from": 0,
+    "hash_spent_from_sats": 0
+   }
+  },
+  {
+   "year": 2010,
+   "height": 100409,
+   "p2pkh": {
+    "funded": 13094,
+    "funded_sats": 237401850810768,
+    "spent_from": 912,
+    "spent_from_sats": 75041410951337,
+    "hash_spent_from": 912,
+    "hash_spent_from_sats": 75041410951337
+   },
+   "p2sh": {
+    "funded": 0,
+    "funded_sats": 0,
+    "spent_from": 0,
+    "spent_from_sats": 0,
+    "hash_spent_from": 0,
+    "hash_spent_from_sats": 0
+   },
+   "p2wpkh": {
+    "funded": 0,
+    "funded_sats": 0,
+    "spent_from": 0,
+    "spent_from_sats": 0,
+    "hash_spent_from": 0,
+    "hash_spent_from_sats": 0
+   },
+   "p2wsh": {
+    "funded": 0,
+    "funded_sats": 0,
+    "spent_from": 0,
+    "spent_from_sats": 0,
+    "hash_spent_from": 0,
+    "hash_spent_from_sats": 0
+   },
+   "p2tr": {
+    "funded": 0,
+    "funded_sats": 0,
+    "spent_from": 0,
+    "spent_from_sats": 0,
+    "hash_spent_from": 0,
+    "hash_spent_from_sats": 0
+   }
+  },
+  {
+   "year": 2011,
+   "height": 160036,
+   "p2pkh": {
+    "funded": 526336,
+    "funded_sats": 590925666680875,
+    "spent_from": 28235,
+    "spent_from_sats": 127149672897518,
+    "hash_spent_from": 28235,
+    "hash_spent_from_sats": 127149672897518
+   },
+   "p2sh": {
+    "funded": 0,
+    "funded_sats": 0,
+    "spent_from": 0,
+    "spent_from_sats": 0,
+    "hash_spent_from": 0,
+    "hash_spent_from_sats": 0
+   },
+   "p2wpkh": {
+    "funded": 0,
+    "funded_sats": 0,
+    "spent_from": 0,
+    "spent_from_sats": 0,
+    "hash_spent_from": 0,
+    "hash_spent_from_sats": 0
+   },
+   "p2wsh": {
+    "funded": 0,
+    "funded_sats": 0,
+    "spent_from": 0,
+    "spent_from_sats": 0,
+    "hash_spent_from": 0,
+    "hash_spent_from_sats": 0
+   },
+   "p2tr": {
+    "funded": 0,
+    "funded_sats": 0,
+    "spent_from": 0,
+    "spent_from_sats": 0,
+    "hash_spent_from": 0,
+    "hash_spent_from_sats": 0
+   }
+  },
+  {
+   "year": 2012,
+   "height": 214562,
+   "p2pkh": {
+    "funded": 1039470,
+    "funded_sats": 857859785197718,
+    "spent_from": 282387,
+    "spent_from_sats": 254118526085337,
+    "hash_spent_from": 282387,
+    "hash_spent_from_sats": 254118526085337
+   },
+   "p2sh": {
+    "funded": 194,
+    "funded_sats": 112341562545,
+    "spent_from": 6,
+    "spent_from_sats": 1349026893,
+    "hash_spent_from": 6,
+    "hash_spent_from_sats": 1349026893
+   },
+   "p2wpkh": {
+    "funded": 0,
+    "funded_sats": 0,
+    "spent_from": 0,
+    "spent_from_sats": 0,
+    "hash_spent_from": 0,
+    "hash_spent_from_sats": 0
+   },
+   "p2wsh": {
+    "funded": 0,
+    "funded_sats": 0,
+    "spent_from": 0,
+    "spent_from_sats": 0,
+    "hash_spent_from": 0,
+    "hash_spent_from_sats": 0
+   },
+   "p2tr": {
+    "funded": 0,
+    "funded_sats": 0,
+    "spent_from": 0,
+    "spent_from_sats": 0,
+    "hash_spent_from": 0,
+    "hash_spent_from_sats": 0
+   }
+  },
+  {
+   "year": 2013,
+   "height": 277995,
+   "p2pkh": {
+    "funded": 2312662,
+    "funded_sats": 1032724504066252,
+    "spent_from": 713624,
+    "spent_from_sats": 288767139699341,
+    "hash_spent_from": 713624,
+    "hash_spent_from_sats": 288767139699341
+   },
+   "p2sh": {
+    "funded": 11478,
+    "funded_sats": 180311813828,
+    "spent_from": 77,
+    "spent_from_sats": 151757797882,
+    "hash_spent_from": 77,
+    "hash_spent_from_sats": 151757797882
+   },
+   "p2wpkh": {
+    "funded": 0,
+    "funded_sats": 0,
+    "spent_from": 0,
+    "spent_from_sats": 0,
+    "hash_spent_from": 0,
+    "hash_spent_from_sats": 0
+   },
+   "p2wsh": {
+    "funded": 0,
+    "funded_sats": 0,
+    "spent_from": 0,
+    "spent_from_sats": 0,
+    "hash_spent_from": 0,
+    "hash_spent_from_sats": 0
+   },
+   "p2tr": {
+    "funded": 0,
+    "funded_sats": 0,
+    "spent_from": 0,
+    "spent_from_sats": 0,
+    "hash_spent_from": 0,
+    "hash_spent_from_sats": 0
+   }
+  },
+  {
+   "year": 2014,
+   "height": 336860,
+   "p2pkh": {
+    "funded": 3851075,
+    "funded_sats": 1101988013100604,
+    "spent_from": 1109283,
+    "spent_from_sats": 275987840194760,
+    "hash_spent_from": 1109283,
+    "hash_spent_from_sats": 275987840194760
+   },
+   "p2sh": {
+    "funded": 30675,
+    "funded_sats": 81264582879568,
+    "spent_from": 2099,
+    "spent_from_sats": 52176640177343,
+    "hash_spent_from": 2099,
+    "hash_spent_from_sats": 52176640177343
+   },
+   "p2wpkh": {
+    "funded": 0,
+    "funded_sats": 0,
+    "spent_from": 0,
+    "spent_from_sats": 0,
+    "hash_spent_from": 0,
+    "hash_spent_from_sats": 0
+   },
+   "p2wsh": {
+    "funded": 0,
+    "funded_sats": 0,
+    "spent_from": 0,
+    "spent_from_sats": 0,
+    "hash_spent_from": 0,
+    "hash_spent_from_sats": 0
+   },
+   "p2tr": {
+    "funded": 0,
+    "funded_sats": 0,
+    "spent_from": 0,
+    "spent_from_sats": 0,
+    "hash_spent_from": 0,
+    "hash_spent_from_sats": 0
+   }
+  },
+  {
+   "year": 2015,
+   "height": 391181,
+   "p2pkh": {
+    "funded": 6334011,
+    "funded_sats": 1175314587491946,
+    "spent_from": 1640381,
+    "spent_from_sats": 260394362623464,
+    "hash_spent_from": 1640381,
+    "hash_spent_from_sats": 260394362623464
+   },
+   "p2sh": {
+    "funded": 421591,
+    "funded_sats": 144577711888751,
+    "spent_from": 127931,
+    "spent_from_sats": 94118482929182,
+    "hash_spent_from": 127931,
+    "hash_spent_from_sats": 94118482929182
+   },
+   "p2wpkh": {
+    "funded": 0,
+    "funded_sats": 0,
+    "spent_from": 0,
+    "spent_from_sats": 0,
+    "hash_spent_from": 0,
+    "hash_spent_from_sats": 0
+   },
+   "p2wsh": {
+    "funded": 0,
+    "funded_sats": 0,
+    "spent_from": 0,
+    "spent_from_sats": 0,
+    "hash_spent_from": 0,
+    "hash_spent_from_sats": 0
+   },
+   "p2tr": {
+    "funded": 0,
+    "funded_sats": 0,
+    "spent_from": 0,
+    "spent_from_sats": 0,
+    "hash_spent_from": 0,
+    "hash_spent_from_sats": 0
+   }
+  },
+  {
+   "year": 2016,
+   "height": 446032,
+   "p2pkh": {
+    "funded": 11304705,
+    "funded_sats": 1251089641647522,
+    "spent_from": 2404333,
+    "spent_from_sats": 273966389513891,
+    "hash_spent_from": 2404333,
+    "hash_spent_from_sats": 273966389513891
+   },
+   "p2sh": {
+    "funded": 1557140,
+    "funded_sats": 174714520339464,
+    "spent_from": 542383,
+    "spent_from_sats": 106908688142381,
+    "hash_spent_from": 542383,
+    "hash_spent_from_sats": 106908688142381
+   },
+   "p2wpkh": {
+    "funded": 0,
+    "funded_sats": 0,
+    "spent_from": 0,
+    "spent_from_sats": 0,
+    "hash_spent_from": 0,
+    "hash_spent_from_sats": 0
+   },
+   "p2wsh": {
+    "funded": 0,
+    "funded_sats": 0,
+    "spent_from": 0,
+    "spent_from_sats": 0,
+    "hash_spent_from": 0,
+    "hash_spent_from_sats": 0
+   },
+   "p2tr": {
+    "funded": 0,
+    "funded_sats": 0,
+    "spent_from": 0,
+    "spent_from_sats": 0,
+    "hash_spent_from": 0,
+    "hash_spent_from_sats": 0
+   }
+  },
+  {
+   "year": 2017,
+   "height": 501960,
+   "p2pkh": {
+    "funded": 22826582,
+    "funded_sats": 1150031604365898,
+    "spent_from": 3476683,
+    "spent_from_sats": 241334047002048,
+    "hash_spent_from": 3476684,
+    "hash_spent_from_sats": 241334048002048
+   },
+   "p2sh": {
+    "funded": 3864725,
+    "funded_sats": 348900829585215,
+    "spent_from": 920539,
+    "spent_from_sats": 132853189393049,
+    "hash_spent_from": 920539,
+    "hash_spent_from_sats": 132853189393049
+   },
+   "p2wpkh": {
+    "funded": 2717,
+    "funded_sats": 1446257017068,
+    "spent_from": 100,
+    "spent_from_sats": 20739037406,
+    "hash_spent_from": 104,
+    "hash_spent_from_sats": 20758629903
+   },
+   "p2wsh": {
+    "funded": 230,
+    "funded_sats": 148869805055,
+    "spent_from": 13,
+    "spent_from_sats": 121897023589,
+    "hash_spent_from": 13,
+    "hash_spent_from_sats": 121897023589
+   },
+   "p2tr": {
+    "funded": 0,
+    "funded_sats": 0,
+    "spent_from": 0,
+    "spent_from_sats": 0,
+    "hash_spent_from": 0,
+    "hash_spent_from_sats": 0
+   }
+  },
+  {
+   "year": 2018,
+   "height": 556458,
+   "p2pkh": {
+    "funded": 18510248,
+    "funded_sats": 1027166664807470,
+    "spent_from": 3306773,
+    "spent_from_sats": 213291289481817,
+    "hash_spent_from": 3306792,
+    "hash_spent_from_sats": 213291356577377
+   },
+   "p2sh": {
+    "funded": 3549331,
+    "funded_sats": 526605080891290,
+    "spent_from": 549083,
+    "spent_from_sats": 200318969191812,
+    "hash_spent_from": 549083,
+    "hash_spent_from_sats": 200318969191812
+   },
+   "p2wpkh": {
+    "funded": 82975,
+    "funded_sats": 14299500582497,
+    "spent_from": 3452,
+    "spent_from_sats": 590329273244,
+    "hash_spent_from": 4282,
+    "hash_spent_from_sats": 614158682304
+   },
+   "p2wsh": {
+    "funded": 28142,
+    "funded_sats": 1364539852054,
+    "spent_from": 148,
+    "spent_from_sats": 712115415331,
+    "hash_spent_from": 148,
+    "hash_spent_from_sats": 712115415331
+   },
+   "p2tr": {
+    "funded": 0,
+    "funded_sats": 0,
+    "spent_from": 0,
+    "spent_from_sats": 0,
+    "hash_spent_from": 0,
+    "hash_spent_from_sats": 0
+   }
+  },
+  {
+   "year": 2019,
+   "height": 610690,
+   "p2pkh": {
+    "funded": 21941127,
+    "funded_sats": 1020007112898952,
+    "spent_from": 4211680,
+    "spent_from_sats": 200915628691101,
+    "hash_spent_from": 4211800,
+    "hash_spent_from_sats": 200915904348741
+   },
+   "p2sh": {
+    "funded": 5546675,
+    "funded_sats": 579517392479083,
+    "spent_from": 804809,
+    "spent_from_sats": 222691042211797,
+    "hash_spent_from": 804809,
+    "hash_spent_from_sats": 222691042211797
+   },
+   "p2wpkh": {
+    "funded": 613616,
+    "funded_sats": 34704815030929,
+    "spent_from": 26994,
+    "spent_from_sats": 2520969178475,
+    "hash_spent_from": 27650,
+    "hash_spent_from_sats": 2532479606226
+   },
+   "p2wsh": {
+    "funded": 78464,
+    "funded_sats": 3433899762241,
+    "spent_from": 6437,
+    "spent_from_sats": 868343124560,
+    "hash_spent_from": 6437,
+    "hash_spent_from_sats": 868343124560
+   },
+   "p2tr": {
+    "funded": 1,
+    "funded_sats": 5431,
+    "spent_from": 0,
+    "spent_from_sats": 0,
+    "hash_spent_from": 0,
+    "hash_spent_from_sats": 0
+   }
+  },
+  {
+   "year": 2020,
+   "height": 663912,
+   "p2pkh": {
+    "funded": 24188820,
+    "funded_sats": 996166580007915,
+    "spent_from": 4571209,
+    "spent_from_sats": 186616984325483,
+    "hash_spent_from": 4571466,
+    "hash_spent_from_sats": 186618078434306
+   },
+   "p2sh": {
+    "funded": 6572423,
+    "funded_sats": 559496337238304,
+    "spent_from": 1065112,
+    "spent_from_sats": 155123827974646,
+    "hash_spent_from": 1065112,
+    "hash_spent_from_sats": 155123827974646
+   },
+   "p2wpkh": {
+    "funded": 2106307,
+    "funded_sats": 108524296829400,
+    "spent_from": 195010,
+    "spent_from_sats": 10693383749607,
+    "hash_spent_from": 196064,
+    "hash_spent_from_sats": 10723830762963
+   },
+   "p2wsh": {
+    "funded": 157467,
+    "funded_sats": 19476474451004,
+    "spent_from": 3535,
+    "spent_from_sats": 12969566075394,
+    "hash_spent_from": 3535,
+    "hash_spent_from_sats": 12969566075394
+   },
+   "p2tr": {
+    "funded": 3,
+    "funded_sats": 159787,
+    "spent_from": 0,
+    "spent_from_sats": 0,
+    "hash_spent_from": 0,
+    "hash_spent_from_sats": 0
+   }
+  },
+  {
+   "year": 2021,
+   "height": 716598,
+   "p2pkh": {
+    "funded": 23792709,
+    "funded_sats": 900567951340321,
+    "spent_from": 4841944,
+    "spent_from_sats": 162577753106527,
+    "hash_spent_from": 4842856,
+    "hash_spent_from_sats": 162728527309880
+   },
+   "p2sh": {
+    "funded": 8407899,
+    "funded_sats": 525640481980133,
+    "spent_from": 1417156,
+    "spent_from_sats": 175990415910507,
+    "hash_spent_from": 1417156,
+    "hash_spent_from_sats": 175990415910507
+   },
+   "p2wpkh": {
+    "funded": 6769411,
+    "funded_sats": 220241356210495,
+    "spent_from": 716218,
+    "spent_from_sats": 32378648827687,
+    "hash_spent_from": 718159,
+    "hash_spent_from_sats": 32448815047545
+   },
+   "p2wsh": {
+    "funded": 565455,
+    "funded_sats": 71135136252040,
+    "spent_from": 15940,
+    "spent_from_sats": 34973282555534,
+    "hash_spent_from": 15940,
+    "hash_spent_from_sats": 34973282555534
+   },
+   "p2tr": {
+    "funded": 15856,
+    "funded_sats": 186365657177,
+    "spent_from": 32,
+    "spent_from_sats": 165287313,
+    "hash_spent_from": 32,
+    "hash_spent_from_sats": 165287313
+   }
+  },
+  {
+   "year": 2022,
+   "height": 769786,
+   "p2pkh": {
+    "funded": 22494732,
+    "funded_sats": 834830247446677,
+    "spent_from": 4252688,
+    "spent_from_sats": 168001322741064,
+    "hash_spent_from": 4254202,
+    "hash_spent_from_sats": 168066612716121
+   },
+   "p2sh": {
+    "funded": 8162406,
+    "funded_sats": 466815491222260,
+    "spent_from": 1316219,
+    "spent_from_sats": 148149334750662,
+    "hash_spent_from": 1316219,
+    "hash_spent_from_sats": 148149334750662
+   },
+   "p2wpkh": {
+    "funded": 11550915,
+    "funded_sats": 369049739989696,
+    "spent_from": 1219188,
+    "spent_from_sats": 56767289566258,
+    "hash_spent_from": 1221835,
+    "hash_spent_from_sats": 56856936491112
+   },
+   "p2wsh": {
+    "funded": 809642,
+    "funded_sats": 78354499508689,
+    "spent_from": 19296,
+    "spent_from_sats": 44121157810583,
+    "hash_spent_from": 19296,
+    "hash_spent_from_sats": 44121157810583
+   },
+   "p2tr": {
+    "funded": 234961,
+    "funded_sats": 2106972076312,
+    "spent_from": 626,
+    "spent_from_sats": 56901734359,
+    "hash_spent_from": 626,
+    "hash_spent_from_sats": 56901734359
+   }
+  },
+  {
+   "year": 2023,
+   "height": 823785,
+   "p2pkh": {
+    "funded": 23333719,
+    "funded_sats": 809269958599792,
+    "spent_from": 4562603,
+    "spent_from_sats": 145668660749490,
+    "hash_spent_from": 4564961,
+    "hash_spent_from_sats": 145776255628416
+   },
+   "p2sh": {
+    "funded": 9446967,
+    "funded_sats": 432350306565066,
+    "spent_from": 1623963,
+    "spent_from_sats": 137083879498639,
+    "hash_spent_from": 1623963,
+    "hash_spent_from_sats": 137083879498639
+   },
+   "p2wpkh": {
+    "funded": 16194610,
+    "funded_sats": 442236049159212,
+    "spent_from": 1981069,
+    "spent_from_sats": 82148570301961,
+    "hash_spent_from": 1984517,
+    "hash_spent_from_sats": 82308491896076
+   },
+   "p2wsh": {
+    "funded": 949071,
+    "funded_sats": 96456991487212,
+    "spent_from": 24926,
+    "spent_from_sats": 50551689743407,
+    "hash_spent_from": 24926,
+    "hash_spent_from_sats": 50551689743407
+   },
+   "p2tr": {
+    "funded": 1797882,
+    "funded_sats": 4776060449312,
+    "spent_from": 506203,
+    "spent_from_sats": 1137862417315,
+    "hash_spent_from": 506203,
+    "hash_spent_from_sats": 1137862417315
+   }
+  },
+  {
+   "year": 2024,
+   "height": 877258,
+   "p2pkh": {
+    "funded": 22348101,
+    "funded_sats": 671089887865569,
+    "spent_from": 4335559,
+    "spent_from_sats": 133086457741646,
+    "hash_spent_from": 4338518,
+    "hash_spent_from_sats": 133169583280905
+   },
+   "p2sh": {
+    "funded": 7233287,
+    "funded_sats": 423246615563116,
+    "spent_from": 1424362,
+    "spent_from_sats": 135464267468582,
+    "hash_spent_from": 1424362,
+    "hash_spent_from_sats": 135464267468582
+   },
+   "p2wpkh": {
+    "funded": 17973895,
+    "funded_sats": 589608209499213,
+    "spent_from": 2631073,
+    "spent_from_sats": 112817361487138,
+    "hash_spent_from": 2636649,
+    "hash_spent_from_sats": 112889302739954
+   },
+   "p2wsh": {
+    "funded": 902477,
+    "funded_sats": 109821714190350,
+    "spent_from": 56431,
+    "spent_from_sats": 65297564090469,
+    "hash_spent_from": 56431,
+    "hash_spent_from_sats": 65297564090469
+   },
+   "p2tr": {
+    "funded": 4061931,
+    "funded_sats": 14271779002449,
+    "spent_from": 1557775,
+    "spent_from_sats": 1840685855032,
+    "hash_spent_from": 1557775,
+    "hash_spent_from_sats": 1840685855032
+   }
+  },
+  {
+   "year": 2025,
+   "height": 930340,
+   "p2pkh": {
+    "funded": 21589342,
+    "funded_sats": 479528035071500,
+    "spent_from": 4111933,
+    "spent_from_sats": 119986544308894,
+    "hash_spent_from": 4115446,
+    "hash_spent_from_sats": 120013491240112
+   },
+   "p2sh": {
+    "funded": 6385518,
+    "funded_sats": 412618075110663,
+    "spent_from": 1185717,
+    "spent_from_sats": 129427337778260,
+    "hash_spent_from": 1185717,
+    "hash_spent_from_sats": 129427337778260
+   },
+   "p2wpkh": {
+    "funded": 21326828,
+    "funded_sats": 790122340879837,
+    "spent_from": 3243499,
+    "spent_from_sats": 167806563197330,
+    "hash_spent_from": 3249953,
+    "hash_spent_from_sats": 167844478397532
+   },
+   "p2wsh": {
+    "funded": 1131881,
+    "funded_sats": 123555352026932,
+    "spent_from": 88371,
+    "spent_from_sats": 69619029498888,
+    "hash_spent_from": 88371,
+    "hash_spent_from_sats": 69619029498888
+   },
+   "p2tr": {
+    "funded": 4732142,
+    "funded_sats": 19039006601399,
+    "spent_from": 1838084,
+    "spent_from_sats": 6493935262895,
+    "hash_spent_from": 1838084,
+    "hash_spent_from_sats": 6493935262895
+   }
+  },
+  {
+   "year": 2026,
+   "height": 982413,
+   "p2pkh": {
+    "funded": 20763882,
+    "funded_sats": 418980265826581,
+    "spent_from": 3811762,
+    "spent_from_sats": 91179241923584,
+    "hash_spent_from": 3815264,
+    "hash_spent_from_sats": 91219435548428
+   },
+   "p2sh": {
+    "funded": 5886062,
+    "funded_sats": 282820777821835,
+    "spent_from": 1009883,
+    "spent_from_sats": 44189650877536,
+    "hash_spent_from": 1009883,
+    "hash_spent_from_sats": 44189650877536
+   },
+   "p2wpkh": {
+    "funded": 24103614,
+    "funded_sats": 932355204409051,
+    "spent_from": 3994204,
+    "spent_from_sats": 145704493848593,
+    "hash_spent_from": 3999090,
+    "hash_spent_from_sats": 145751181086325
+   },
+   "p2wsh": {
+    "funded": 1256085,
+    "funded_sats": 192515994169684,
+    "spent_from": 97331,
+    "spent_from_sats": 77084684756078,
+    "hash_spent_from": 97331,
+    "hash_spent_from_sats": 77084684756078
+   },
+   "p2tr": {
+    "funded": 5171242,
+    "funded_sats": 16879551459745,
+    "spent_from": 2017783,
+    "spent_from_sats": 3955457096737,
+    "hash_spent_from": 2017783,
+    "hash_spent_from_sats": 3955457096737
+   }
+  }
+ ],
+ "new_per_day_last_365_days": {
+  "days": 365,
+  "first_day": "2025-12-31",
+  "last_day": "2026-12-30",
+  "first_height": 930208,
+  "last_height": 982379,
+  "programs_first_spent_from": {
+   "p2pkh": {
+    "mean": 17114.2,
+    "median": 16216.0,
+    "min": 6922,
+    "max": 48599,
+    "mean_last_30_days": 14217.0,
+    "total": 6246695
+   },
+   "p2sh": {
+    "mean": 19907.5,
+    "median": 19213.0,
+    "min": 11354,
+    "max": 53435,
+    "mean_last_30_days": 19207.3,
+    "total": 7266248
+   },
+   "p2wpkh": {
+    "mean": 196935.0,
+    "median": 196004.0,
+    "min": 143914,
+    "max": 409779,
+    "mean_last_30_days": 210826.2,
+    "total": 71881264
+   },
+   "p2wsh": {
+    "mean": 17407.3,
+    "median": 16473.0,
+    "min": 8396,
+    "max": 69208,
+    "mean_last_30_days": 14150.9,
+    "total": 6353647
+   },
+   "p2tr": {
+    "mean": 30895.3,
+    "median": 28595.0,
+    "min": 20527,
+    "max": 277909,
+    "mean_last_30_days": 40284.8,
+    "total": 11276771
+   },
+   "key_hashes": {
+    "mean": 213939.5,
+    "median": 211917.0,
+    "min": 154088,
+    "max": 433097,
+    "mean_last_30_days": 225006.4,
+    "total": 78087923
+   }
+  }
+ },
+ "x_coordinates": {
+  "method": "HyperLogLog, 2^24 registers, Ertl's estimator",
+  "relative_standard_error_pct": 0.025,
+  "complete": true,
+  "counted_like_duncan0k": {
+   "975019": 1777395940,
+   "978760": 1786049138,
+   "981048": 1791631004,
+   "982413": 1794558577
+  },
+  "on_curve": {
+   "975019": 1776391855,
+   "978760": 1785043761,
+   "981048": 1790625379,
+   "982413": 1793555606
+  },
+  "new_per_day_recent": {
+   "from_height": 919999,
+   "to_height": 982413,
+   "blocks_per_day": 142.95,
+   "new_x_per_day": 317314
+  }
+ },
+ "growth_per_50000_blocks": [
+  {
+   "height": 49999,
+   "p2pkh_ever_funded": 197,
+   "p2pkh_ever_spent_from": 98,
+   "p2sh_ever_funded": 0,
+   "p2sh_ever_spent_from": 0,
+   "p2wpkh_ever_funded": 0,
+   "p2wpkh_ever_spent_from": 0,
+   "p2wsh_ever_funded": 0,
+   "p2wsh_ever_spent_from": 0,
+   "p2tr_ever_funded": 0,
+   "p2tr_ever_spent_from": 0,
+   "key_hashes_ever_spent_from": 98,
+   "x_coordinates_on_curve": 50329
+  },
+  {
+   "height": 99999,
+   "p2pkh_ever_funded": 72311,
+   "p2pkh_ever_spent_from": 60308,
+   "p2sh_ever_funded": 0,
+   "p2sh_ever_spent_from": 0,
+   "p2wpkh_ever_funded": 0,
+   "p2wpkh_ever_spent_from": 0,
+   "p2wsh_ever_funded": 0,
+   "p2wsh_ever_spent_from": 0,
+   "p2tr_ever_funded": 0,
+   "p2tr_ever_spent_from": 0,
+   "key_hashes_ever_spent_from": 60308,
+   "x_coordinates_on_curve": 162736
+  },
+  {
+   "height": 149999,
+   "p2pkh_ever_funded": 2185456,
+   "p2pkh_ever_spent_from": 1713879,
+   "p2sh_ever_funded": 0,
+   "p2sh_ever_spent_from": 0,
+   "p2wpkh_ever_funded": 0,
+   "p2wpkh_ever_spent_from": 0,
+   "p2wsh_ever_funded": 0,
+   "p2wsh_ever_spent_from": 0,
+   "p2tr_ever_funded": 0,
+   "p2tr_ever_spent_from": 0,
+   "key_hashes_ever_spent_from": 1713879,
+   "x_coordinates_on_curve": 1866156
+  },
+  {
+   "height": 199999,
+   "p2pkh_ever_funded": 6391041,
+   "p2pkh_ever_spent_from": 5728904,
+   "p2sh_ever_funded": 48,
+   "p2sh_ever_spent_from": 35,
+   "p2wpkh_ever_funded": 0,
+   "p2wpkh_ever_spent_from": 0,
+   "p2wsh_ever_funded": 0,
+   "p2wsh_ever_spent_from": 0,
+   "p2tr_ever_funded": 0,
+   "p2tr_ever_spent_from": 0,
+   "key_hashes_ever_spent_from": 5728904,
+   "x_coordinates_on_curve": 5914568
+  },
+  {
+   "height": 249999,
+   "p2pkh_ever_funded": 15971541,
+   "p2pkh_ever_spent_from": 14753563,
+   "p2sh_ever_funded": 11214,
+   "p2sh_ever_spent_from": 115,
+   "p2wpkh_ever_funded": 0,
+   "p2wpkh_ever_spent_from": 0,
+   "p2wsh_ever_funded": 0,
+   "p2wsh_ever_spent_from": 0,
+   "p2tr_ever_funded": 0,
+   "p2tr_ever_spent_from": 0,
+   "key_hashes_ever_spent_from": 14753563,
+   "x_coordinates_on_curve": 14947772
+  },
+  {
+   "height": 299999,
+   "p2pkh_ever_funded": 35312508,
+   "p2pkh_ever_spent_from": 33338079,
+   "p2sh_ever_funded": 19300,
+   "p2sh_ever_spent_from": 6243,
+   "p2wpkh_ever_funded": 0,
+   "p2wpkh_ever_spent_from": 0,
+   "p2wsh_ever_funded": 0,
+   "p2wsh_ever_spent_from": 0,
+   "p2tr_ever_funded": 0,
+   "p2tr_ever_spent_from": 0,
+   "key_hashes_ever_spent_from": 33338079,
+   "x_coordinates_on_curve": 33559867
+  },
+  {
+   "height": 349999,
+   "p2pkh_ever_funded": 69438496,
+   "p2pkh_ever_spent_from": 66352172,
+   "p2sh_ever_funded": 201490,
+   "p2sh_ever_spent_from": 139661,
+   "p2wpkh_ever_funded": 0,
+   "p2wpkh_ever_spent_from": 0,
+   "p2wsh_ever_funded": 0,
+   "p2wsh_ever_spent_from": 0,
+   "p2tr_ever_funded": 0,
+   "p2tr_ever_spent_from": 0,
+   "key_hashes_ever_spent_from": 66352172,
+   "x_coordinates_on_curve": 67042615
+  },
+  {
+   "height": 399999,
+   "p2pkh_ever_funded": 124965481,
+   "p2pkh_ever_spent_from": 120026435,
+   "p2sh_ever_funded": 3629437,
+   "p2sh_ever_spent_from": 3234471,
+   "p2wpkh_ever_funded": 0,
+   "p2wpkh_ever_spent_from": 0,
+   "p2wsh_ever_funded": 0,
+   "p2wsh_ever_spent_from": 0,
+   "p2tr_ever_funded": 0,
+   "p2tr_ever_spent_from": 0,
+   "key_hashes_ever_spent_from": 120026435,
+   "x_coordinates_on_curve": 129593152
+  },
+  {
+   "height": 449999,
+   "p2pkh_ever_funded": 199864639,
+   "p2pkh_ever_spent_from": 190528381,
+   "p2sh_ever_funded": 17665468,
+   "p2sh_ever_spent_from": 16588767,
+   "p2wpkh_ever_funded": 0,
+   "p2wpkh_ever_spent_from": 0,
+   "p2wsh_ever_funded": 0,
+   "p2wsh_ever_spent_from": 0,
+   "p2tr_ever_funded": 0,
+   "p2tr_ever_spent_from": 0,
+   "key_hashes_ever_spent_from": 190528381,
+   "x_coordinates_on_curve": 237517474
+  },
+  {
+   "height": 499999,
+   "p2pkh_ever_funded": 310086509,
+   "p2pkh_ever_spent_from": 291691567,
+   "p2sh_ever_funded": 36005504,
+   "p2sh_ever_spent_from": 33280410,
+   "p2wpkh_ever_funded": 4257,
+   "p2wpkh_ever_spent_from": 2569,
+   "p2wsh_ever_funded": 952,
+   "p2wsh_ever_spent_from": 753,
+   "p2tr_ever_funded": 0,
+   "p2tr_ever_spent_from": 0,
+   "key_hashes_ever_spent_from": 291694126,
+   "x_coordinates_on_curve": 381501819
+  },
+  {
+   "height": 549999,
+   "p2pkh_ever_funded": 374134479,
+   "p2pkh_ever_spent_from": 358899712,
+   "p2sh_ever_funded": 67820078,
+   "p2sh_ever_spent_from": 64713265,
+   "p2wpkh_ever_funded": 8249366,
+   "p2wpkh_ever_spent_from": 8173850,
+   "p2wsh_ever_funded": 85835,
+   "p2wsh_ever_spent_from": 66690,
+   "p2tr_ever_funded": 0,
+   "p2tr_ever_spent_from": 0,
+   "key_hashes_ever_spent_from": 367073276,
+   "x_coordinates_on_curve": 502556250
+  },
+  {
+   "height": 599999,
+   "p2pkh_ever_funded": 425205090,
+   "p2pkh_ever_spent_from": 407883183,
+   "p2sh_ever_funded": 119442771,
+   "p2sh_ever_spent_from": 114851702,
+   "p2wpkh_ever_funded": 23115518,
+   "p2wpkh_ever_spent_from": 22653865,
+   "p2wsh_ever_funded": 662989,
+   "p2wsh_ever_spent_from": 601452,
+   "p2tr_ever_funded": 0,
+   "p2tr_ever_spent_from": 0,
+   "key_hashes_ever_spent_from": 430532751,
+   "x_coordinates_on_curve": 633634097
+  },
+  {
+   "height": 649999,
+   "p2pkh_ever_funded": 485269354,
+   "p2pkh_ever_spent_from": 466008976,
+   "p2sh_ever_funded": 183083689,
+   "p2sh_ever_spent_from": 178012655,
+   "p2wpkh_ever_funded": 40406822,
+   "p2wpkh_ever_spent_from": 39028865,
+   "p2wsh_ever_funded": 2300740,
+   "p2wsh_ever_spent_from": 2184140,
+   "p2tr_ever_funded": 2,
+   "p2tr_ever_spent_from": 0,
+   "key_hashes_ever_spent_from": 505030827,
+   "x_coordinates_on_curve": 793426637
+  },
+  {
+   "height": 699999,
+   "p2pkh_ever_funded": 542491018,
+   "p2pkh_ever_spent_from": 522731574,
+   "p2sh_ever_funded": 256605400,
+   "p2sh_ever_spent_from": 249731549,
+   "p2wpkh_ever_funded": 70275170,
+   "p2wpkh_ever_spent_from": 65698307,
+   "p2wsh_ever_funded": 4549784,
+   "p2wsh_ever_spent_from": 4162515,
+   "p2tr_ever_funded": 4,
+   "p2tr_ever_spent_from": 2,
+   "key_hashes_ever_spent_from": 588402298,
+   "x_coordinates_on_curve": 973269639
+  },
+  {
+   "height": 749999,
+   "p2pkh_ever_funded": 561680964,
+   "p2pkh_ever_spent_from": 542822379,
+   "p2sh_ever_funded": 313075360,
+   "p2sh_ever_spent_from": 306198132,
+   "p2wpkh_ever_funded": 127129984,
+   "p2wpkh_ever_spent_from": 117996038,
+   "p2wsh_ever_funded": 11370056,
+   "p2wsh_ever_spent_from": 10744484,
+   "p2tr_ever_funded": 517556,
+   "p2tr_ever_spent_from": 400107,
+   "key_hashes_ever_spent_from": 660761730,
+   "x_coordinates_on_curve": 1134118017
+  },
+  {
+   "height": 799999,
+   "p2pkh_ever_funded": 582043038,
+   "p2pkh_ever_spent_from": 563507637,
+   "p2sh_ever_funded": 350724537,
+   "p2sh_ever_spent_from": 343371971,
+   "p2wpkh_ever_funded": 193954754,
+   "p2wpkh_ever_spent_from": 181746430,
+   "p2wsh_ever_funded": 19374619,
+   "p2wsh_ever_spent_from": 18407151,
+   "p2tr_ever_funded": 14264629,
+   "p2tr_ever_spent_from": 13287080,
+   "key_hashes_ever_spent_from": 745182740,
+   "x_coordinates_on_curve": 1302661407
+  },
+  {
+   "height": 849999,
+   "p2pkh_ever_funded": 592781012,
+   "p2pkh_ever_spent_from": 574145857,
+   "p2sh_ever_funded": 368424682,
+   "p2sh_ever_spent_from": 361546155,
+   "p2wpkh_ever_funded": 260125838,
+   "p2wpkh_ever_spent_from": 245170359,
+   "p2wsh_ever_funded": 25068240,
+   "p2wsh_ever_spent_from": 24152752,
+   "p2tr_ever_funded": 55415976,
+   "p2tr_ever_spent_from": 53567449,
+   "key_hashes_ever_spent_from": 819228292,
+   "x_coordinates_on_curve": 1486528619
+  },
+  {
+   "height": 899999,
+   "p2pkh_ever_funded": 599421246,
+   "p2pkh_ever_spent_from": 581769769,
+   "p2sh_ever_funded": 378302325,
+   "p2sh_ever_spent_from": 372906938,
+   "p2wpkh_ever_funded": 331865480,
+   "p2wpkh_ever_spent_from": 315530731,
+   "p2wsh_ever_funded": 30887363,
+   "p2wsh_ever_spent_from": 29962116,
+   "p2tr_ever_funded": 66613001,
+   "p2tr_ever_spent_from": 64001250,
+   "key_hashes_ever_spent_from": 897186061,
+   "x_coordinates_on_curve": 1608488022
+  },
+  {
+   "height": 949999,
+   "p2pkh_ever_funded": 606394581,
+   "p2pkh_ever_spent_from": 589006138,
+   "p2sh_ever_funded": 386498365,
+   "p2sh_ever_spent_from": 381379030,
+   "p2wpkh_ever_funded": 402539725,
+   "p2wpkh_ever_spent_from": 383522969,
+   "p2wsh_ever_funded": 37346544,
+   "p2wsh_ever_spent_from": 36245960,
+   "p2tr_ever_funded": 77946502,
+   "p2tr_ever_spent_from": 74972544,
+   "key_hashes_ever_spent_from": 972365237,
+   "x_coordinates_on_curve": 1722490551
+  },
+  {
+   "height": 982413,
+   "p2pkh_ever_funded": 609547074,
+   "p2pkh_ever_spent_from": 592594415,
+   "p2sh_ever_funded": 390585953,
+   "p2sh_ever_spent_from": 385709773,
+   "p2wpkh_ever_funded": 448830483,
+   "p2wpkh_ever_spent_from": 428721071,
+   "p2wsh_ever_funded": 41345736,
+   "p2wsh_ever_spent_from": 40186982,
+   "p2tr_ever_funded": 85226820,
+   "p2tr_ever_spent_from": 82073256,
+   "key_hashes_ever_spent_from": 1021132173,
+   "x_coordinates_on_curve": 1793555606
+  }
+ ],
+ "exposure": {
+  "975019": {
+   "p2pkh": {
+    "spent_from": {
+     "programs": 3946793,
+     "sats": 116083068017381
+    },
+    "same_hash_spent_as_other_type": {
+     "programs": 3506,
+     "sats": 38953393223
+    },
+    "same_key_shown_elsewhere": {
+     "programs": 39397,
+     "sats": 59353473876
+    },
+    "other_encoding_of_key_shown": {
+     "programs": 1001,
+     "sats": 58627728398
+    },
+    "not_exposed": {
+     "programs": 17114615,
+     "sats": 333989378127999
+    },
+    "funded": {
+     "programs": 21105312,
+     "sats": 450229380740877
+    },
+    "exposed": {
+     "programs": 3990697,
+     "sats": 116240002612878
+    },
+    "exposed_only_via_other_form": {
+     "programs": 43904,
+     "sats": 156934595497
+    }
+   },
+   "p2tr": {
+    "by_form": {
+     "programs": 5114498,
+     "sats": 22254528090965
+    },
+    "funded": {
+     "programs": 5114498,
+     "sats": 22254528090965
+    },
+    "exposed": {
+     "programs": 5114498,
+     "sats": 22254528090965
+    },
+    "exposed_only_via_other_form": {
+     "programs": 0,
+     "sats": 0
+    }
+   },
+   "p2wpkh": {
+    "spent_from": {
+     "programs": 3849541,
+     "sats": 213732417203237
+    },
+    "same_key_shown_elsewhere": {
+     "programs": 4014,
+     "sats": 9150343852
+    },
+    "same_hash_spent_as_other_type": {
+     "programs": 4879,
+     "sats": 41395743644
+    },
+    "other_encoding_of_key_shown": {
+     "programs": 641,
+     "sats": 208644030
+    },
+    "not_exposed": {
+     "programs": 19809401,
+     "sats": 617223498662179
+    },
+    "funded": {
+     "programs": 23668476,
+     "sats": 831006670596942
+    },
+    "exposed": {
+     "programs": 3859075,
+     "sats": 213783171934763
+    },
+    "exposed_only_via_other_form": {
+     "programs": 9534,
+     "sats": 50754731526
+    }
+   },
+   "p2wsh": {
+    "not_exposed": {
+     "programs": 1112602,
+     "sats": 92924529229328
+    },
+    "spent_from": {
+     "programs": 94417,
+     "sats": 74660410308246
+    },
+    "script_shown_in_other_wrapping": {
+     "programs": 145,
+     "sats": 297975652471
+    },
+    "funded": {
+     "programs": 1207164,
+     "sats": 167882915190045
+    },
+    "exposed": {
+     "programs": 94562,
+     "sats": 74958385960717
+    },
+    "exposed_only_via_other_form": {
+     "programs": 145,
+     "sats": 297975652471
+    }
+   },
+   "p2sh": {
+    "spent_from": {
+     "programs": 1098219,
+     "sats": 117713233931732
+    },
+    "nested_key_shown": {
+     "programs": 4965,
+     "sats": 53232736020
+    },
+    "script_shown_in_other_wrapping": {
+     "programs": 210,
+     "sats": 168454546
+    },
+    "not_exposed": {
+     "programs": 5000884,
+     "sats": 250047659704942
+    },
+    "nested_key_shown_other_encoding": {
+     "programs": 265,
+     "sats": 2414691760
+    },
+    "funded": {
+     "programs": 6104543,
+     "sats": 367816709519000
+    },
+    "exposed": {
+     "programs": 1103659,
+     "sats": 117769049814058
+    },
+    "exposed_only_via_other_form": {
+     "programs": 5440,
+     "sats": 55815882326
+    }
+   }
+  },
+  "978760": {
+   "p2wsh": {
+    "not_exposed": {
+     "programs": 1115995,
+     "sats": 94731293439327
+    },
+    "spent_from": {
+     "programs": 95543,
+     "sats": 79806712838004
+    },
+    "script_shown_in_other_wrapping": {
+     "programs": 144,
+     "sats": 297889116233
+    },
+    "funded": {
+     "programs": 1211682,
+     "sats": 174835895393564
+    },
+    "exposed": {
+     "programs": 95687,
+     "sats": 80104601954237
+    },
+    "exposed_only_via_other_form": {
+     "programs": 144,
+     "sats": 297889116233
+    }
+   },
+   "p2tr": {
+    "by_form": {
+     "programs": 5159453,
+     "sats": 20597594907628
+    },
+    "funded": {
+     "programs": 5159453,
+     "sats": 20597594907628
+    },
+    "exposed": {
+     "programs": 5159453,
+     "sats": 20597594907628
+    },
+    "exposed_only_via_other_form": {
+     "programs": 0,
+     "sats": 0
+    }
+   },
+   "p2pkh": {
+    "spent_from": {
+     "programs": 3837593,
+     "sats": 116061310846862
+    },
+    "same_key_shown_elsewhere": {
+     "programs": 39298,
+     "sats": 59317291593
+    },
+    "same_hash_spent_as_other_type": {
+     "programs": 3528,
+     "sats": 39231398011
+    },
+    "other_encoding_of_key_shown": {
+     "programs": 989,
+     "sats": 58519592287
+    },
+    "not_exposed": {
+     "programs": 16963042,
+     "sats": 332225689755729
+    },
+    "funded": {
+     "programs": 20844450,
+     "sats": 448444068884482
+    },
+    "exposed": {
+     "programs": 3881408,
+     "sats": 116218379128753
+    },
+    "exposed_only_via_other_form": {
+     "programs": 43815,
+     "sats": 157068281891
+    }
+   },
+   "p2wpkh": {
+    "spent_from": {
+     "programs": 3940987,
+     "sats": 224888525417049
+    },
+    "other_encoding_of_key_shown": {
+     "programs": 633,
+     "sats": 195218028
+    },
+    "same_hash_spent_as_other_type": {
+     "programs": 4882,
+     "sats": 39464367542
+    },
+    "same_key_shown_elsewhere": {
+     "programs": 4090,
+     "sats": 9285649495
+    },
+    "not_exposed": {
+     "programs": 19961093,
+     "sats": 607215104155771
+    },
+    "funded": {
+     "programs": 23911685,
+     "sats": 832152574807885
+    },
+    "exposed": {
+     "programs": 3950592,
+     "sats": 224937470652114
+    },
+    "exposed_only_via_other_form": {
+     "programs": 9605,
+     "sats": 48945235065
+    }
+   },
+   "p2sh": {
+    "spent_from": {
+     "programs": 1046426,
+     "sats": 115418382328441
+    },
+    "nested_key_shown": {
+     "programs": 5034,
+     "sats": 55245598518
+    },
+    "script_shown_in_other_wrapping": {
+     "programs": 211,
+     "sats": 156624112
+    },
+    "not_exposed": {
+     "programs": 4944984,
+     "sats": 249363018844375
+    },
+    "nested_key_shown_other_encoding": {
+     "programs": 265,
+     "sats": 2416905031
+    },
+    "funded": {
+     "programs": 5996920,
+     "sats": 364839220300477
+    },
+    "exposed": {
+     "programs": 1051936,
+     "sats": 115476201456102
+    },
+    "exposed_only_via_other_form": {
+     "programs": 5510,
+     "sats": 57819127661
+    }
+   }
+  },
+  "981048": {
+   "p2pkh": {
+    "spent_from": {
+     "programs": 3811789,
+     "sats": 92400535208936
+    },
+    "same_hash_spent_as_other_type": {
+     "programs": 3513,
+     "sats": 39606619167
+    },
+    "same_key_shown_elsewhere": {
+     "programs": 38983,
+     "sats": 59018217607
+    },
+    "other_encoding_of_key_shown": {
+     "programs": 988,
+     "sats": 58521814120
+    },
+    "not_exposed": {
+     "programs": 16915896,
+     "sats": 328368623823736
+    },
+    "funded": {
+     "programs": 20771169,
+     "sats": 420926305683566
+    },
+    "exposed": {
+     "programs": 3855273,
+     "sats": 92557681859830
+    },
+    "exposed_only_via_other_form": {
+     "programs": 43484,
+     "sats": 157146650894
+    }
+   },
+   "p2tr": {
+    "by_form": {
+     "programs": 5166387,
+     "sats": 16819070860855
+    },
+    "funded": {
+     "programs": 5166387,
+     "sats": 16819070860855
+    },
+    "exposed": {
+     "programs": 5166387,
+     "sats": 16819070860855
+    },
+    "exposed_only_via_other_form": {
+     "programs": 0,
+     "sats": 0
+    }
+   },
+   "p2wpkh": {
+    "spent_from": {
+     "programs": 3977132,
+     "sats": 149341143867635
+    },
+    "same_key_shown_elsewhere": {
+     "programs": 4080,
+     "sats": 12386872771
+    },
+    "same_hash_spent_as_other_type": {
+     "programs": 4902,
+     "sats": 52358550217
+    },
+    "other_encoding_of_key_shown": {
+     "programs": 637,
+     "sats": 194538493
+    },
+    "not_exposed": {
+     "programs": 20063483,
+     "sats": 774619393907978
+    },
+    "funded": {
+     "programs": 24050234,
+     "sats": 924025477737094
+    },
+    "exposed": {
+     "programs": 3986751,
+     "sats": 149406083829116
+    },
+    "exposed_only_via_other_form": {
+     "programs": 9619,
+     "sats": 64939961481
+    }
+   },
+   "p2wsh": {
+    "not_exposed": {
+     "programs": 1154103,
+     "sats": 113511240241470
+    },
+    "spent_from": {
+     "programs": 95889,
+     "sats": 77565529451129
+    },
+    "script_shown_in_other_wrapping": {
+     "programs": 158,
+     "sats": 359911777707
+    },
+    "funded": {
+     "programs": 1250150,
+     "sats": 191436681470306
+    },
+    "exposed": {
+     "programs": 96047,
+     "sats": 77925441228836
+    },
+    "exposed_only_via_other_form": {
+     "programs": 158,
+     "sats": 359911777707
+    }
+   },
+   "p2sh": {
+    "spent_from": {
+     "programs": 1010576,
+     "sats": 55523085337557
+    },
+    "nested_key_shown": {
+     "programs": 5076,
+     "sats": 48374526647
+    },
+    "script_shown_in_other_wrapping": {
+     "programs": 211,
+     "sats": 156624112
+    },
+    "not_exposed": {
+     "programs": 4880326,
+     "sats": 234343581042968
+    },
+    "nested_key_shown_other_encoding": {
+     "programs": 266,
+     "sats": 2416962871
+    },
+    "funded": {
+     "programs": 5896455,
+     "sats": 289917614494155
+    },
+    "exposed": {
+     "programs": 1016129,
+     "sats": 55574033451187
+    },
+    "exposed_only_via_other_form": {
+     "programs": 5553,
+     "sats": 50948113630
+    }
+   }
+  },
+  "982413": {
+   "p2pkh": {
+    "spent_from": {
+     "programs": 3811762,
+     "sats": 91179241923584
+    },
+    "same_hash_spent_as_other_type": {
+     "programs": 3502,
+     "sats": 40193624844
+    },
+    "same_key_shown_elsewhere": {
+     "programs": 38970,
+     "sats": 58929503790
+    },
+    "other_encoding_of_key_shown": {
+     "programs": 984,
+     "sats": 58517583686
+    },
+    "not_exposed": {
+     "programs": 16908664,
+     "sats": 327643383190677
+    },
+    "funded": {
+     "programs": 20763882,
+     "sats": 418980265826581
+    },
+    "exposed": {
+     "programs": 3855218,
+     "sats": 91336882635904
+    },
+    "exposed_only_via_other_form": {
+     "programs": 43456,
+     "sats": 157640712320
+    }
+   },
+   "p2tr": {
+    "by_form": {
+     "programs": 5171242,
+     "sats": 16879551459745
+    },
+    "funded": {
+     "programs": 5171242,
+     "sats": 16879551459745
+    },
+    "exposed": {
+     "programs": 5171242,
+     "sats": 16879551459745
+    },
+    "exposed_only_via_other_form": {
+     "programs": 0,
+     "sats": 0
+    }
+   },
+   "p2wpkh": {
+    "spent_from": {
+     "programs": 3994204,
+     "sats": 145704493848593
+    },
+    "same_key_shown_elsewhere": {
+     "programs": 4094,
+     "sats": 8443552874
+    },
+    "same_hash_spent_as_other_type": {
+     "programs": 4886,
+     "sats": 46687237732
+    },
+    "other_encoding_of_key_shown": {
+     "programs": 637,
+     "sats": 195416458
+    },
+    "not_exposed": {
+     "programs": 20099793,
+     "sats": 786595384353394
+    },
+    "funded": {
+     "programs": 24103614,
+     "sats": 932355204409051
+    },
+    "exposed": {
+     "programs": 4003821,
+     "sats": 145759820055657
+    },
+    "exposed_only_via_other_form": {
+     "programs": 9617,
+     "sats": 55326207064
+    }
+   },
+   "p2wsh": {
+    "not_exposed": {
+     "programs": 1158594,
+     "sats": 114837728793933
+    },
+    "spent_from": {
+     "programs": 97331,
+     "sats": 77084684756078
+    },
+    "script_shown_in_other_wrapping": {
+     "programs": 160,
+     "sats": 593580619673
+    },
+    "funded": {
+     "programs": 1256085,
+     "sats": 192515994169684
+    },
+    "exposed": {
+     "programs": 97491,
+     "sats": 77678265375751
+    },
+    "exposed_only_via_other_form": {
+     "programs": 160,
+     "sats": 593580619673
+    }
+   },
+   "p2sh": {
+    "spent_from": {
+     "programs": 1009883,
+     "sats": 44189650877536
+    },
+    "nested_key_shown": {
+     "programs": 5101,
+     "sats": 48306424433
+    },
+    "script_shown_in_other_wrapping": {
+     "programs": 211,
+     "sats": 156624112
+    },
+    "not_exposed": {
+     "programs": 4870603,
+     "sats": 238580247169912
+    },
+    "nested_key_shown_other_encoding": {
+     "programs": 264,
+     "sats": 2416725842
+    },
+    "funded": {
+     "programs": 5886062,
+     "sats": 282820777821835
+    },
+    "exposed": {
+     "programs": 1015459,
+     "sats": 44240530651923
+    },
+    "exposed_only_via_other_form": {
+     "programs": 5576,
+     "sats": 50879774387
+    }
+   }
+  }
+ },
+ "M": {
+  "975019": {
+   "key_hashes_p2pkh_or_p2wpkh": 7846147,
+   "p2sh_programs": 1103659,
+   "of_which_p2sh_with_nested_key_shown": 730780,
+   "p2wsh_programs": 94562,
+   "p2tr_programs": 5114498,
+   "single_key_hashed": 8576927,
+   "all_hashed_programs": 9044368,
+   "key_hashes_p2pkh_or_p2wpkh_by_spend_only": 7801136
+  },
+  "978760": {
+   "key_hashes_p2pkh_or_p2wpkh": 7828379,
+   "p2sh_programs": 1051936,
+   "of_which_p2sh_with_nested_key_shown": 680543,
+   "p2wsh_programs": 95687,
+   "p2tr_programs": 5159453,
+   "single_key_hashed": 8508922,
+   "all_hashed_programs": 8976002,
+   "key_hashes_p2pkh_or_p2wpkh_by_spend_only": 7783410
+  },
+  "981048": {
+   "key_hashes_p2pkh_or_p2wpkh": 7838406,
+   "p2sh_programs": 1016129,
+   "of_which_p2sh_with_nested_key_shown": 645994,
+   "p2wsh_programs": 96047,
+   "p2tr_programs": 5166387,
+   "single_key_hashed": 8484400,
+   "all_hashed_programs": 8950582,
+   "key_hashes_p2pkh_or_p2wpkh_by_spend_only": 7793758
+  },
+  "982413": {
+   "key_hashes_p2pkh_or_p2wpkh": 7855417,
+   "p2sh_programs": 1015459,
+   "of_which_p2sh_with_nested_key_shown": 645082,
+   "p2wsh_programs": 97491,
+   "p2tr_programs": 5171242,
+   "single_key_hashed": 8500499,
+   "all_hashed_programs": 8968367,
+   "key_hashes_p2pkh_or_p2wpkh_by_spend_only": 7810773
+  }
+ },
+ "proof_bytes": {
+  "p2pkh": {
+   "programs": 3855218,
+   "sats": 91336882635904,
+   "median": 256.0,
+   "p90": 930.0,
+   "p99": 51257.66000000015,
+   "above_10kB": 154627,
+   "above_10kB_sats": 296208518702,
+   "above_100kB": 30,
+   "above_100kB_sats": 1333761,
+   "min": 94,
+   "max": 357201,
+   "without_size": 0
+  },
+  "p2wpkh": {
+   "programs": 4003821,
+   "sats": 145759820055657,
+   "median": 223.0,
+   "p90": 785.0,
+   "p99": 40175.0,
+   "above_10kB": 190450,
+   "above_10kB_sats": 554881564992,
+   "above_100kB": 22707,
+   "above_100kB_sats": 9655864965,
+   "min": 94,
+   "max": 234152,
+   "without_size": 0
+  },
+  "p2pkh_and_p2wpkh": {
+   "programs": 7859039,
+   "sats": 237096702691561,
+   "median": 225.0,
+   "p90": 818.0,
+   "p99": 48145.0,
+   "above_10kB": 345077,
+   "above_10kB_sats": 851090083694,
+   "above_100kB": 22737,
+   "above_100kB_sats": 9657198726,
+   "min": 94,
+   "max": 357201,
+   "without_size": 0
+  },
+  "p2pkh_and_p2wpkh_100000_sat_or_more": {
+   "programs": 2191321,
+   "sats": 237015319647951,
+   "median": 225.0,
+   "p90": 1697.0,
+   "p99": 46096.0,
+   "above_10kB": 132565,
+   "above_10kB_sats": 845962790037,
+   "above_100kB": 3651,
+   "above_100kB_sats": 9178676355,
+   "min": 94,
+   "max": 218337,
+   "without_size": 0
+  },
+  "p2sh_nested_key": {
+   "programs": 645082,
+   "sats": 31380457187086,
+   "median": 141.0,
+   "p90": 856.0,
+   "p99": 38636.0,
+   "above_10kB": 25197,
+   "above_10kB_sats": 29468995600,
+   "above_100kB": 0,
+   "above_100kB_sats": 0,
+   "min": 90,
+   "max": 97228,
+   "without_size": 0
+  },
+  "p2sh_other": {
+   "programs": 370377,
+   "sats": 12860073464837,
+   "median": 475.0,
+   "p90": 12734.0,
+   "p99": 71568.0,
+   "above_10kB": 42590,
+   "above_10kB_sats": 137104403979,
+   "above_100kB": 0,
+   "above_100kB_sats": 0,
+   "min": 117,
+   "max": 99402,
+   "without_size": 0
+  },
+  "p2wsh": {
+   "programs": 97491,
+   "sats": 77678265375751,
+   "median": 1264.0,
+   "p90": 44472.0,
+   "p99": 88752.1,
+   "above_10kB": 17680,
+   "above_10kB_sats": 1476160854977,
+   "above_100kB": 156,
+   "above_100kB_sats": 2718644266,
+   "min": 105,
+   "max": 299175,
+   "without_size": 0
+  }
+ },
+ "structure_sizes_bytes": {
+  "N_key_hashes_spent_from_p2pkh_or_p2wpkh": {
+   "entries": 1021132173,
+   "list_20_byte": 20422643460,
+   "list_32_byte": 32676229536,
+   "bloom_1pct": 1223451436,
+   "xor_7_bit": 1098993501,
+   "binary_fuse_7_bit": 1005176983,
+   "bloom_0.1pct": 1835177154,
+   "xor_10_bit": 1569990716,
+   "binary_fuse_10_bit": 1435967118,
+   "bloom_0.01pct": 2446902872,
+   "xor_14_bit": 2197987002,
+   "binary_fuse_14_bit": 2010353966
+  },
+  "N_hashed_programs_spent_from": {
+   "entries": 1447028928,
+   "list_20_byte": 28940578560,
+   "list_32_byte": 46304925696,
+   "bloom_1pct": 1733732094,
+   "xor_7_bit": 1557364884,
+   "binary_fuse_7_bit": 1424419101,
+   "bloom_0.1pct": 2600598140,
+   "xor_10_bit": 2224806977,
+   "binary_fuse_10_bit": 2034884430,
+   "bloom_0.01pct": 3467464187,
+   "xor_14_bit": 3114729768,
+   "binary_fuse_14_bit": 2848838202
+  },
+  "M_single_key_hashed": {
+   "entries": 8500499,
+   "list_20_byte": 170009980,
+   "list_32_byte": 272015968,
+   "bloom_1pct": 10184722,
+   "xor_7_bit": 9148662,
+   "binary_fuse_7_bit": 8367679,
+   "bloom_0.1pct": 15277084,
+   "xor_10_bit": 13069517,
+   "binary_fuse_10_bit": 11953827,
+   "bloom_0.01pct": 20369445,
+   "xor_14_bit": 18297324,
+   "binary_fuse_14_bit": 16735357
+  },
+  "M_all_hashed_programs": {
+   "entries": 8968367,
+   "list_20_byte": 179367340,
+   "list_32_byte": 286987744,
+   "bloom_1pct": 10745290,
+   "xor_7_bit": 9652205,
+   "binary_fuse_7_bit": 8828236,
+   "bloom_0.1pct": 16117935,
+   "xor_10_bit": 13788864,
+   "binary_fuse_10_bit": 12611766,
+   "bloom_0.01pct": 21490580,
+   "xor_14_bit": 19304410,
+   "binary_fuse_14_bit": 17656473
+  },
+  "N_x_coordinates": {
+   "entries": 1793555606,
+   "list_20_byte": 35871112120,
+   "list_32_byte": 57393779392,
+   "bloom_1pct": 2148916898,
+   "xor_7_bit": 1930314221,
+   "binary_fuse_7_bit": 1765531300,
+   "bloom_0.1pct": 3223375347,
+   "xor_10_bit": 2757591744,
+   "binary_fuse_10_bit": 2522187571,
+   "bloom_0.01pct": 4297833797,
+   "xor_14_bit": 3860628442,
+   "binary_fuse_14_bit": 3531062599
+  }
+ },
+ "structure_formulas": {
+  "bloom": "n * log2(1/p) / ln 2 bits, optimal number of hash functions",
+  "xor": "1.23 * k * n bits, k-bit fingerprints, false-positive rate 2^-k (Graf and Lemire 2020)",
+  "binary_fuse": "1.125 * k * n bits, 3-wise binary fuse filter (Graf and Lemire 2022)",
+  "k": {
+   "1pct": 7,
+   "0.1pct": 10,
+   "0.01pct": 14
+  }
+ },
+ "reconciliation": {
+  "duncan0k_975019": {
+   "columns": "[this census, duncan0k, difference]",
+   "rows": [
+    {
+     "row": "p2pkh",
+     "unspent_sats": [
+      450229380740877,
+      450229380740877,
+      0
+     ],
+     "programs": [
+      21105312,
+      21105963,
+      -651
+     ],
+     "exposed_sats": [
+      116240002612878,
+      116251090914428,
+      -11088301550
+     ],
+     "exposed_programs": [
+      3990697,
+      3991254,
+      -557
+     ],
+     "matched_across_types_by_duncan0k": {
+      "programs": 445,
+      "sats": 11088301550
+     },
+     "exposed_sats_difference_after_that": 0,
+     "exposed_programs_difference_after_that": -112,
+     "programs_with_only_zero_value_outputs": 651,
+     "programs_difference_after_zero_value": 0,
+     "exposed_programs_difference_after_zero_value": 0
+    },
+    {
+     "row": "p2wpkh",
+     "unspent_sats": [
+      831006670596942,
+      831006670596942,
+      0
+     ],
+     "programs": [
+      23668476,
+      23668481,
+      -5
+     ],
+     "exposed_sats": [
+      213783171934763,
+      213783171720213,
+      214550
+     ],
+     "exposed_programs": [
+      3859075,
+      3859077,
+      -2
+     ],
+     "matched_across_types_by_duncan0k": {
+      "programs": 4,
+      "sats": 101655
+     },
+     "exposed_sats_difference_after_that": 316205,
+     "exposed_programs_difference_after_that": 2,
+     "programs_with_only_zero_value_outputs": 5,
+     "programs_difference_after_zero_value": 0,
+     "exposed_programs_difference_after_zero_value": 5
+    },
+    {
+     "row": "p2sh",
+     "unspent_sats": [
+      367816709519000,
+      367816709519000,
+      0
+     ],
+     "programs": [
+      6104543,
+      6104553,
+      -10
+     ],
+     "exposed_sats": [
+      117769049814058,
+      117770469056694,
+      -1419242636
+     ],
+     "exposed_programs": [
+      1103659,
+      1103774,
+      -115
+     ],
+     "matched_across_types_by_duncan0k": {
+      "programs": 104,
+      "sats": 1419202636
+     },
+     "exposed_sats_difference_after_that": -40000,
+     "exposed_programs_difference_after_that": -11,
+     "programs_with_only_zero_value_outputs": 10,
+     "programs_difference_after_zero_value": 0,
+     "exposed_programs_difference_after_zero_value": -2
+    },
+    {
+     "row": "p2wsh",
+     "unspent_sats": [
+      167882915190045,
+      167882915190045,
+      0
+     ],
+     "programs": [
+      1207164,
+      1207164,
+      0
+     ],
+     "exposed_sats": [
+      74958385960717,
+      74947434475754,
+      10951484963
+     ],
+     "exposed_programs": [
+      94562,
+      94557,
+      5
+     ],
+     "matched_across_types_by_duncan0k": {
+      "programs": 0,
+      "sats": 0
+     },
+     "exposed_sats_difference_after_that": 10951484963,
+     "exposed_programs_difference_after_that": 5
+    },
+    {
+     "row": "p2tr",
+     "unspent_sats": [
+      22254528090965,
+      22254528090965,
+      0
+     ],
+     "programs": [
+      5114498,
+      5114606,
+      -108
+     ],
+     "exposed_sats": [
+      22254528090965,
+      22254528090965,
+      0
+     ],
+     "exposed_programs": [
+      5114498,
+      5114606,
+      -108
+     ],
+     "programs_with_only_zero_value_outputs": 108,
+     "programs_difference_after_zero_value": 0,
+     "exposed_programs_difference_after_zero_value": 0
+    },
+    {
+     "row": "p2pk",
+     "unspent_sats": [
+      171476881108232,
+      171461881151705,
+      14999956527
+     ],
+     "exposed_sats": [
+      171476881108232,
+      171461881151705,
+      14999956527
+     ]
+    },
+    {
+     "row": "bare_multisig",
+     "unspent_sats": [
+      5836656123,
+      6836483714,
+      -999827591
+     ],
+     "exposed_sats": [
+      5836656123,
+      6836483714,
+      -999827591
+     ]
+    },
+    {
+     "row": "other",
+     "unspent_sats": [
+      262814472410,
+      261814600746,
+      999871664
+     ],
+     "exposed_sats": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "row": "nulldata (not in the UTXO set)",
+     "unspent_sats": [
+      5117780502,
+      0,
+      5117780502
+     ],
+     "exposed_sats": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "row": "total",
+     "unspent_sats": [
+      2010940854155096,
+      2010920736373994,
+      20117781102
+     ],
+     "exposed_sats": [
+      716487856177736,
+      716475411893473,
+      12444284263
+     ]
+    }
+   ],
+   "ever_funded_programs": {
+    "p2pkh": [
+     608915048,
+     608915048,
+     0
+    ],
+    "p2wpkh": [
+     437595697,
+     437595697,
+     0
+    ],
+    "p2sh": [
+     389693448,
+     389693448,
+     0
+    ],
+    "p2wsh": [
+     40521584,
+     40521584,
+     0
+    ]
+   },
+   "hashes_funded_as_both_p2pkh_and_p2wpkh": {
+    "hashes": [
+     6927,
+     6927
+    ],
+    "sats": [
+     9397288842416,
+     9397288842416
+    ]
+   },
+   "p2sh_split": {
+    "key_only": {
+     "programs": [
+      5230,
+      5334
+     ],
+     "sats": [
+      55647427780,
+      57066630416
+     ]
+    },
+    "script_only": {
+     "programs": [
+      372879,
+      372883
+     ],
+     "sats": [
+      37186956174169,
+      37186956214169
+     ]
+    },
+    "both": {
+     "programs": [
+      725550,
+      725557
+     ],
+     "sats": [
+      80526446212109,
+      80526446212109
+     ]
+    }
+   },
+   "type_confusion": {
+    "p2pkh": {
+     "programs_matching_a_derived_hash_of_another_type": 452,
+     "sats": 11088366353,
+     "of_which_that_hash_also_funded_as_the_other_type_and_not_exposed_here": {
+      "programs": 445,
+      "sats": 11088301550
+     }
+    },
+    "p2sh": {
+     "programs_matching_a_derived_hash_of_another_type": 119,
+     "sats": 1420094135,
+     "of_which_that_hash_also_funded_as_the_other_type_and_not_exposed_here": {
+      "programs": 104,
+      "sats": 1419202636
+     }
+    },
+    "p2wpkh": {
+     "programs_matching_a_derived_hash_of_another_type": 4,
+     "sats": 101655,
+     "of_which_that_hash_also_funded_as_the_other_type_and_not_exposed_here": {
+      "programs": 4,
+      "sats": 101655
+     }
+    }
+   },
+   "x_coordinates": [
+    1777395940,
+    1776932637
+   ],
+   "unspent_outputs": {
+    "p2pkh": [
+     43720752,
+     43720752
+    ],
+    "p2wpkh": [
+     49586772,
+     49586772
+    ],
+    "p2sh": [
+     11715505,
+     11715505
+    ],
+    "p2wsh": [
+     2838697,
+     2838697
+    ],
+    "p2tr": [
+     53016095,
+     53016095
+    ],
+    "p2pk": [
+     44535,
+     44972
+    ],
+    "bare_multisig": [
+     2442318,
+     2618474
+    ],
+    "other": [
+     294443,
+     117480
+    ],
+    "nulldata": [
+     287141507,
+     0
+    ],
+    "total_without_nulldata": [
+     163659117,
+     163658747
+    ]
+   },
+   "transactions": [
+    1476123483,
+    1476123483
+   ]
+  },
+  "sorukumar_975019": {
+   "source": "https://delvingbitcoin.org/t/3088/5 (sorukumar, the same per-type rules on an index that looks up the spent output)",
+   "p2wsh_exposed_btc_above_duncan0k": [
+    109.51484963,
+    109.51
+   ]
+  },
+  "rerun_981048_x_coordinates": [
+   1791631004,
+   1791313471
+  ],
+  "shridlock_978760": {
+   "columns": "[this census: that address spent from, shridlock]",
+   "spent_from_btc": {
+    "p2pkh": [
+     1160613.10846862,
+     1160338
+    ],
+    "p2wpkh": [
+     2248885.25417049,
+     2245781
+    ],
+    "p2sh": [
+     1154183.82328441,
+     1153754
+    ],
+    "p2wsh": [
+     798067.12838004,
+     798011
+    ]
+   },
+   "spent_from_hash_addresses": [
+    8920549,
+    8920673
+   ],
+   "spent_from_hash_addresses_btc": [
+    5361749.31430356,
+    5361749
+   ],
+   "p2tr_btc": [
+    205975.94907628,
+    205975.95
+   ],
+   "p2pk_btc": [
+    1709668.79117067,
+    1709518.79
+   ],
+   "bare_multisig_btc": [
+    58.29135707,
+    67.48
+   ],
+   "addresses_with_only_zero_value_outputs_spent_from": 124
+  },
+  "rerun_981048": {
+   "columns": "[this census, rerun of duncan0k's tools]",
+   "exposed_btc": {
+    "p2pkh": [
+     925576.8185983,
+     925688
+    ],
+    "p2wpkh": [
+     1494060.83829116,
+     1494061
+    ],
+    "p2sh": [
+     555740.33451187,
+     555755
+    ],
+    "p2wsh": [
+     779254.41228836,
+     779144
+    ],
+    "p2tr": [
+     168190.70860855,
+     168191
+    ],
+    "p2pk": [
+     1694268.7249655,
+     1694119
+    ],
+    "bare_multisig": [
+     50.91461513,
+     60
+    ]
+   },
+   "unspent_sats_excluding_nulldata": [
+    2012819794153971,
+    2012804794153371
+   ]
+  }
+ },
+ "zero_value_outputs": {
+  "outputs": 305540584,
+  "inputs": 228233,
+  "outputs_of_the_five_types": 7305,
+  "inputs_of_the_five_types": 955,
+  "without_address_field": 0,
+  "programs_with_only_zero_value_outputs": {
+   "975019": {
+    "p2pkh": {
+     "programs": 651,
+     "unspent_zero_value_outputs": 2531,
+     "of_which_spent_from": 112
+    },
+    "p2sh": {
+     "programs": 10,
+     "unspent_zero_value_outputs": 70,
+     "of_which_spent_from": 9
+    },
+    "p2wpkh": {
+     "programs": 5,
+     "unspent_zero_value_outputs": 6,
+     "of_which_spent_from": 3
+    },
+    "p2tr": {
+     "programs": 108,
+     "unspent_zero_value_outputs": 117,
+     "of_which_spent_from": 3
+    }
+   },
+   "978760": {
+    "p2pkh": {
+     "programs": 651,
+     "unspent_zero_value_outputs": 2531,
+     "of_which_spent_from": 112
+    },
+    "p2sh": {
+     "programs": 10,
+     "unspent_zero_value_outputs": 70,
+     "of_which_spent_from": 9
+    },
+    "p2wpkh": {
+     "programs": 5,
+     "unspent_zero_value_outputs": 6,
+     "of_which_spent_from": 3
+    },
+    "p2tr": {
+     "programs": 108,
+     "unspent_zero_value_outputs": 117,
+     "of_which_spent_from": 3
+    }
+   },
+   "981048": {
+    "p2pkh": {
+     "programs": 651,
+     "unspent_zero_value_outputs": 2531,
+     "of_which_spent_from": 112
+    },
+    "p2sh": {
+     "programs": 10,
+     "unspent_zero_value_outputs": 70,
+     "of_which_spent_from": 9
+    },
+    "p2wpkh": {
+     "programs": 5,
+     "unspent_zero_value_outputs": 6,
+     "of_which_spent_from": 3
+    },
+    "p2tr": {
+     "programs": 108,
+     "unspent_zero_value_outputs": 117,
+     "of_which_spent_from": 3
+    }
+   },
+   "982413": {
+    "p2pkh": {
+     "programs": 651,
+     "unspent_zero_value_outputs": 2531,
+     "of_which_spent_from": 112
+    },
+    "p2sh": {
+     "programs": 10,
+     "unspent_zero_value_outputs": 70,
+     "of_which_spent_from": 9
+    },
+    "p2wpkh": {
+     "programs": 5,
+     "unspent_zero_value_outputs": 6,
+     "of_which_spent_from": 3
+    },
+    "p2tr": {
+     "programs": 108,
+     "unspent_zero_value_outputs": 117,
+     "of_which_spent_from": 3
+    }
+   }
+  },
+  "programs_with_negative_zero_value_count": 0
+ },
+ "run": {
+  "note": "How the published run went, read from its logs. Not computed by the scripts.",
+  "cores": 4,
+  "processes": 2,
+  "peak_memory_gb": 5,
+  "peak_disk_gb": 45,
+  "pass1_minutes": 76,
+  "merge1_minutes": 25,
+  "pass2_minutes": 223,
+  "zero_minutes": 47,
+  "final_minutes": 4
  }
 }
