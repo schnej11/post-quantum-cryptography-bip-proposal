@@ -7,6 +7,7 @@ quoted sentences before posting.
 
 Suggested order: H2, then H1, then W1 and W2, then W3 a few days later, then the forum reply in
 [`../rescue-claims/discussion-post.md`](../rescue-claims/discussion-post.md) about a week in.
+C1 is independent of the others and can go at any time.
 
 | Text | Where |
 |:--|:--|
@@ -15,6 +16,7 @@ Suggested order: H2, then H1, then W1 and W2, then W3 a few days later, then the
 | [W1](#w1) | Review comment on BitcoinWaystone/bips PR 2 (bip-waystone) |
 | [W2](#w2) | Review comment on BitcoinWaystone/bips PR 1 (bip-wayscript) |
 | [W3](#w3) | New issue on BitcoinWaystone/bips |
+| [C1](#c1) | Reply in Delving Bitcoin topic 3088 (duncan0k's census) |
 
 ## H1
 
@@ -158,3 +160,40 @@ a mismatch should be easy to place.
 
 I'm not asking for these to be merged. If another format (Core's `script_assets_test.json`,
 say) is easier to use, I can convert. The files are CC0-1.0.
+
+## C1
+
+Where: Delving Bitcoin topic 3088, "How much BTC sits behind keys or scripts already on chain
+(block 975,019)" (https://delvingbitcoin.org/t/3088), as a reply. Not posted. Re-check the
+numbers against `census/README.md` on the day of posting.
+
+Hi duncan0k,
+
+I ran your census a third way, from the AWS public transaction dataset instead of a node, at
+975,019. Unspent amounts and UTXO counts for P2PKH, P2WPKH, P2SH, P2WSH and P2TR equal yours to
+the satoshi, and the transaction count is the same.
+
+Exposed amounts differ in three places:
+
+1. P2PKH is 110.88301550 BTC lower here. As I read it, your key table stores HASH160(key) and the
+   P2SH-P2WPKH script hash of the key in one set, without the form. A P2PKH output whose 20
+   bytes are the P2SH-P2WPKH script hash of a shown key, where the same 20 bytes are also
+   funded as P2SH, then counts as exposed. I find 445 such programs. No key hashing to them is
+   shown. After them the P2PKH difference is 0 sat.
+2. P2SH is 14.19 BTC lower here, the same match in reverse (104 programs), with 40,000 sat I
+   can't explain.
+3. P2WSH is 109.51484963 BTC higher here, which is sorukumar's 109.51 from #5. I didn't list
+   the scripts, so that rests on the two figures agreeing.
+
+P2WPKH is 316,205 sat higher here after the same match, unexplained.
+
+Is item 1 intended? The outputs are payments to the wrong address type. Whether they can be
+spent at all I haven't checked.
+
+Method, scripts and the full table:
+https://github.com/schnej11/post-quantum-cryptography-bip-proposal/tree/main/census
+
+The dataset was not checked against a node, and its block 982,106 is not the block on chain,
+so figures after that height carry a small error; those at 975,019 don't.
+
+Jake
